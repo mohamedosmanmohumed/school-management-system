@@ -1,0 +1,402 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Timetable Builder - EduManage{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header & Stream Selector -->
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+            <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Timetable Builder" %}</h2>
+            <p class="text-slate-500">{% trans "Coordinate teachers, classrooms, and subjects with zero-collision enforcement." %}</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 items-center">
+            <!-- Global Term Switcher -->
+            <form id="termSwitchForm" action="{% url 'switch_term' %}" method="POST" class="flex items-center">
+                {% csrf_token %}
+                <input type="hidden" name="term" id="selectedTermInput">
+                <input type="hidden" name="copy_schedule" id="copyScheduleInput" value="false">
+                <select id="termSelect" onchange="confirmTermSwitch(this)" class="h-11 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800 rounded-xl px-4 py-2 text-xs font-black text-indigo-600 dark:text-indigo-400 focus:ring-2 focus:ring-indigo-500/20 uppercase tracking-widest cursor-pointer hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-all">
+                    {% for code, label in terms %}
+                    <option value="{{ code }}" {% if active_year.current_term == code %}selected{% endif %} data-label="{{ label }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            <div class="px-5 py-2.5 bg-primary/10 rounded-2xl flex items-center gap-2 h-11">
+                <span class="size-2 bg-primary rounded-full animate-pulse"></span>
+                <p class="text-[10px] font-black text-primary uppercase tracking-widest">{{ active_year.name }}</p>
+            </div>
+        </div>
+    </div>
+            <!-- Shift Selector (conditional) -->
+            {% if config.has_multi_shift %}
+            <div class="flex items-center gap-2">
+                <select id="shiftFilter" class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 font-bold outline-none focus:ring-2 focus:ring-primary/50 text-sm">
+                    <option value="ALL">{% trans "All Shifts" %}</option>
+                    <option value="MORNING" {% if selected_stream.shift == 'MORNING' %}selected{% endif %}>{% trans "Morning Shift" %}</option>
+                    <option value="AFTERNOON" {% if selected_stream.shift == 'AFTERNOON' %}selected{% endif %}>{% trans "Afternoon Shift" %}</option>
+                </select>
+            </div>
+            {% endif %}
+
+            <!-- Stream Selector -->
+            <form id="streamFilterForm" method="GET" class="flex items-center gap-2">
+                <select id="streamSelector" name="stream" onchange="this.form.submit()" class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 font-bold outline-none focus:ring-2 focus:ring-primary/50 text-sm">
+                    <option value="">{% trans "Select a Class (Stream)" %}</option>
+                    {% for stream in streams %}
+                    <option value="{{ stream.id }}" 
+                            data-shift="{{ stream.shift }}" 
+                            {% if selected_stream.id == stream.id %}selected{% endif %}>
+                        {{ stream.level.name }} - {{ stream.name }} {% if config.has_multi_shift %}({{ stream.get_shift_display|first }}){% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            {% if selected_stream %}
+            <form method="post" action="{% url 'clear_timetable' %}" class="inline-block" onsubmit="return confirm('{% trans "Are you sure you want to delete all schedule assignments for this class? This cannot be undone." %}');">
+                {% csrf_token %}
+                <input type="hidden" name="stream_id" value="{{ selected_stream.id }}">
+                <button type="submit" class="bg-white dark:bg-slate-900 text-rose-600 border border-rose-200 dark:border-rose-900/30 px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-rose-50 dark:hover:bg-rose-900/10 transition-all">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">delete_sweep</span>
+                    {% trans "Clear Schedule" %}
+                </button>
+            </form>
+
+            <form method="post" action="{% url 'clear_timetable' %}" class="inline-block" onsubmit="return confirm('{% trans "Are you sure you want to clear the ENTIRE school timetable? This will delete ALL schedules across ALL classes." %}');">
+                {% csrf_token %}
+                <input type="hidden" name="clear_all" value="true">
+                <button type="submit" class="bg-white dark:bg-slate-900 text-rose-600 border border-rose-200 dark:border-rose-900/30 px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-rose-50 dark:hover:bg-rose-900/10 transition-all">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">delete_forever</span>
+                    {% trans "Clear All" %}
+                </button>
+            </form>
+            <button onclick="openModal()" class="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined text-sm" dir="ltr">add_task</span>
+                {% trans "Assign New Slot" %}
+            </button>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if not selected_stream %}
+    <div class="bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 rounded-3xl p-12 text-center">
+        <div class="size-16 bg-white dark:bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
+            <span class="material-symbols-outlined text-primary text-3xl" dir="ltr">school</span>
+        </div>
+        <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">{% trans "Please select a class" %}</h3>
+        <p class="text-slate-500 max-w-md mx-auto">{% trans "Select a stream from the dropdown above to manage its specific timetable and assignments." %}</p>
+    </div>
+    {% else %}
+    <!-- Interactive Grid (Days as Rows, Sessions as Columns) -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="size-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-black">
+                    {{ selected_stream.name|first }}
+                </div>
+                <div>
+                    <h3 class="font-black text-slate-900 dark:text-white">{{ selected_stream.level.name }} - {{ selected_stream.name }}</h3>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">{% trans "Active Schedule" %}</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="size-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="text-[10px] font-black text-slate-400 uppercase">{% trans "Live Editor" %}</span>
+            </div>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left table-fixed min-w-[1000px]">
+                <thead>
+                    <tr class="bg-slate-50/50 dark:bg-slate-800/30">
+                        <th class="w-32 px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest border-r border-slate-100 dark:border-slate-800">{% trans "Day / Session" %}</th>
+                        {% for session in sessions %}
+                        <th class="px-6 py-4 text-xs font-black text-slate-900 dark:text-white uppercase tracking-widest text-center">
+                            <p>{{ session.name }}</p>
+                            <p class="text-[9px] text-slate-400 mt-1">{{ session.start_time|time:"H:i" }} - {{ session.end_time|time:"H:i" }}</p>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    {% for day_tuple, row in days_with_grid %}
+                    <tr>
+                        <td class="px-6 py-6 border-r border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/20">
+                            <p class="text-sm font-black text-slate-900 dark:text-white">{{ day_tuple.1 }}</p>
+                        </td>
+                        {% for session, tt in row %}
+                        <td class="p-2 relative border-r border-slate-100 dark:border-slate-800 group h-full">
+                            <div class="min-h-[80px] h-full">
+                                {% if session.name == 'Break' %}
+                                    <div class="h-full flex flex-col items-center justify-center opacity-40">
+                                        <span class="material-symbols-outlined text-amber-500 text-sm" dir="ltr">coffee</span>
+                                        <span class="text-[10px] font-black text-amber-600 uppercase mt-1">{% trans "Break" %}</span>
+                                    </div>
+                                {% else %}
+                                    {% if tt %}
+                                        <button onclick="openModal('{{ day_tuple.0 }}', '{{ session.id }}', '{{ tt.assignment.subject.id }}', '{{ tt.assignment.teacher.id }}')" class="w-full h-full bg-white dark:bg-slate-800 p-3 rounded-2xl border-l-4 border-primary shadow-sm hover:shadow-md hover:border-r-4 hover:-translate-y-0.5 transition-all text-left relative group/edit focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                            <div class="flex items-start justify-between">
+                                                <div class="overflow-hidden">
+                                                    <p class="text-xs font-black text-slate-900 dark:text-white truncate" title="{{ tt.assignment.subject.name }}">{{ tt.assignment.subject.name|truncatechars:15 }}</p>
+                                                    <p class="text-[10px] text-primary font-bold truncate">{{ tt.assignment.teacher.get_full_name|truncatechars:15 }}</p>
+                                                </div>
+                                                <span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-700 rounded text-[8px] font-black text-slate-500 shrink-0">{{ tt.classroom.name }}</span>
+                                            </div>
+                                            <!-- Edit Overlay -->
+                                            <div class="absolute inset-0 bg-primary/5 dark:bg-primary/10 rounded-r-xl opacity-0 group-hover/edit:opacity-100 transition-opacity flex items-center justify-center">
+                                                <div class="bg-primary text-white text-[10px] font-black uppercase px-2 py-1 rounded shadow-lg flex items-center gap-1">
+                                                    <span class="material-symbols-outlined text-[12px]" dir="ltr">edit</span> {% trans "Edit" %}
+                                                </div>
+                                            </div>
+                                        </button>
+                                    {% else %}
+                                        <button onclick="openModal('{{ day_tuple.0 }}', '{{ session.id }}')" class="w-full h-full min-h-[80px] rounded-2xl border-2 border-dashed border-slate-100 dark:border-slate-800 hover:border-primary/30 hover:bg-primary/5 transition-all flex items-center justify-center group/add">
+                                            <div class="flex flex-col items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                <span class="material-symbols-outlined text-primary text-sm" dir="ltr">add</span>
+                                                <span class="text-[10px] font-black text-primary uppercase">{% trans "Assign" %}</span>
+                                            </div>
+                                        </button>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Modal -->
+<div id="slotModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-[2.5rem] p-8 shadow-2xl scale-95 transition-all duration-300" id="modalContent">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-black">{% trans "Assign Slot" %}</h3>
+            <button onclick="closeModal()" class="size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-all">
+                <span class="material-symbols-outlined text-slate-400" dir="ltr">close</span>
+            </button>
+        </div>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            <input type="hidden" name="stream_id" value="{{ selected_stream.id }}">
+            
+            <div class="space-y-5">
+                <!-- Subject Selection -->
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-2 px-1">{% trans "Subject" %}</label>
+                    <div class="relative group">
+                        <select id="subjectSelect" name="subject" class="w-full rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 p-4 font-bold outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer" required>
+                            <option value="">{% trans "Select Subject" %}</option>
+                            {% for subject in subjects %}
+                            <option value="{{ subject.id }}">{{ subject.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none group-focus-within:text-primary transition-colors">expand_more</span>
+                    </div>
+                </div>
+
+                <!-- Teacher Selection -->
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-2 px-1">{% trans "Teacher" %}</label>
+                    <div class="relative group">
+                        <select name="teacher" id="assignmentSelect" class="w-full rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 p-4 font-bold outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" required disabled>
+                            <option value="">{% trans "Select Teacher" %}</option>
+                            {% for teacher in teachers %}
+                                {% for specialized_subject in teacher.specialized_subjects.all %}
+                                <option value="{{ teacher.id }}" data-subject="{{ specialized_subject.id }}">{{ teacher.get_full_name|default:teacher.username }}</option>
+                                {% endfor %}
+                            {% endfor %}
+                        </select>
+                        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none group-focus-within:text-primary transition-colors">expand_more</span>
+                    </div>
+                </div>
+
+                <!-- Day and Session in a 2-column grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-2 px-1">{% trans "Day" %}</label>
+                        <div class="relative group">
+                            <select name="day" id="modalDay" class="w-full rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 p-4 font-bold outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer" required>
+                                {% for day_code, day_name in days %}
+                                <option value="{{ day_code }}">{{ day_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block mb-2 px-1">{% trans "Session" %}</label>
+                        <div class="relative group">
+                            <select name="session" id="modalSession" class="w-full rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 p-4 font-bold outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer" required>
+                                {% for session in sessions %}
+                                <option value="{{ session.id }}">{{ session.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit" class="w-full bg-primary text-white font-black py-5 rounded-[1.5rem] shadow-xl shadow-primary/30 hover:shadow-primary/40 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 text-base">
+                    <span class="material-symbols-outlined font-bold" dir="ltr">verified</span>
+                    {% trans "Confirm Assignment" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal(day = null, session = null, subject = null, teacher = null) {
+        const modal = document.getElementById('slotModal');
+        const content = document.getElementById('modalContent');
+        const subjectSelect = document.getElementById('subjectSelect');
+        const assignmentSelect = document.getElementById('assignmentSelect');
+        
+        if (day) document.getElementById('modalDay').value = day;
+        if (session) document.getElementById('modalSession').value = session;
+        
+        if (subject) {
+            subjectSelect.value = subject;
+            subjectSelect.dispatchEvent(new Event('change'));
+            if (teacher) {
+                setTimeout(() => { assignmentSelect.value = teacher; }, 10);
+            }
+        } else {
+            subjectSelect.value = '';
+            subjectSelect.dispatchEvent(new Event('change'));
+        }
+        
+        modal.classList.remove('hidden');
+        setTimeout(() => content.classList.remove('scale-95'), 10);
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('slotModal');
+        const content = document.getElementById('modalContent');
+        content.classList.add('scale-95');
+        setTimeout(() => modal.classList.add('hidden'), 200);
+    }
+
+    document.getElementById('slotModal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const subjectSelect = document.getElementById('subjectSelect');
+        const assignmentSelect = document.getElementById('assignmentSelect');
+        if (subjectSelect && assignmentSelect) {
+            const allAssignments = Array.from(assignmentSelect.options).filter(opt => opt.value !== "");
+            subjectSelect.addEventListener('change', function() {
+                const selectedSubjectId = this.value;
+                assignmentSelect.value = '';
+                assignmentSelect.disabled = !selectedSubjectId;
+                assignmentSelect.innerHTML = '<option value="">{% trans "Select Teacher" %}</option>';
+                if (selectedSubjectId) {
+                    allAssignments.forEach(opt => {
+                        if (opt.dataset.subject === selectedSubjectId) {
+                            assignmentSelect.appendChild(opt.cloneNode(true));
+                        }
+                    });
+                }
+            });
+        }
+    });
+
+    const shiftFilter = document.getElementById('shiftFilter');
+    const streamSelector = document.getElementById('streamSelector');
+    if (shiftFilter && streamSelector) {
+        shiftFilter.addEventListener('change', function() {
+            const selectedShift = this.value;
+            const options = streamSelector.options;
+            for (let i = 1; i < options.length; i++) {
+                const streamShift = options[i].getAttribute('data-shift');
+                options[i].style.display = (selectedShift === 'ALL' || streamShift === selectedShift) ? '' : 'none';
+            }
+            if (streamSelector.value !== "" && streamSelector.options[streamSelector.selectedIndex].style.display === 'none') {
+                streamSelector.value = "";
+            }
+        });
+        if (shiftFilter.value !== 'ALL') shiftFilter.dispatchEvent(new Event('change'));
+    }
+</script>
+
+<!-- Term Switch Confirmation Modal -->
+<div id="termModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="size-12 rounded-2xl bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600">
+                <span class="material-symbols-outlined text-3xl">event_repeat</span>
+            </div>
+            <div>
+                <h3 class="text-xl font-black text-slate-900 dark:text-white">Switch Term</h3>
+                <p class="text-sm text-slate-500">Academic Year Transition</p>
+            </div>
+        </div>
+        
+        <p class="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+            Do you want to <strong class="text-indigo-600">continue the current schedule</strong> of the previous term? 
+            This will duplicate all timetable slots into <span id="targetTermName" class="font-black text-slate-900 dark:text-white"></span>.
+        </p>
+        
+        <div class="flex flex-col gap-3">
+            <button onclick="submitTermSwitch(true)" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
+                <span class="material-symbols-outlined">content_copy</span>
+                Yes, Copy Schedule
+            </button>
+            <button onclick="submitTermSwitch(false)" class="w-full py-4 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-900 dark:text-white rounded-2xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">delete_sweep</span>
+                No, Start Blank
+            </button>
+            <button onclick="closeTermModal()" class="w-full py-3 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 text-sm font-bold">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const originalTerm = "{{ active_year.current_term }}";
+    
+    function confirmTermSwitch(select) {
+        if (select.value === originalTerm) return;
+        
+        // If switching BACK to Term 1, don't ask to copy Term 2 into it (per user request)
+        if (select.value === 'TERM1') {
+            document.getElementById('selectedTermInput').value = select.value;
+            submitTermSwitch(false);
+            return;
+        }
+
+        // Only ask to copy schedule the VERY FIRST time Term 2 is activated
+        const isTerm2Initialized = "{{ active_year.is_term2_initialized }}" === "True";
+        if (select.value === 'TERM2' && isTerm2Initialized) {
+            document.getElementById('selectedTermInput').value = select.value;
+            submitTermSwitch(false);
+            return;
+        }
+        
+        document.getElementById('selectedTermInput').value = select.value;
+        document.getElementById('targetTermName').innerText = select.options[select.selectedIndex].getAttribute('data-label');
+        document.getElementById('termModal').classList.remove('hidden');
+    }
+    
+    function closeTermModal() {
+        document.getElementById('termModal').classList.add('hidden');
+        document.getElementById('termSelect').value = originalTerm; // Reset select
+    }
+    
+    function submitTermSwitch(copy) {
+        document.getElementById('copyScheduleInput').value = copy ? "true" : "false";
+        document.getElementById('termSwitchForm').submit();
+    }
+</script>
+{% endblock %}

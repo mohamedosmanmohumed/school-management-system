@@ -1,0 +1,211 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Edit Payment" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Messages -->
+    {% if messages %}
+        <div class="mb-6">
+            {% for message in messages %}
+                <div class="p-4 rounded-lg border {% if message.tags == 'success' %}bg-green-50 border-green-200 text-green-800{% elif message.tags == 'error' %}bg-red-50 border-red-200 text-red-800{% else %}bg-blue-50 border-blue-200 text-blue-800{% endif %}">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            {% if message.tags == 'success' %}
+                                <svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                            {% elif message.tags == 'error' %}
+                                <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                                </svg>
+                            {% else %}
+                                <svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                </svg>
+                            {% endif %}
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium">{{ message }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900 dark:text-white">
+                        {% trans "Edit Payment" %}
+                    </h1>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                        {% trans "Modify payment details for" %} {{ payment.student.user.get_full_name }} ({{ payment.student.admission_number }})
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="{% url 'payment_history' %}" 
+                       class="bg-gray-500 text-white rounded-lg px-4 py-2 hover:bg-gray-600 transition text-sm font-medium">
+                        {% trans "Back to History" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Form -->
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+        <form method="post" id="payment-form" class="p-6">
+            {% csrf_token %}
+            
+            <!-- Student Info -->
+            <div class="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                <h3 class="text-sm font-medium text-blue-800 dark:text-blue-200 mb-2">{% trans "Student Information" %}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <span class="font-medium">{% trans "Name:" %}</span>
+                        <span class="ml-2">{{ payment.student.user.get_full_name }}</span>
+                    </div>
+                    <div>
+                        <span class="font-medium">{% trans "Admission:" %}</span>
+                        <span class="ml-2">{{ payment.student.admission_number }}</span>
+                    </div>
+                    <div>
+                        <span class="font-medium">{% trans "Class:" %}</span>
+                        <span class="ml-2">{{ payment.student.current_level }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="{{ form.amount.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.amount.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.amount }}
+                    {% if form.amount.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.amount.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label for="{{ form.payment_method.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.payment_method.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.payment_method }}
+                    {% if form.payment_method.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.payment_method.errors }}
+                        </div>
+                    {% endif %}
+                    <p class="mt-1 text-sm text-gray-500">
+                        {% trans "Select payment method. Hybrid allows multiple payment methods." %}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Month and Year -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div>
+                    <label for="{{ form.payment_month.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.payment_month.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.payment_month }}
+                    {% if form.payment_month.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.payment_month.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label for="{{ form.payment_year.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.payment_year.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.payment_year }}
+                    {% if form.payment_year.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.payment_year.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Exchange Rate and SLSH Amount -->
+            <div class="grid grid-cols-2 gap-4 mt-6">
+                <div>
+                    <label for="{{ form.exchange_rate_display.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.exchange_rate_display.label }}
+                    </label>
+                    {{ form.exchange_rate_display }}
+                    <p class="mt-1 text-sm text-gray-500">
+                        {% trans "Current USD to SLSH exchange rate" %}
+                    </p>
+                </div>
+                
+                <div>
+                    <label for="{{ form.amount_slsh.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.amount_slsh.label }}
+                    </label>
+                    {{ form.amount_slsh }}
+                    <p class="mt-1 text-sm text-gray-500">
+                        {% trans "Automatically calculated SLSH amount" %}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="mt-6">
+                <label for="{{ form.notes.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ form.notes.label }}
+                </label>
+                {{ form.notes }}
+                {% if form.notes.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.notes.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="mt-8 flex items-center justify-end gap-4">
+                <a href="{% url 'payment_history' %}" 
+                   class="bg-gray-500 text-white rounded-lg px-6 py-3 hover:bg-gray-600 transition text-sm font-medium">
+                    {% trans "Cancel" %}
+                </a>
+                <button type="submit" 
+                        class="bg-blue-600 text-white rounded-lg px-6 py-3 hover:bg-blue-700 transition text-sm font-medium">
+                    {% trans "Update Payment" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // SLSH calculation functionality
+    const amountInput = document.getElementById('payment-amount');
+    const amountSlshInput = document.getElementById('id_amount_slsh');
+    const exchangeRateInput = document.getElementById('id_exchange_rate_display');
+    
+    function calculateSlsh() {
+        const amount = parseFloat(amountInput.value) || 0;
+        const rate = parseFloat(exchangeRateInput.value) || 0;
+        const slshAmount = amount * rate;
+        amountSlshInput.value = slshAmount.toFixed(2);
+    }
+    
+    if (amountInput) {
+        amountInput.addEventListener('input', calculateSlsh);
+    }
+});
+</script>
+{% endblock %}

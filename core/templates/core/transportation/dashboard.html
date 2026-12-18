@@ -1,0 +1,202 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Transportation Dashboard" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">{% trans "Transportation Management" %}</h1>
+        <p class="text-gray-600 mt-2">{% trans "Manage school vehicles, routes, and student transportation" %}</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-blue-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">directions_car</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Total Vehicles" %}</h3>
+                    <p class="text-2xl font-bold">{{ total_vehicles }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-green-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">check_circle</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Active Vehicles" %}</h3>
+                    <p class="text-2xl font-bold">{{ active_vehicles }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-purple-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">route</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Total Routes" %}</h3>
+                    <p class="text-2xl font-bold">{{ total_routes }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-orange-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">people_alt</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Students with Transport" %}</h3>
+                    <p class="text-2xl font-bold">{{ total_students_transport }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Transportation Cost -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gray-800 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">payments</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Monthly Transportation Cost" %}</h3>
+                    <p class="text-2xl font-bold">${{ total_monthly_cost|floatformat:2 }}</p>
+                    <p class="text-sm text-gray-300">{% trans "Total driver salaries per month" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">{% trans "Quick Actions" %}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'vehicle_create' %}" class="bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 flex items-center justify-center">
+                <span class="material-symbols-outlined mr-2">add</span> {% trans "Add Vehicle" %}
+            </a>
+            <a href="{% url 'route_create' %}" class="bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 flex items-center justify-center">
+                <span class="material-symbols-outlined mr-2">add</span> {% trans "Add Route" %}
+            </a>
+            <a href="{% url 'student_transportation_create' %}" class="bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 flex items-center justify-center">
+                <span class="material-symbols-outlined mr-2">person_add</span> {% trans "Assign Student" %}
+            </a>
+            <a href="{% url 'transportation_reports' %}" class="bg-gray-600 text-white px-4 py-3 rounded-lg hover:bg-gray-700 flex items-center justify-center">
+                <span class="material-symbols-outlined mr-2">analytics</span> {% trans "View Reports" %}
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Vehicles and Routes -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Recent Vehicles -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">{% trans "Recent Vehicles" %}</h2>
+            {% if recent_vehicles %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Name" %}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Type" %}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Capacity" %}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Status" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for vehicle in recent_vehicles %}
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ vehicle.name }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ vehicle.get_vehicle_type_display }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ vehicle.capacity }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                        {% if vehicle.status == 'ACTIVE' %}bg-green-100 text-green-800
+                                        {% elif vehicle.status == 'MAINTENANCE' %}bg-yellow-100 text-yellow-800
+                                        {% elif vehicle.status == 'OUT_OF_SERVICE' %}bg-red-100 text-red-800
+                                        {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                        {{ vehicle.get_status_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-gray-500">{% trans "No vehicles added yet" %}</p>
+            {% endif %}
+        </div>
+
+        <!-- Recent Routes -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">{% trans "Recent Routes" %}</h2>
+            {% if recent_routes %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Name" %}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Vehicle" %}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Students" %}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Status" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for route in recent_routes %}
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ route.name }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ route.vehicle.name }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ route.current_students_count }}/{{ route.vehicle.capacity }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    {% if route.is_active %}
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                            {% trans "Active" %}
+                                        </span>
+                                    {% else %}
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                                            {% trans "Inactive" %}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-gray-500">{% trans "No routes added yet" %}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">{% trans "Management" %}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="{% url 'vehicle_list' %}" class="border border-gray-300 rounded-lg p-4 hover:bg-gray-50 flex flex-col items-center text-center">
+                <span class="material-symbols-outlined text-2xl text-blue-600 mb-2">directions_car</span>
+                <span class="text-sm font-medium text-gray-900">{% trans "Manage Vehicles" %}</span>
+            </a>
+            <a href="{% url 'route_list' %}" class="border border-gray-300 rounded-lg p-4 hover:bg-gray-50 flex flex-col items-center text-center">
+                <span class="material-symbols-outlined text-2xl text-green-600 mb-2">route</span>
+                <span class="text-sm font-medium text-gray-900">{% trans "Manage Routes" %}</span>
+            </a>
+            <a href="{% url 'student_transportation_list' %}" class="border border-gray-300 rounded-lg p-4 hover:bg-gray-50 flex flex-col items-center text-center">
+                <span class="material-symbols-outlined text-2xl text-purple-600 mb-2">people_alt</span>
+                <span class="text-sm font-medium text-gray-900">{% trans "Student Assignments" %}</span>
+            </a>
+            <a href="{% url 'transportation_reports' %}" class="border border-gray-300 rounded-lg p-4 hover:bg-gray-50 flex flex-col items-center text-center">
+                <span class="material-symbols-outlined text-2xl text-gray-600 mb-2">analytics</span>
+                <span class="text-sm font-medium text-gray-900">{% trans "Reports" %}</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

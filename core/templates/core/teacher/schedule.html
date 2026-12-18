@@ -1,0 +1,150 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}My Schedule - EduManage{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header Section -->
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div>
+                <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "My Schedule" %}</h2>
+                <p class="text-slate-500">{% trans "Your complete weekly timetable." %}</p>
+            </div>
+            {% if active_year %}
+            <div class="flex items-center gap-2">
+                <span class="text-[9px] font-black text-primary uppercase tracking-widest bg-primary/10 px-2 py-1 rounded-full">{{ active_year.name }}</span>
+                <span class="text-[9px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-100 dark:bg-indigo-900/30 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-800/50 inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[11px]">event_repeat</span>
+                    {{ active_year.get_current_term_display }}
+                </span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+            <div class="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                <a href="?date={{ prev_week }}" class="p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-slate-100 dark:border-slate-800 text-slate-500 transition-all" title="Previous Week">
+                    <span class="material-symbols-outlined text-[20px]" dir="ltr">chevron_left</span>
+                </a>
+                <div class="px-4 py-2 text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest whitespace-nowrap bg-slate-50/50 dark:bg-slate-800/20">
+                    {{ week_range }}
+                </div>
+                <a href="?date={{ next_week }}" class="p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 border-l border-slate-100 dark:border-slate-800 text-slate-500 transition-all" title="Next Week">
+                    <span class="material-symbols-outlined text-[20px]" dir="ltr">chevron_right</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shift Filter (Conditional) -->
+    {% if config.has_multi_shift and assigned_shifts|length > 1 %}
+    <div class="flex items-center gap-2 mb-6 p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-fit shadow-sm">
+        <a href="?date={{ current_date|date:'Y-m-d' }}&shift=MORNING" 
+           class="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2
+           {% if selected_shift == 'MORNING' %}bg-primary text-white shadow-lg shadow-primary/20{% else %}text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800{% endif %}">
+            <span class="material-symbols-outlined text-sm" dir="ltr">sunny</span>
+            {% trans "Morning Shift" %}
+        </a>
+        <a href="?date={{ current_date|date:'Y-m-d' }}&shift=AFTERNOON" 
+           class="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2
+           {% if selected_shift == 'AFTERNOON' %}bg-primary text-white shadow-lg shadow-primary/20{% else %}text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800{% endif %}">
+            <span class="material-symbols-outlined text-sm" dir="ltr">wb_twilight</span>
+            {% trans "Afternoon Shift" %}
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Main Content (Days as Rows, Sessions as Columns) -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+        {% if total_sessions > 0 %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-left table-fixed min-w-[1000px]">
+                <thead>
+                    <tr class="bg-slate-50/50 dark:bg-slate-800/30">
+                        <th class="w-32 px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest border-r border-slate-100 dark:border-slate-800">{% trans "Day / Session" %}</th>
+                        {% for session in sessions %}
+                        <th class="px-6 py-4 text-xs font-black text-slate-900 dark:text-white uppercase tracking-widest text-center">
+                            <p>{{ session.name }}</p>
+                            <p class="text-[9px] text-slate-400 mt-1">{{ session.start_time|time:"H:i" }} - {{ session.end_time|time:"H:i" }}</p>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    {% for day_tuple, row in days_with_grid %}
+                    <tr>
+                        <td class="px-6 py-6 border-r border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/20">
+                            <p class="text-sm font-black text-slate-900 dark:text-white">{{ day_tuple.1 }}</p>
+                        </td>
+                        {% for slot in row %}
+                        {% with tt=slot.tt is_locked=slot.is_locked session=slot.session %}
+                        <td class="p-2 relative border-r border-slate-100 dark:border-slate-800 group h-full">
+                            <div class="min-h-[80px] h-full">
+                                {% if session.name == 'Break' %}
+                                    <!-- Break Slot -->
+                                    <div class="h-full flex flex-col items-center justify-center opacity-40">
+                                        <span class="material-symbols-outlined text-amber-500 text-sm" dir="ltr">coffee</span>
+                                        <span class="text-[10px] font-black text-amber-600 uppercase mt-1">{% trans "Break" %}</span>
+                                    </div>
+                                {% else %}
+                                {% if tt or slot.historical_assignment %}
+                                    <!-- Assigned or Historical Slot -->
+                                    {% with active_assignment=tt.assignment|default:slot.historical_assignment %}
+                                    <a href="{% if tt %}{% url 'take_attendance' tt.id %}{% else %}#{% endif %}?date={{ slot.date|date:'Y-m-d' }}" 
+                                       class="block w-full h-full p-3 rounded-2xl border-l-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group/slot
+                                        {% if not tt %}
+                                            bg-slate-100/50 dark:bg-slate-800/30 border-slate-300 opacity-90 cursor-default
+                                        {% elif is_locked %}
+                                            bg-slate-50 dark:bg-slate-800/50 border-slate-300 opacity-80 cursor-not-allowed grayscale
+                                        {% else %}
+                                            bg-white dark:bg-slate-800 border-indigo-500 hover:scale-[1.02]
+                                        {% endif %}">
+                                        <div class="overflow-hidden mb-2">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <span class="text-[8px] font-black uppercase tracking-tighter
+                                                    {% if not tt %}text-slate-500{% elif is_locked %}text-slate-400{% elif slot.is_overridden %}text-emerald-500{% else %}text-indigo-500{% endif %}">
+                                                    {% if not tt %}Previous Schedule{% elif is_locked %}Locked{% elif slot.is_overridden %}Manually Unlocked{% else %}Click to take attendance{% endif %}
+                                                </span>
+                                                <span class="material-symbols-outlined text-[12px] 
+                                                    {% if not tt %}text-slate-400{% elif is_locked %}text-slate-400{% elif slot.is_overridden %}text-emerald-500{% else %}text-indigo-500 opacity-0 group-hover/slot:opacity-100 transition-opacity{% endif %}" dir="ltr">{% if not tt %}history{% elif is_locked %}lock{% elif slot.is_overridden %}lock_open{% else %}event_available{% endif %}</span>
+                                            </div>
+                                            <p class="text-xs font-black text-slate-900 dark:text-white line-clamp-2" title="{{ active_assignment.subject.name }}">{{ active_assignment.subject.name }}</p>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-auto">
+                                            <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0
+                                                {% if not tt or is_locked %}bg-slate-100 dark:bg-slate-700 text-slate-500{% else %}bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400{% endif %}">
+                                                {{ active_assignment.stream.name }}{% if config.has_multi_shift %} ({{ active_assignment.stream.get_shift_display|first }}){% endif %}
+                                            </span>
+                                            {% if slot.is_submitted %}
+                                                <span class="material-symbols-outlined text-emerald-500 text-[14px]" dir="ltr" title="Attendance Submitted">check_circle</span>
+                                            {% endif %}
+                                        </div>
+                                    </a>
+                                    {% endwith %}
+                                {% else %}
+                                    <!-- Unassigned/Off Slot -->
+                                    <div class="w-full h-full min-h-[80px] rounded-2xl border-2 border-dashed border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center opacity-50">
+                                        <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-sm mb-1" dir="ltr">free_cancellation</span>
+                                        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest cursor-default">{% trans "Free" %}</span>
+                                    </div>
+                                {% endif %}
+                                {% endif %}
+                            </div>
+                        </td>
+                        {% endwith %}
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-12 text-center text-slate-500">
+            <span class="material-symbols-outlined text-4xl mb-4 opacity-50 block" dir="ltr">free_cancellation</span>
+            <p class="font-bold text-lg text-slate-700 dark:text-slate-300">{% trans "No classes scheduled" %}</p>
+            <p class="text-sm">{% trans "You don't have any classes assigned for this term." %}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

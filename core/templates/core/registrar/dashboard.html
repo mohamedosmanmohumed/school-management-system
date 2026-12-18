@@ -1,0 +1,208 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Registrar Command - EduManage{% endblock %}
+{% block content %}
+<!-- Dashboard Switcher -->
+{% include "core/_dashboard_switcher.html" %}
+
+<div class="mb-8 flex items-center justify-between">
+    <div>
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Registrar Command Center" %}</h2>
+        <p class="text-slate-500 dark:text-slate-400">{% trans "Institutional engine for identity, enrollment, and attendance." %}</p>
+    </div>
+    <div class="flex gap-3">
+        <a href="{% url 'student_registration' %}" class="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/20">
+            <span class="material-symbols-outlined text-sm" dir="ltr">person_add</span>
+            {% trans "New Student" %}
+        </a>
+        <a href="{% url 'teacher_registration' %}" class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-sm">
+            <span class="material-symbols-outlined text-sm" dir="ltr">badge</span>
+            {% trans "New Teacher" %}
+        </a>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <!-- Stats Cards -->
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+        <div class="size-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined" dir="ltr">group</span>
+        </div>
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{% trans "Total Students" %}</p>
+        <p class="text-4xl font-black text-slate-900 dark:text-white">{{ total_students }}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+        <div class="size-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined" dir="ltr">school</span>
+        </div>
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{% trans "Active Faculty" %}</p>
+        <p class="text-4xl font-black text-slate-900 dark:text-white">{{ total_teachers }}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+        <div class="size-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined" dir="ltr">schedule</span>
+        </div>
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{% trans "Active Sessions" %}</p>
+        <p class="text-4xl font-black text-slate-900 dark:text-white">{{ active_sessions }}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Pending Unlock Requests -->
+    {% if pending_unlock_requests %}
+    <div class="lg:col-span-2 bg-white dark:bg-slate-900 border-2 border-amber-200 dark:border-amber-900/30 p-8 rounded-3xl shadow-lg mb-6">
+        <h3 class="text-xl font-black mb-6 flex items-center gap-3 text-amber-600">
+            <span class="material-symbols-outlined animate-bounce" dir="ltr">lock_open</span>
+            {% trans "Pending Unlock Requests" %}
+            <span class="bg-amber-100 dark:bg-amber-900/40 text-amber-600 px-3 py-1 rounded-xl text-xs font-black ml-auto">{{ pending_unlock_requests|length }}</span>
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for req in pending_unlock_requests %}
+            <div class="bg-amber-50 dark:bg-amber-900/10 border border-amber-100 dark:border-amber-900/20 p-4 rounded-2xl flex flex-col justify-between group hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-all">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="size-12 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm text-amber-600 font-black shrink-0">
+                        {{ req.teacher.username|slice:":1"|upper }}
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-black text-slate-900 dark:text-white">{{ req.teacher.get_full_name }}</p>
+                        <p class="text-[10px] font-bold text-slate-500">{{ req.assignment.subject.name }} • {{ req.assignment.stream.name }}</p>
+                        <p class="text-[10px] font-black text-amber-600 uppercase tracking-widest mt-1">{{ req.session.name }} ({{ req.date|date:"M d" }})</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2 pt-2 border-t border-amber-200/50">
+                    <form action="{% url 'resolve_unlock_request' req.id %}" method="POST" class="flex-grow">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="approve">
+                        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-sm" dir="ltr">key</span>
+                            {% trans "Unlock Now" %}
+                        </button>
+                    </form>
+                    <form action="{% url 'resolve_unlock_request' req.id %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="deny">
+                        <button type="submit" class="p-2.5 bg-white dark:bg-slate-900 text-slate-400 hover:text-rose-600 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors">
+                            <span class="material-symbols-outlined text-sm" dir="ltr">close</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="text-xl font-black mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary" dir="ltr">bolt</span>
+            {% trans "Quick Operational Links" %}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="{% url 'attendance_management' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">how_to_reg</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Attendance Grid" %}</span>
+            </a>
+            <a href="{% url 'marks_audit' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">edit_document</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Marks Audit" %}</span>
+            </a>
+            <a href="{% url 'user_list' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">manage_accounts</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Identity Records" %}</span>
+            </a>
+            <a href="{% url 'timetable_builder' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">event_repeat</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Scheduling Hub" %}</span>
+            </a>
+            <a href="{% url 'manage_classes' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">account_tree</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Class Config" %}</span>
+            </a>
+            <a href="{% url 'stream_shuffle' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">shuffle</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Student Shuffle" %}</span>
+            </a>
+            <a href="{% url 'student_list' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">groups</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Student Inventory" %}</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Missed Attendance Alerts -->
+    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+        <h3 class="text-xl font-black mb-6 flex items-center gap-2 text-rose-500">
+            <span class="material-symbols-outlined" dir="ltr">warning</span>
+            <span class="flex-grow">{% trans "Missing Attendance Today" %}</span>
+            <span class="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl ml-auto">{{ today|date:"M d, Y" }}</span>
+        </h3>
+        
+        <div class="flex-grow overflow-y-auto max-h-[350px] pr-2 custom-scrollbar">
+            {% if missed_attendance %}
+            <div class="space-y-4">
+                {% for item in missed_attendance %}
+                <div class="p-4 bg-rose-50/50 dark:bg-rose-900/10 border border-rose-100 dark:border-rose-900/20 rounded-2xl flex items-center justify-between group hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-all">
+                    <div class="flex items-center gap-4">
+                        <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm text-rose-500 font-black">
+                            {{ item.teacher.username|slice:":1"|upper }}
+                        </div>
+                        <div>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">{{ item.teacher.get_full_name }}</p>
+                            <p class="text-[10px] font-bold text-slate-500">{{ item.subject.name }} • {{ item.stream.name }}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] font-black text-rose-600 uppercase tracking-widest">{{ item.session.name }}</p>
+                        <p class="text-[9px] font-bold text-slate-400">{{ item.session.start_time|time:"H:i" }} - {{ item.session.end_time|time:"H:i" }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="h-full flex flex-col items-center justify-center text-center py-10">
+                <div class="size-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-3xl" dir="ltr">check_circle</span>
+                </div>
+                <p class="text-sm font-black text-slate-900 dark:text-white">{% trans "All Caught Up!" %}</p>
+                <p class="text-xs text-slate-400 max-w-[200px] mt-1">{% trans "Attendance has been recorded for all scheduled sessions today." %}</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
+            <a href="{% url 'missed_attendance_report' %}" class="text-primary font-black text-[10px] uppercase tracking-widest hover:underline underline-offset-4 flex items-center gap-1.5 transition-all">
+                <span class="material-symbols-outlined text-base" dir="ltr">analytics</span>
+                {% trans "Full Missed Report" %}
+            </a>
+            <div class="h-4 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <a href="{% url 'absent_students_report' %}" class="text-rose-500 font-black text-[10px] uppercase tracking-widest hover:underline underline-offset-4 flex items-center gap-1.5 transition-all">
+                <span class="material-symbols-outlined text-base" dir="ltr">person_off</span>
+                {% trans "Full Absent Report" %}
+            </a>
+            <div class="h-4 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <a href="{% url 'attendance_management' %}?date={{ today|date:'Y-m-d' }}" class="text-slate-400 font-black text-[10px] uppercase tracking-widest hover:text-primary flex items-center gap-1.5 transition-all">
+                <span class="material-symbols-outlined text-base" dir="ltr">grid_view</span>
+                {% trans "Manage Grid" %}
+                <span class="material-symbols-outlined text-sm" dir="ltr">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

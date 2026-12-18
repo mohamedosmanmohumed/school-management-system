@@ -1,0 +1,135 @@
+{% load i18n %}
+{% load pdf_tags %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" {% if lang == 'ar' %}dir="rtl"{% endif %}>
+<head>
+    <meta charset="utf-8">
+    <style>
+        @font-face {
+            font-family: 'Amiri';
+            src: url('{{ font_regular }}');
+        }
+        @font-face {
+            font-family: 'Amiri';
+            font-weight: bold;
+            src: url('{{ font_bold }}');
+        }
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: {% if lang == 'ar' %}'Amiri', {% endif %}Arial, sans-serif;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 4px solid #135bec;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .school-name {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #135bec;
+            margin-bottom: 5px;
+        }
+        .student-info {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .student-info td {
+            padding: 5px;
+        }
+        .label {
+            font-weight: bold;
+            color: #666;
+            width: 30%;
+        }
+        table.marks {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table.marks th, table.marks td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        table.marks th {
+            background-color: #f6f6f8;
+            font-weight: bold;
+        }
+        .rtl-mirror {
+            text-align: right;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 10pt;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="school-name">{% if lang == 'ar' %}{{ config.name|ar_reshape }}{% else %}{{ config.name }}{% endif %}</div>
+        <div>{% if lang == 'ar' %}{{ config.address|ar_reshape }}{% else %}{{ config.address }}{% endif %}</div>
+        <div style="font-size: 18pt; margin-top: 10px; font-weight: bold;">
+            {% if lang == 'ar' %}{{ "تقرير نتيجه الطالب"|ar_reshape }}{% else %}STUDENT REPORT CARD{% endif %}
+        </div>
+    </div>
+
+    <table class="student-info">
+        <tr>
+            <td class="label">{% if lang == 'ar' %}{{ "الاسم:"|ar_reshape }}{% else %}Name:{% endif %}</td>
+            <td>{% if lang == 'ar' %}{{ student.user.get_full_name|ar_reshape }}{% else %}{{ student.user.get_full_name }}{% endif %}</td>
+            <td class="label">{% if lang == 'ar' %}{{ "رقم القبول:"|ar_reshape }}{% else %}Adm No:{% endif %}</td>
+            <td>{% if lang == 'ar' %}{{ student.admission_number|ar_reshape }}{% else %}{{ student.admission_number }}{% endif %}</td>
+        </tr>
+        <tr>
+            <td class="label">{% if lang == 'ar' %}{{ "المستوى:"|ar_reshape }}{% else %}Level:{% endif %}</td>
+            <td>{% if lang == 'ar' %}{{ student.current_level.name|ar_reshape }}{% else %}{{ student.current_level.name }}{% endif %}</td>
+            <td class="label">{% if lang == 'ar' %}{{ "الفصل:"|ar_reshape }}{% else %}Stream:{% endif %}</td>
+            <td>{% if lang == 'ar' %}{{ student.stream.name|ar_reshape }}{% else %}{{ student.stream.name }}{% endif %}</td>
+        </tr>
+        <tr>
+            <td class="label">{% if lang == 'ar' %}{{ "نسبة الحضور:"|ar_reshape }}{% else %}Attendance Rate:{% endif %}</td>
+            <td colspan="3" style="font-weight: bold; color: {% if attendance_percentage < 75 %}#ef4444{% else %}#135bec{% endif %};">
+                {{ attendance_percentage }}% 
+                <span style="font-weight: normal; font-size: 0.9em; color: #666;">
+                    ({% if lang == 'ar' %}{{ "تراكمي للعام الدراسي"|ar_reshape }}{% else %}Cumulative for the academic year{% endif %})
+                </span>
+            </td>
+        </tr>
+    </table>
+
+    <table class="marks">
+        <thead>
+            <tr>
+                <th>{% if lang == 'ar' %}{{ "المادة"|ar_reshape }}{% else %}Subject{% endif %}</th>
+                <th>{% if lang == 'ar' %}{{ "درجة نصف العام (40%)"|ar_reshape }}{% else %}Mid-term (40%){% endif %}</th>
+                <th>{% if lang == 'ar' %}{{ "درجة نهاية العام (60%)"|ar_reshape }}{% else %}Final Exam (60%){% endif %}</th>
+                <th>{% if lang == 'ar' %}{{ "المجموع"|ar_reshape }}{% else %}Total Score{% endif %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in grades %}
+            <tr>
+                <td style="text-align: {% if lang == 'ar' %}right{% else %}left{% endif %}; font-weight: bold;">
+                    {% if lang == 'ar' %}{{ grade.subject.name|ar_reshape }}{% else %}{{ grade.subject.name }}{% endif %}
+                </td>
+                <td>{{ grade.effective_mid_term|floatformat:1 }}</td>
+                <td>{{ grade.effective_final_exam|floatformat:1 }}</td>
+                <td style="font-weight: bold; color: {% if grade.total_score < 40 %}#ef4444{% else %}#10b981{% endif %};">
+                    {{ grade.total_score|floatformat:1 }}%
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>This is a computer-generated document. Issued on {{ date }}</p>
+    </div>
+</body>
+</html>

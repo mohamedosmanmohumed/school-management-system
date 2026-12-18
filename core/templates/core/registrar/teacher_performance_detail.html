@@ -1,0 +1,414 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ teacher.get_full_name }} - Performance Details{% endblock %}
+
+{% block extra_css %}
+<style>
+.metric-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    border-left: 4px solid #007bff;
+}
+.metric-card h5 {
+    color: #495057;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+.metric-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #007bff;
+}
+.metric-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.performance-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+.performance-header .teacher-name {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.performance-header .teacher-info {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.status-badge {
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-top: 15px;
+}
+.status-excellent { background: #28a745; color: white; }
+.status-very-good { background: #17a2b8; color: white; }
+.status-good { background: #ffc107; color: #212529; }
+.status-poor { background: #fd7e14; color: white; }
+.status-bad { background: #dc3545; color: white; }
+
+.progress-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+}
+.progress-ring circle {
+    transition: stroke-dashoffset 0.35s;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.activity-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+.activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e9ecef;
+}
+.activity-item {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+.activity-item::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #007bff;
+    border: 2px solid white;
+    box-shadow: 0 0 0 3px #e9ecef;
+}
+
+.session-card {
+    border-left: 4px solid #007bff;
+    margin-bottom: 15px;
+}
+.session-card.high-performance { border-left-color: #28a745; }
+.session-card.medium-performance { border-left-color: #ffc107; }
+.session-card.low-performance { border-left-color: #dc3545; }
+
+.assignment-card {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease;
+}
+.assignment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <a href="{% url 'teacher_performance_dashboard' %}?term={{ selected_term }}" class="btn btn-outline-secondary mb-2">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <h2 class="mb-1">Teacher Performance Details</h2>
+        </div>
+        <div>
+            <form method="post" action="{% url 'refresh_teacher_performance' %}" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="term" value="{{ selected_term }}">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Performance Header -->
+    <div class="performance-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="teacher-name">{{ teacher.get_full_name }}</div>
+                <div class="teacher-info">
+                    {{ teacher.email }} | {{ teacher.get_role_display }}
+                    {% if teacher.last_login %}
+                        | Last login: {{ teacher.last_login|date:"Y-m-d H:i" }}
+                    {% endif %}
+                </div>
+                <div class="mt-3">
+                    <span class="status-badge status-{{ performance.performance_status|lower }}">
+                        {{ performance.get_performance_status_display }}
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="metric-value">{{ performance.overall_score|floatformat:1 }}</div>
+                <div class="metric-label">Overall Score</div>
+                <div class="mt-2">
+                    <small>Academic Year: {{ academic_year.name }} | Term: {{ selected_term }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="row">
+        <!-- Attendance Performance -->
+        <div class="col-md-4">
+            <div class="metric-card">
+                <h5><i class="fas fa-user-check text-primary"></i> Attendance Performance</h5>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="metric-value">{{ performance.attendance_compliance_rate|floatformat:1 }}%</div>
+                        <div class="metric-label">Compliance Rate</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="metric-value">{{ performance.attendance_taken_sessions }}</div>
+                        <div class="metric-label">Sessions Taken</div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Total Sessions:</span>
+                        <strong>{{ performance.total_sessions }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span>Avg Time:</span>
+                        <strong>{{ performance.avg_attendance_time_minutes|floatformat:1 }} min</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Usage -->
+        <div class="col-md-4">
+            <div class="metric-card">
+                <h5><i class="fas fa-laptop text-success"></i> System Usage</h5>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="metric-value">{{ performance.total_logins }}</div>
+                        <div class="metric-label">Total Logins</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="metric-value">{{ performance.avg_daily_usage_minutes|floatformat:1 }}</div>
+                        <div class="metric-label">Daily Usage (min)</div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Last Login:</span>
+                        <strong>
+                            {% if performance.last_login %}
+                                {{ performance.last_login|date:"Y-m-d H:i" }}
+                            {% else %}
+                                Never
+                            {% endif %}
+                        </strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Activities -->
+        <div class="col-md-4">
+            <div class="metric-card">
+                <h5><i class="fas fa-graduation-cap text-warning"></i> Academic Activities</h5>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="metric-value">{{ performance.assessments_created }}</div>
+                        <div class="metric-label">Assessments</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="metric-value">{{ performance.grades_submitted }}</div>
+                        <div class="metric-label">Grades</div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Grade Submission:</span>
+                        <strong>{{ performance.grade_submission_rate|floatformat:1 }}%</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Recent Attendance Sessions -->
+        <div class="col-md-6">
+            <div class="metric-card">
+                <h5><i class="fas fa-clock text-info"></i> Recent Attendance Sessions</h5>
+                {% if recent_attendance_sessions %}
+                    {% for session in recent_attendance_sessions %}
+                        <div class="session-card card">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">{{ session.assignment.subject.name }}</h6>
+                                        <small class="text-muted">
+                                            {{ session.assignment.stream.name }} | {{ session.date|date:"Y-m-d" }}
+                                        </small>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted">{{ session.session.name }}</small>
+                                        {% if session.duration_minutes %}
+                                            <div class="small text-primary">{{ session.duration_minutes|floatformat:1 }} min</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <div class="progress" style="height: 4px;">
+                                        <div class="progress-bar" style="width: {{ session.completion_rate }}%"></div>
+                                    </div>
+                                    <small class="text-muted">
+                                        {{ session.students_marked }}/{{ session.total_students }} students ({{ session.completion_rate|floatformat:1 }}%)
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center py-3">No recent attendance sessions found.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Subject Assignments -->
+        <div class="col-md-6">
+            <div class="metric-card">
+                <h5><i class="fas fa-book text-secondary"></i> Subject Assignments</h5>
+                {% if assignments %}
+                    {% for assignment in assignments %}
+                        <div class="assignment-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ assignment.subject.name }}</h6>
+                                    <small class="text-muted">
+                                        {{ assignment.level.name }} - {{ assignment.stream.name }}
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    {% if assignment.has_assessments %}
+                                        <span class="badge bg-success">Assessments</span>
+                                    {% endif %}
+                                    {% if assignment.has_monthly_exams %}
+                                        <span class="badge bg-info">Monthly Exams</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center py-3">No subject assignments found for this term.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Timeline -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="metric-card">
+                <h5><i class="fas fa-history text-primary"></i> Recent Activity Timeline</h5>
+                {% if detailed_metrics.recent_activities %}
+                    <div class="activity-timeline">
+                        {% for activity in detailed_metrics.recent_activities %}
+                            <div class="activity-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong>{{ activity.get_activity_type_display }}</strong>
+                                        {% if activity.metadata.view_name %}
+                                            <small class="text-muted">({{ activity.metadata.view_name }})</small>
+                                        {% endif %}
+                                        <div class="small text-muted">
+                                            {{ activity.timestamp|date:"Y-m-d H:i:s" }}
+                                        </div>
+                                    </div>
+                                    {% if activity.duration_minutes %}
+                                        <small class="text-primary">{{ activity.duration_minutes|floatformat:1 }} min</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-3">No recent activity found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Add interactive features
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate metric values on page load
+    const metricValues = document.querySelectorAll('.metric-value');
+    metricValues.forEach(element => {
+        const finalValue = parseFloat(element.textContent);
+        if (!isNaN(finalValue)) {
+            let currentValue = 0;
+            const increment = finalValue / 50;
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= finalValue) {
+                    currentValue = finalValue;
+                    clearInterval(timer);
+                }
+                element.textContent = currentValue.toFixed(1);
+            }, 20);
+        }
+    });
+
+    // Add hover effects to cards
+    const cards = document.querySelectorAll('.metric-card, .assignment-card, .session-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+            this.style.transition = 'all 0.3s ease';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+
+// Auto-refresh functionality
+function startAutoRefresh() {
+    setInterval(() => {
+        console.log('Refreshing teacher performance data...');
+        location.reload();
+    }, 300000); // Refresh every 5 minutes
+}
+
+// Optional: Start auto-refresh
+// startAutoRefresh();
+</script>
+{% endblock %}

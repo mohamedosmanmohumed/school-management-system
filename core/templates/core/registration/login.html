@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Login - EduManage Admin{% endblock %}
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center">
+    <div class="max-w-md w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-8">
+        <div class="text-center mb-8">
+            <div class="size-16 bg-primary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
+                <span class="material-symbols-outlined text-4xl" dir="ltr">school</span>
+            </div>
+            <h2 class="text-2xl font-black tracking-tight">{% trans "EduManage Admin" %}</h2>
+            <p class="text-slate-500 text-sm mt-1">{% trans "Please sign in to access the system." %}</p>
+        </div>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">{% trans "Username" %}</label>
+                <input type="text" name="username" class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" required>
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">{% trans "Password" %}</label>
+                <input type="password" name="password" class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" required>
+            </div>
+            <button type="submit" class="w-full bg-primary text-white font-black py-4 rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all">
+                {% trans "Sign In" %}
+            </button>
+        </form>
+        {% if form.errors %}
+        <div class="mt-4 p-3 bg-red-50 text-red-600 rounded-lg text-sm font-medium text-center border border-red-100">
+            {% trans "Invalid username or password." %}
+        </div>
+        {% endif %}
+        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 text-center">
+            <p class="text-xs text-slate-400 font-medium">{% trans "EduFlow School Management System • v4.2.0" %}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

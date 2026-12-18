@@ -1,0 +1,213 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% if form.instance.pk %}{% trans "Edit Vehicle" %}{% else %}{% trans "Add Vehicle" %}{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">
+            {% if form.instance.pk %}{% trans "Edit Vehicle" %}{% else %}{% trans "Add Vehicle" %}{% endif %}
+        </h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-4">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Vehicle Name" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.name.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.vehicle_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Vehicle Type" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.vehicle_type }}
+                            {% if form.vehicle_type.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.vehicle_type.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label for="{{ form.license_plate.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "License Plate" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.license_plate }}
+                            {% if form.license_plate.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.license_plate.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.capacity.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Capacity" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.capacity }}
+                            <p class="mt-1 text-sm text-gray-500">{% trans "Number of students the vehicle can carry" %}</p>
+                            {% if form.capacity.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.capacity.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                        <div>
+                            <label for="{{ form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Status" %}
+                            </label>
+                            {{ form.status }}
+                            {% if form.status.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.status.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.driver_name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Driver Name" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.driver_name }}
+                            {% if form.driver_name.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.driver_name.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.driver_phone.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Driver Phone" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.driver_phone }}
+                            {% if form.driver_phone.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.driver_phone.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label for="{{ form.driver_salary.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                            {% trans "Driver Monthly Salary" %} <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-gray-500 sm:text-sm">$</span>
+                            </div>
+                            {{ form.driver_salary }}
+                        </div>
+                        <p class="mt-1 text-sm text-gray-500">{% trans "Monthly salary for transportation cost calculations" %}</p>
+                        {% if form.driver_salary.errors %}
+                            <p class="mt-1 text-sm text-red-600">
+                                {% for error in form.driver_salary.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-8 flex justify-end space-x-4">
+                        <a href="{% url 'vehicle_list' %}" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 inline-flex items-center">
+                            <span class="material-symbols-outlined mr-2">cancel</span> {% trans "Cancel" %}
+                        </a>
+                        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 inline-flex items-center">
+                            <span class="material-symbols-outlined mr-2">save</span> {% trans "Save Vehicle" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sidebar with help/info -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">{% trans "Vehicle Information" %}</h3>
+                <div class="space-y-4">
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Vehicle Name" %}</h4>
+                        <p class="text-sm text-gray-600">{% trans "A unique identifier for the vehicle (e.g., Bus 01, Van A)" %}</p>
+                    </div>
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Capacity" %}</h4>
+                        <p class="text-sm text-gray-600">{% trans "Maximum number of students this vehicle can transport" %}</p>
+                    </div>
+                    <div class="border-l-4 border-yellow-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Driver Salary" %}</h4>
+                        <p class="text-sm text-gray-600">{% trans "Monthly salary used for transportation cost calculations" %}</p>
+                    </div>
+                    <div class="border-l-4 border-purple-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Status" %}</h4>
+                        <p class="text-sm text-gray-600">
+                            <strong>Active:</strong> {% trans "Vehicle is in service" %}<br>
+                            <strong>Maintenance:</strong> {% trans "Vehicle is being repaired" %}<br>
+                            <strong>Out of Service:</strong> {% trans "Vehicle is not available" %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add Tailwind classes to form fields
+    const fields = document.querySelectorAll('input, select, textarea');
+    fields.forEach(field => {
+        // Remove any existing form-control class
+        field.classList.remove('form-control');
+        // Add Tailwind classes
+        field.classList.add('w-full', 'px-3', 'py-2', 'border', 'border-gray-300', 'rounded-md', 'focus:outline-none', 'focus:ring-2', 'focus:ring-blue-500', 'focus:border-blue-500');
+    });
+    
+    // Add left padding for salary input
+    const salaryField = document.getElementById('{{ form.driver_salary.id_for_label }}');
+    if (salaryField) {
+        salaryField.classList.add('pl-8');
+    }
+});
+</script>
+{% endblock %}

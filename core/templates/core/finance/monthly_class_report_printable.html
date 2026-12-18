@@ -1,0 +1,329 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Monthly Class Report" %} - {{ month_name }} {{ year_filter }}</title>
+    <style>
+        /* A4 Paper Size: 210mm x 297mm */
+        @page {
+            size: A4 portrait;
+            margin: 8mm;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 10px;
+            line-height: 1.3;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+        
+        .report-container {
+            width: 100%;
+            min-height: 281mm;
+            margin: 0 auto;
+            padding: 6mm;
+            box-sizing: border-box;
+            background: white;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1e40af;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .logo-left, .logo-right {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        
+        .header-center {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .school-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .school-address {
+            font-size: 9px;
+            color: #6b7280;
+            margin-bottom: 6px;
+            white-space: pre-line;
+        }
+        
+        .report-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .period {
+            font-size: 12px;
+            color: #374151;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .meta {
+            margin: 10pt 0 12pt 0;
+            font-size: 8pt;
+            color: #555;
+        }
+        
+        .meta table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .meta td {
+            padding: 2pt 6pt 2pt 0;
+            vertical-align: top;
+        }
+        
+        .meta .label {
+            font-weight: bold;
+            color: #333;
+            font-size: 8pt;
+        }
+        
+        .summary {
+            margin-bottom: 10pt;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .summary td {
+            border: 0.5pt solid #ddd;
+            padding: 6pt 8pt;
+            background: #f7f7f7;
+            font-size: 9pt;
+            font-weight: bold;
+        }
+        
+        .summary .num {
+            font-size: 12pt;
+            color: #1e40af;
+        }
+        
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4pt;
+        }
+        
+        table.data-table th {
+            background-color: #e8e8e8;
+            border: 1pt solid #bbb;
+            padding: 5pt 6pt;
+            text-align: left;
+            font-size: 8pt;
+            font-weight: bold;
+        }
+        
+        table.data-table td {
+            border: 1pt solid #ddd;
+            padding: 4pt 6pt;
+            vertical-align: top;
+            font-size: 8pt;
+        }
+        
+        .status-paid { 
+            color: #0a6; 
+            font-weight: bold; 
+            background: #e6ffed;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .status-unpaid { 
+            color: #a60; 
+            font-weight: bold; 
+            background: #fff3e0;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .status-free { 
+            color: #555; 
+            font-weight: bold; 
+            background: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .footer {
+            margin-top: 14pt;
+            font-size: 7pt;
+            color: #888;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 8px;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 72px;
+            color: #e5e7eb;
+            font-weight: bold;
+            opacity: 0.2;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .report-container {
+                border: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+    <script>
+        // Auto-print when page loads
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500);
+        };
+        
+        // Handle print completion
+        window.onafterprint = function() {
+            window.close();
+        };
+    </script>
+</head>
+<body>
+    <div class="report-container">
+        <div class="watermark">{% trans "MONTHLY REPORT" %}</div>
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                {% if school_config.logo %}
+                <img src="{{ school_config.logo.url }}" alt="School Logo" class="logo-left">
+                {% else %}
+                <div class="logo-left"></div>
+                {% endif %}
+                
+                <div class="header-center">
+                    <div class="school-name">{{ school_config.name }}</div>
+                    <div class="school-address">{{ school_config.address|default:"" }}</div>
+                </div>
+                
+                {% if school_config.logo %}
+                <img src="{{ school_config.logo.url }}" alt="School Logo" class="logo-right">
+                {% else %}
+                <div class="logo-right"></div>
+                {% endif %}
+            </div>
+            <div class="report-title">{% trans "Monthly Class Report" %}</div>
+            <div class="period">{{ month_name }} {{ year_filter }}</div>
+        </div>
+
+        <!-- Filters Information -->
+        <div class="meta">
+            <table>
+                <tr>
+                    {% if filter_shift %}
+                    <td><span class="label">{% trans "Shift" %}:</span> {{ filter_shift }}</td>
+                    {% endif %}
+                    {% if filter_level %}
+                    <td><span class="label">{% trans "Level" %}:</span> {{ filter_level }}</td>
+                    {% endif %}
+                    {% if filter_stream %}
+                    <td><span class="label">{% trans "Class" %}:</span> {{ filter_stream }}</td>
+                    {% endif %}
+                    {% if filter_status %}
+                    <td><span class="label">{% trans "Status" %}:</span> {{ filter_status|title }}</td>
+                    {% endif %}
+                    <td style="text-align: right;"><span class="label">{% trans "Generated" %}:</span> {{ generated_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Summary -->
+        <table class="summary">
+            <tr>
+                <td>{% trans "Total students" %} <span class="num">{{ total_students }}</span></td>
+                <td>{% trans "Paid" %} <span class="num">{{ paid_students }}</span></td>
+                <td>{% trans "Unpaid" %} <span class="num">{{ unpaid_students }}</span></td>
+                <td>{% trans "Free" %} <span class="num">{{ free_students }}</span></td>
+            </tr>
+        </table>
+
+        <!-- Student Data Table -->
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>{% trans "Admission Number" %}</th>
+                    <th>{% trans "Fullname" %}</th>
+                    <th>{% trans "Status" %}</th>
+                    <th>{% trans "Balance" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in student_data %}
+                {% with s=row.student %}
+                <tr>
+                    <td>{{ s.admission_number }}</td>
+                    <td>{{ s.user.get_full_name }}</td>
+                    <td>
+                        {% if row.free %}
+                        <span class="status-free">{% trans "FREE" %}</span>
+                        {% elif row.paid %}
+                        <span class="status-paid">{% trans "PAID" %}</span>
+                        {% else %}
+                        <span class="status-unpaid">{% trans "UNPAID" %}</span>
+                        {% endif %}
+                    </td>
+                    <td>${{ row.balance|floatformat:2 }}</td>
+                </tr>
+                {% endwith %}
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">{% trans "No students match the current filters." %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div><strong>{{ school_config.name }}</strong> - {% trans "Monthly Class Report" %}</div>
+            <div>{% trans "This report shows payment status for the selected period." %}</div>
+            <div style="margin-top: 4px; font-size: 6px;">{% trans "Generated on" %} {% now "F d, Y h:i A" %}</div>
+        </div>
+    </div>
+</body>
+</html>

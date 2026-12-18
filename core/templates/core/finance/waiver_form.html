@@ -1,0 +1,247 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Create Fee Waiver" %} - {{ student.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+        <nav class="flex mb-4" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="{% url 'finance_dashboard' %}" class="text-gray-700 hover:text-gray-900">
+                        {% trans "Finance Dashboard" %}
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <a href="{% url 'student_finance_detail' student.id %}" class="ml-1 text-gray-700 hover:text-gray-900 md:ml-2">
+                            {% trans "Student Finance" %}
+                        </a>
+                    </div>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ml-1 text-gray-500 md:ml-2 font-medium">{% trans "Add Waiver" %}</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+        
+        <h1 class="text-3xl font-bold text-gray-900">{% trans "Create Fee Waiver" %}</h1>
+        <p class="text-gray-600 mt-2">{% trans "Add fee waiver for" %} {{ student.user.get_full_name }}</p>
+    </div>
+
+    <!-- Student Info Card -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h3 class="text-lg font-medium text-gray-900">{{ student.user.get_full_name }}</h3>
+                <p class="text-gray-600">{{ student.admission_number }}</p>
+                <p class="text-sm text-gray-500 mt-1">
+                    {% if student.current_level %}
+                        {{ student.current_level.name }} {% if student.stream %}• {{ student.stream.name }}{% endif %}
+                    {% else %}
+                        {% trans "Level not assigned" %}
+                    {% endif %}
+                </p>
+            </div>
+            <div class="text-right">
+                <p class="text-sm text-gray-600">{% trans "Current Balance" %}</p>
+                <p class="text-2xl font-bold {% if student.finance.outstanding_balance > 0 %}text-red-600{% else %}text-green-600{% endif %}">
+                    ${{ student.finance.outstanding_balance|floatformat:2 }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow">
+        <form method="post" class="p-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="{{ form.fee_structure.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.fee_structure.label }}
+                    </label>
+                    {{ form.fee_structure }}
+                    {% if form.fee_structure.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.fee_structure.errors.0 }}</p>
+                    {% endif %}
+                    <p class="mt-1 text-sm text-gray-500">{% trans "Leave blank for general waiver that applies to all fees" %}</p>
+                </div>
+
+                <div>
+                    <label for="{{ form.waiver_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.waiver_type.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.waiver_type }}
+                    {% if form.waiver_type.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.waiver_type.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="{{ form.percentage.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.percentage.label }}
+                    </label>
+                    {{ form.percentage }}
+                    {% if form.percentage.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.percentage.errors.0 }}</p>
+                    {% endif %}
+                    <p class="mt-1 text-sm text-gray-500">{% trans "Enter percentage discount (0-100)" %}</p>
+                </div>
+
+                <div>
+                    <label for="{{ form.fixed_amount.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.fixed_amount.label }}
+                    </label>
+                    {{ form.fixed_amount }}
+                    {% if form.fixed_amount.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.fixed_amount.errors.0 }}</p>
+                    {% endif %}
+                    <p class="mt-1 text-sm text-gray-500">{% trans "Enter fixed amount discount" %}</p>
+                </div>
+
+                <div>
+                    <label for="{{ form.academic_year.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.academic_year.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.academic_year }}
+                    {% if form.academic_year.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.academic_year.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="{{ form.reason.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.reason.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.reason }}
+                    {% if form.reason.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ form.reason.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Waiver Preview -->
+            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <h4 class="text-sm font-medium text-blue-900 mb-2">{% trans "Waiver Preview" %}</h4>
+                <div class="text-sm text-blue-800">
+                    <p id="waiver-preview-text">
+                        {% trans "Select waiver type and enter values to see preview" %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end space-x-3">
+                <a href="{% url 'student_finance_detail' student.id %}" 
+                   class="bg-gray-300 text-gray-700 rounded-lg px-6 py-2 hover:bg-gray-400 transition">
+                    {% trans "Cancel" %}
+                </a>
+                <button type="submit" 
+                        class="bg-purple-600 text-white rounded-lg px-6 py-2 hover:bg-purple-700 transition">
+                    {% trans "Create Waiver" %}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Existing Waivers -->
+    {% if student.fee_waivers.exists %}
+        <div class="mt-8 bg-white rounded-lg shadow">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">{% trans "Existing Waivers" %}</h3>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    {% for waiver in student.fee_waivers.all %}
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium text-gray-900">{{ waiver.get_waiver_type_display }}</p>
+                                <p class="text-sm text-gray-600">
+                                    {% if waiver.fee_structure %}
+                                        {{ waiver.fee_structure.name }} • 
+                                    {% endif %}
+                                    {% if waiver.percentage > 0 %}
+                                        {{ waiver.percentage }}% discount
+                                    {% else %}
+                                        ${{ waiver.fixed_amount|floatformat:2 }} discount
+                                    {% endif %}
+                                    • {{ waiver.academic_year.name }}
+                                </p>
+                                <p class="text-sm text-gray-500 mt-1">{{ waiver.reason }}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-600">
+                                    {% trans "Approved by" %}: {{ waiver.approved_by.get_full_name }}
+                                </p>
+                                <p class="text-sm text-gray-500">{{ waiver.approved_date|date:"M d, Y" }}</p>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium 
+                                    {% if waiver.is_active %}bg-green-100 text-green-800{% else %}bg-gray-100 text-gray-800{% endif %}">
+                                    {% if waiver.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const percentageInput = document.getElementById('{{ form.percentage.id_for_label }}');
+    const fixedAmountInput = document.getElementById('{{ form.fixed_amount.id_for_label }}');
+    const feeStructureSelect = document.getElementById('{{ form.fee_structure.id_for_label }}');
+    const waiverTypeSelect = document.getElementById('{{ form.waiver_type.id_for_label }}');
+    const previewText = document.getElementById('waiver-preview-text');
+    
+    function updatePreview() {
+        const percentage = parseFloat(percentageInput.value) || 0;
+        const fixedAmount = parseFloat(fixedAmountInput.value) || 0;
+        const waiverType = waiverTypeSelect.options[waiverTypeSelect.selectedIndex]?.text || '';
+        
+        let preview = '';
+        
+        if (percentage > 0 && fixedAmount > 0) {
+            preview = '{% trans "Both percentage and fixed amount specified. Percentage will be applied first." %}';
+        } else if (percentage > 0) {
+            preview = `{% trans "Waiver" %}: ${percentage}% {% trans "discount" %} (${waiverType})`;
+        } else if (fixedAmount > 0) {
+            preview = `{% trans "Waiver" %}: $${fixedAmount.toFixed(2)} {% trans "discount" %} (${waiverType})`;
+        } else {
+            preview = '{% trans "Enter percentage or fixed amount to see waiver details" %}';
+        }
+        
+        previewText.textContent = preview;
+    }
+    
+    // Add event listeners
+    percentageInput.addEventListener('input', updatePreview);
+    fixedAmountInput.addEventListener('input', updatePreview);
+    waiverTypeSelect.addEventListener('change', updatePreview);
+    
+    // Auto-select current academic year
+    const academicYearSelect = document.getElementById('{{ form.academic_year.id_for_label }}');
+    if (academicYearSelect && academicYearSelect.value === '') {
+        for (let option of academicYearSelect.options) {
+            if (option.text.includes('Active') || option.text.includes('Current')) {
+                academicYearSelect.value = option.value;
+                break;
+            }
+        }
+    }
+    
+    // Initialize preview
+    updatePreview();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Previous Academic Years" %}{% endblock %}
+{% block content %}
+
+<div class="mb-8">
+    <h2 class="text-3xl font-black tracking-tight">{% trans "Previous Academic Years" %}</h2>
+    <p class="text-slate-500 mt-1">{% trans "Select a year to browse its attendance records and grade data." %}</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for year in years %}
+    <a href="{% url 'year_historical_data' year.id %}"
+       class="group bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-primary hover:shadow-lg transition-all flex flex-col gap-4">
+
+        <div class="flex items-start justify-between">
+            <div class="size-12 rounded-2xl flex items-center justify-center shrink-0
+                {% if year.status == 'ONGOING' %}bg-emerald-100 dark:bg-emerald-900/30
+                {% elif year.status == 'HOLIDAY' %}bg-amber-100 dark:bg-amber-900/30
+                {% else %}bg-slate-100 dark:bg-slate-800{% endif %}">
+                <span class="material-symbols-outlined text-xl
+                    {% if year.status == ' dir="ltr"ONGOING' %}text-emerald-600
+                    {% elif year.status == 'HOLIDAY' %}text-amber-500
+                    {% else %}text-slate-400{% endif %}">{% if year.status == 'ONGOING' %}radio_button_checked
+                    {% elif year.status == 'HOLIDAY' %}beach_access
+                    {% else %}check_circle{% endif %}</span>
+            </div>
+            <span class="text-[8px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border
+                {% if year.status == 'ONGOING' %}bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-900/20 dark:border-emerald-800
+                {% elif year.status == 'HOLIDAY' %}bg-amber-50 text-amber-600 border-amber-100 dark:bg-amber-900/20 dark:border-amber-800
+                {% else %}bg-slate-50 text-slate-400 border-slate-200 dark:bg-slate-800 dark:border-slate-700{% endif %}">
+                {{ year.get_status_display }}
+            </span>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-black group-hover:text-primary transition-colors">{{ year.name }}</h3>
+            <p class="text-xs text-slate-400 mt-1">
+                Started: {{ year.start_date|default:"—" }}
+                {% if year.end_date %} · Ended: {{ year.end_date }}{% endif %}
+            </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400 group-hover:text-primary transition-colors mt-auto">
+            <span class="material-symbols-outlined text-base" dir="ltr">history_edu</span>
+            {% trans "View Records" %} →
+        </div>
+    </a>
+    {% empty %}
+    <div class="col-span-3 py-20 text-center">
+        <span class="material-symbols-outlined text-5xl text-slate-300 block mb-4" dir="ltr">calendar_today</span>
+        <p class="text-slate-400 font-bold">{% trans "No academic years have been created yet." %}</p>
+        <a href="{% url 'academic_year_list' %}" class="mt-4 inline-flex items-center gap-2 text-primary text-sm font-bold hover:underline">
+            {% trans "Go to Academic Year Management" %}
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

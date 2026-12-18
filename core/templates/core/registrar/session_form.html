@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Create Session - EduManage{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="mb-8">
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Configure Institutional Session" %}</h2>
+        <p class="text-slate-500">{% trans "Defined sessions will be available for timetable scheduling." %}</p>
+    </div>
+
+    <form method="POST" class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        {% csrf_token %}
+        <div>
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">{% trans "Session Name" %}</label>
+            <input type="text" name="name" required class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-all" placeholder="{% trans "e.g. Session 1 or Morning Slot" %}">
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+            <div>
+                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">{% trans "Start Time" %}</label>
+                <input type="time" name="start_time" required class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-all">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">{% trans "End Time" %}</label>
+                <input type="time" name="end_time" required class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-all">
+            </div>
+        </div>
+
+        {% if config.has_multi_shift %}
+        <div>
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">{% trans "For Which Time Shift?" %}</label>
+            <select name="shift" required class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-all">
+                <option value="MORNING">{% trans "Morning studies" %}</option>
+                <option value="AFTERNOON">{% trans "Afternoon studies" %}</option>
+            </select>
+            <p class="text-[10px] text-slate-400 mt-2">{% trans "Classes in this shift will only see these time slots." %}</p>
+        </div>
+        {% endif %}
+
+        <div class="flex gap-4 pt-4">
+            <a href="{% url 'session_list' %}" class="grow bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 py-4 rounded-2xl font-bold text-center hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">{% trans "Cancel" %}</a>
+            <button type="submit" class="grow bg-primary text-white py-4 rounded-2xl font-black text-lg shadow-lg shadow-primary/20 hover:opacity-90 transition-all">
+                {% trans "Save Session" %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

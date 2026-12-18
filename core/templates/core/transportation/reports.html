@@ -1,0 +1,163 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Transportation Reports" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">{% trans "Transportation Reports" %}</h1>
+        <p class="text-gray-600 mt-2">{% trans "Overview of school transportation system" %}</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-blue-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">groups</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Total Students" %}</h3>
+                    <p class="text-2xl font-bold">{{ total_students }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-green-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">people_alt</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Students with Transport" %}</h3>
+                    <p class="text-2xl font-bold">{{ students_with_transport }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-purple-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">pie_chart</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Coverage" %}</h3>
+                    <p class="text-2xl font-bold">{{ transport_coverage|floatformat:1 }}%</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-orange-600 text-white rounded-lg shadow-lg p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <span class="material-symbols-outlined text-3xl">payments</span>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-medium">{% trans "Monthly Cost" %}</h3>
+                    <p class="text-2xl font-bold">${{ total_monthly_cost|floatformat:2 }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Route Utilization -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">{% trans "Route Utilization" %}</h2>
+        {% if route_utilization %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Route" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Vehicle" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Capacity" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Current Students" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Utilization" %}</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{% trans "Status" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for item in route_utilization %}
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ item.route.name }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-500">{{ item.route.vehicle.name }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ item.route.vehicle.capacity }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ item.route.current_students_count }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-blue-600 h-2.5 rounded-full {% if item.utilization > 90 %}bg-red-600{% elif item.utilization > 70 %}bg-yellow-600{% else %}bg-green-600{% endif %}" style="width: {{ item.utilization|floatformat:0 }}%"></div>
+                                </div>
+                                <div class="text-xs text-gray-600 mt-1">{{ item.utilization|floatformat:1 }}%</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    {% if item.status == 'Good' %}bg-green-100 text-green-800
+                                    {% elif item.status == 'High' %}bg-yellow-100 text-yellow-800
+                                    {% elif item.status == 'Full' %}bg-red-100 text-red-800
+                                    {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                    {{ item.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-gray-500">{% trans "No routes found" %}</p>
+        {% endif %}
+    </div>
+
+    <!-- Vehicle Types and Cost Summary -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Vehicle Types -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">{% trans "Vehicles by Type" %}</h2>
+            {% if vehicles_by_type %}
+                <div class="space-y-3">
+                    {% for item in vehicles_by_type %}
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm font-medium text-gray-700">{{ item.get_vehicle_type_display }}</span>
+                            <span class="px-3 py-1 text-sm font-semibold rounded-full bg-blue-100 text-blue-800">{{ item.count }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-gray-500">{% trans "No vehicles found" %}</p>
+            {% endif %}
+        </div>
+
+        <!-- Cost Summary -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">{% trans "Cost Summary" %}</h2>
+            <div class="space-y-4">
+                <div class="flex justify-between items-center pb-3 border-b border-gray-200">
+                    <span class="text-sm font-medium text-gray-700">{% trans "Total Monthly Cost:" %}</span>
+                    <span class="text-lg font-bold text-gray-900">${{ total_monthly_cost|floatformat:2 }}</span>
+                </div>
+                <div class="flex justify-between items-center pb-3 border-b border-gray-200">
+                    <span class="text-sm font-medium text-gray-700">{% trans "Annual Cost:" %}</span>
+                    <span class="text-lg font-bold text-gray-900">${{ annual_cost|floatformat:2 }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-medium text-gray-700">{% trans "Cost per Student:" %}</span>
+                    <span class="text-lg font-bold text-gray-900">${{ cost_per_student|floatformat:2 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="flex justify-center">
+        <a href="{% url 'transportation_dashboard' %}" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 inline-flex items-center">
+            <span class="material-symbols-outlined mr-2">arrow_back</span> {% trans "Back to Dashboard" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

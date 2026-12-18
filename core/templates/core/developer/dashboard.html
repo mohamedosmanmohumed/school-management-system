@@ -1,0 +1,160 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Developer Console - EduManage{% endblock %}
+{% block content %}
+<div class="mb-8 flex items-start justify-between">
+    <div>
+        <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-400">
+                <span class="material-symbols-outlined text-[14px]" dir="ltr">code</span>
+                {% trans "Developer Mode" %}
+            </span>
+        </div>
+        <h2 class="text-3xl font-black tracking-tight mb-1">{% trans "System Configuration" %}</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm">{% trans "Full access to all school settings and infrastructure configuration." %}</p>
+    </div>
+</div>
+
+<!-- Status Bar -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex items-center gap-4">
+        <div class="p-2.5 rounded-lg bg-violet-100 dark:bg-violet-900/30 text-violet-600">
+            <span class="material-symbols-outlined" dir="ltr">apartment</span>
+        </div>
+        <div>
+            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">{% trans "School" %}</p>
+            <p class="font-bold text-sm truncate max-w-[100px]">{{ config.name|default:"Not Set" }}</p>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex items-center gap-4">
+        <div class="p-2.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600">
+            <span class="material-symbols-outlined" dir="ltr">event_available</span>
+        </div>
+        <div>
+            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">{% trans "Active Year" %}</p>
+            <p class="font-bold text-sm">{{ active_year.name|default:"None" }}</p>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex items-center gap-4">
+        <div class="p-2.5 rounded-lg bg-sky-100 dark:bg-sky-900/30 text-sky-600">
+            <span class="material-symbols-outlined" dir="ltr">group</span>
+        </div>
+        <div>
+            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">{% trans "Users" %}</p>
+            <p class="font-bold text-sm">{{ total_users }}</p>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex items-center gap-4">
+        <div class="p-2.5 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-600">
+            <span class="material-symbols-outlined" dir="ltr">book</span>
+        </div>
+        <div>
+            <p class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">{% trans "Subjects" %}</p>
+            <p class="font-bold text-sm">{{ total_subjects }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Switcher -->
+{% include "core/_dashboard_switcher.html" %}
+
+<!-- Settings Sections -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+    <!-- School Identity -->
+    <a href="{% url 'school_config' %}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 hover:border-violet-400 hover:shadow-lg hover:shadow-violet-100 dark:hover:shadow-violet-900/20 transition-all hover:-translate-y-0.5">
+        <div class="flex items-start justify-between mb-4">
+            <div class="p-3 rounded-xl bg-violet-100 dark:bg-violet-900/30 text-violet-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">apartment</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 group-hover:text-violet-400 transition-colors" dir="ltr">arrow_forward</span>
+        </div>
+        <h3 class="font-bold text-base mb-1">{% trans "School Identity" %}</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{% trans "School name, logo, address, email, type and multi-shift settings." %}</p>
+        <div class="mt-4 flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-violet-50 dark:bg-violet-900/20 text-violet-600">{% trans "Config" %}</span>
+        </div>
+    </a>
+
+    <!-- Schedule Configuration -->
+    <a href="{% url 'schedule_config' %}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 hover:border-sky-400 hover:shadow-lg hover:shadow-sky-100 dark:hover:shadow-sky-900/20 transition-all hover:-translate-y-0.5">
+        <div class="flex items-start justify-between mb-4">
+            <div class="p-3 rounded-xl bg-sky-100 dark:bg-sky-900/30 text-sky-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">settings_input_component</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 group-hover:text-sky-400 transition-colors" dir="ltr">arrow_forward</span>
+        </div>
+        <h3 class="font-bold text-base mb-1">{% trans "Schedule Configuration" %}</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{% trans "Morning/afternoon session timing, break durations, sessions per day." %}</p>
+        <div class="mt-4 flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-900/20 text-sky-600">{% trans "Timing" %}</span>
+        </div>
+    </a>
+
+    <!-- Grade Scale -->
+    <a href="{% url 'grade_scale_management' %}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-100 dark:hover:shadow-emerald-900/20 transition-all hover:-translate-y-0.5">
+        <div class="flex items-start justify-between mb-4">
+            <div class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">format_list_numbered</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 group-hover:text-emerald-400 transition-colors" dir="ltr">arrow_forward</span>
+        </div>
+        <h3 class="font-bold text-base mb-1">{% trans "Grade Scale" %}</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{% trans "Define grade letters, score bands, and remarks (A+, A, B, C, F...)." %}</p>
+        <div class="mt-4 flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600">{% trans "Grading" %}</span>
+        </div>
+    </a>
+
+    <!-- Academic Sessions -->
+    <a href="{% url 'session_list' %}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-100 dark:hover:shadow-amber-900/20 transition-all hover:-translate-y-0.5">
+        <div class="flex items-start justify-between mb-4">
+            <div class="p-3 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">timer</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 group-hover:text-amber-400 transition-colors" dir="ltr">arrow_forward</span>
+        </div>
+        <h3 class="font-bold text-base mb-1">{% trans "Academic Sessions" %}</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{% trans "Manage named class periods and time slots used for timetabling." %}</p>
+        <div class="mt-4 flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-900/20 text-amber-600">{% trans "Periods" %}</span>
+        </div>
+    </a>
+
+    <!-- Academic Years -->
+    <a href="{% url 'academic_year_list' %}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 hover:border-rose-400 hover:shadow-lg hover:shadow-rose-100 dark:hover:shadow-rose-900/20 transition-all hover:-translate-y-0.5">
+        <div class="flex items-start justify-between mb-4">
+            <div class="p-3 rounded-xl bg-rose-100 dark:bg-rose-900/30 text-rose-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">event_available</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 group-hover:text-rose-400 transition-colors" dir="ltr">arrow_forward</span>
+        </div>
+        <h3 class="font-bold text-base mb-1">{% trans "Academic Years" %}</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{% trans "Start, end, and manage academic years and terms." %}</p>
+        <div class="mt-4 flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-900/20 text-rose-600">{% trans "Calendar" %}</span>
+            {% if active_year %}
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600">
+                {{ active_year.get_current_term_display }}
+            </span>
+            {% endif %}
+        </div>
+    </a>
+
+    <!-- Subjects -->
+    <a href="{% url 'subject_list' %}" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 hover:border-indigo-400 hover:shadow-lg hover:shadow-indigo-100 dark:hover:shadow-indigo-900/20 transition-all hover:-translate-y-0.5">
+        <div class="flex items-start justify-between mb-4">
+            <div class="p-3 rounded-xl bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">book</span>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 group-hover:text-indigo-400 transition-colors" dir="ltr">arrow_forward</span>
+        </div>
+        <h3 class="font-bold text-base mb-1">{% trans "Subjects" %}</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{% trans "Manage the school's subject catalogue and codes." %}</p>
+        <div class="mt-4 flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600">{{ total_subjects }} {% trans "subjects" %}</span>
+        </div>
+    </a>
+
+</div>
+{% endblock %}

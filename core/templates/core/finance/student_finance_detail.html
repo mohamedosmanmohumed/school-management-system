@@ -1,0 +1,326 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Student Finance Details" %} - {{ student.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+        <nav class="flex mb-4" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="{% url 'finance_dashboard' %}" class="text-gray-700 hover:text-gray-900">
+                        {% trans "Finance Dashboard" %}
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <a href="{% url 'student_finance_list' %}" class="ml-1 text-gray-700 hover:text-gray-900 md:ml-2">
+                            {% trans "Student Finance" %}
+                        </a>
+                    </div>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ml-1 text-gray-500 md:ml-2 font-medium">{{ student.user.get_full_name }}</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+        
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">{{ student.user.get_full_name }}</h1>
+                <p class="text-gray-600 mt-1">{{ student.admission_number }}</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'create_payment_for_student' student.id %}" 
+                   class="bg-blue-600 text-white rounded-lg px-4 py-2 hover:bg-blue-700 transition">
+                    {% trans "Record Payment" %}
+                </a>
+                <a href="{% url 'create_waiver' student.id %}" 
+                   class="bg-purple-600 text-white rounded-lg px-4 py-2 hover:bg-purple-700 transition">
+                    {% trans "Add Waiver" %}
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Info Card -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <h3 class="text-sm font-medium text-gray-500">{% trans "Current Level" %}</h3>
+                <p class="mt-1 text-lg font-medium text-gray-900">
+                    {% if student.current_level %}
+                        {{ student.current_level.name }}
+                    {% else %}
+                        {% trans "Not Assigned" %}
+                    {% endif %}
+                </p>
+            </div>
+            <div>
+                <h3 class="text-sm font-medium text-gray-500">{% trans "Stream" %}</h3>
+                <p class="mt-1 text-lg font-medium text-gray-900">
+                    {% if student.stream %}
+                        {{ student.stream.name }} ({{ student.stream.get_shift_display }})
+                    {% else %}
+                        {% trans "Not Assigned" %}
+                    {% endif %}
+                </p>
+            </div>
+            <div>
+                <h3 class="text-sm font-medium text-gray-500">{% trans "Status" %}</h3>
+                <p class="mt-1">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                        {% if student.status == 'ACTIVE' %}bg-green-100 text-green-800
+                        {% elif student.status == 'GRADUATED' %}bg-blue-100 text-blue-800
+                        {% else %}bg-gray-100 text-gray-800{% endif %}">
+                        {{ student.get_status_display }}
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Summary -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Finance Status -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">{% trans "Financial Status" %}</h3>
+            
+            <form method="post" class="mb-6">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        {{ form.is_free_student }}
+                        <label for="{{ form.is_free_student.id_for_label }}" class="ml-2 text-sm font-medium text-gray-700">
+                            {% trans "Free Student" %}
+                        </label>
+                    </div>
+                    <div>
+                        {{ form.free_student_reason }}
+                        {% if form.free_student_reason.help_text %}
+                            <p class="mt-1 text-sm text-gray-500">{{ form.free_student_reason.help_text }}</p>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="bg-gray-600 text-white rounded-lg px-4 py-2 hover:bg-gray-700 transition">
+                        {% trans "Update" %}
+                    </button>
+                </div>
+            </form>
+
+            <div class="space-y-3 pt-4 border-t border-gray-200">
+                <div class="flex justify-between">
+                    <span class="text-sm text-gray-600">{% trans "Total Fees Required" %}</span>
+                    <span class="font-medium">${{ finance.total_fees_required|floatformat:2 }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-sm text-gray-600">{% trans "Total Fees Paid" %}</span>
+                    <span class="font-medium text-green-600">${{ finance.total_fees_paid|floatformat:2 }}</span>
+                </div>
+                <div class="flex justify-between pt-3 border-t border-gray-200">
+                    <span class="text-sm font-medium text-gray-900">{% trans "Outstanding Balance" %}</span>
+                    <span class="font-bold text-lg {% if finance.outstanding_balance > 0 %}text-red-600{% else %}text-green-600{% endif %}">
+                        ${{ finance.outstanding_balance|floatformat:2 }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Status -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">{% trans "Payment Status" %}</h3>
+            
+            <div class="text-center py-8">
+                {% if finance.is_free_student %}
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-2xl font-bold text-blue-600 mb-2">{% trans "FREE STUDENT" %}</p>
+                    <p class="text-gray-600">{{ finance.free_student_reason|default:"No reason specified" }}</p>
+                {% elif finance.outstanding_balance <= 0 %}
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-2xl font-bold text-green-600 mb-2">{% trans "FULLY PAID" %}</p>
+                    <p class="text-gray-600">{% trans "All fees have been paid" %}</p>
+                {% elif finance.total_fees_paid > 0 %}
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-2xl font-bold text-yellow-600 mb-2">{% trans "PARTIALLY PAID" %}</p>
+                    <p class="text-gray-600">${{ finance.outstanding_balance|floatformat:2 }} {% trans "remaining" %}</p>
+                {% else %}
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-2xl font-bold text-red-600 mb-2">{% trans "UNPAID" %}</p>
+                    <p class="text-gray-600">{% trans "No payments recorded yet" %}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="bg-white rounded-lg shadow">
+        <div class="border-b border-gray-200">
+            <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                <button onclick="showTab('payments')" id="payments-tab" 
+                        class="tab-button py-4 px-1 border-b-2 font-medium text-sm border-blue-500 text-blue-600">
+                    {% trans "Payment History" %} ({{ payments.count }})
+                </button>
+                <button onclick="showTab('invoices')" id="invoices-tab"
+                        class="tab-button py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    {% trans "Invoices" %} ({{ invoices.count }})
+                </button>
+                <button onclick="showTab('waivers')" id="waivers-tab"
+                        class="tab-button py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    {% trans "Fee Waivers" %} ({{ waivers.count }})
+                </button>
+            </nav>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="payments-content" class="tab-content p-6">
+            {% if payments %}
+                <div class="space-y-4">
+                    {% for payment in payments %}
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium text-gray-900">{{ payment.receipt_number }}</p>
+                                <p class="text-sm text-gray-600">{{ payment.get_payment_method_display }} • {{ payment.payment_date|date:"M d, Y H:i" }}</p>
+                                {% if payment.notes %}
+                                    <p class="text-sm text-gray-500 mt-1">{{ payment.notes }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="text-right">
+                                <p class="font-medium text-gray-900">${{ payment.amount|floatformat:2 }}</p>
+                                <p class="text-sm text-gray-600">{{ payment.get_status_display }}</p>
+                                <a href="{% url 'payment_receipt' payment.id %}" 
+                                   class="text-sm text-blue-600 hover:text-blue-900 mt-1 inline-block">
+                                    {% trans "View Receipt" %}
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">{% trans "No payments recorded" %}</h3>
+                    <p class="mt-1 text-sm text-gray-500">{% trans "This student hasn't made any payments yet." %}</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Invoices Tab -->
+        <div id="invoices-content" class="tab-content p-6 hidden">
+            {% if invoices %}
+                <div class="space-y-4">
+                    {% for invoice in invoices %}
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium text-gray-900">{{ invoice.invoice_number }}</p>
+                                <p class="text-sm text-gray-600">{{ invoice.get_term_display }} • Due: {{ invoice.due_date|date:"M d, Y" }}</p>
+                                {% if invoice.notes %}
+                                    <p class="text-sm text-gray-500 mt-1">{{ invoice.notes }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="text-right">
+                                <p class="font-medium text-gray-900">${{ invoice.total_amount|floatformat:2 }}</p>
+                                <p class="text-sm text-gray-600">{{ invoice.get_status_display }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">{% trans "No invoices found" %}</h3>
+                    <p class="mt-1 text-sm text-gray-500">{% trans "No invoices have been generated for this student." %}</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Waivers Tab -->
+        <div id="waivers-content" class="tab-content p-6 hidden">
+            {% if waivers %}
+                <div class="space-y-4">
+                    {% for waiver in waivers %}
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium text-gray-900">{{ waiver.get_waiver_type_display }}</p>
+                                <p class="text-sm text-gray-600">
+                                    {% if waiver.percentage > 0 %}
+                                        {{ waiver.percentage }}% discount
+                                    {% else %}
+                                        ${{ waiver.fixed_amount|floatformat:2 }} discount
+                                    {% endif %}
+                                    • {{ waiver.academic_year.name }}
+                                </p>
+                                <p class="text-sm text-gray-500 mt-1">{{ waiver.reason }}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-600">
+                                    {% trans "Approved by" %} {{ waiver.approved_by.get_full_name }}
+                                </p>
+                                <p class="text-sm text-gray-500">{{ waiver.approved_date|date:"M d, Y" }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-12">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">{% trans "No waivers found" %}</h3>
+                    <p class="mt-1 text-sm text-gray-500">{% trans "This student doesn't have any fee waivers." %}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function showTab(tabName) {
+    // Hide all content
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+    });
+    
+    // Remove active state from all tabs
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('border-blue-500', 'text-blue-600');
+        button.classList.add('border-transparent', 'text-gray-500');
+    });
+    
+    // Show selected content
+    document.getElementById(tabName + '-content').classList.remove('hidden');
+    
+    // Add active state to selected tab
+    const activeTab = document.getElementById(tabName + '-tab');
+    activeTab.classList.remove('border-transparent', 'text-gray-500');
+    activeTab.classList.add('border-blue-500', 'text-blue-600');
+}
+</script>
+{% endblock %}

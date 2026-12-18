@@ -1,0 +1,102 @@
+{% load i18n %}
+{% if user.role == 'DEVELOPER' or request.GET.developer_mode %}
+<!-- Dashboard Switcher Component -->
+<div class="mb-8">
+    <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-slate-400 text-[18px]" dir="ltr">swap_horiz</span>
+        <h3 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400">{% trans "Switch Dashboard" %}</h3>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+
+        <!-- Developer -->
+        <button onclick="switchDashboard('developer')"
+            class="dashboard-switcher group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-violet-400 hover:shadow-md hover:shadow-violet-100 dark:hover:shadow-violet-900/20 transition-all hover:-translate-y-0.5 text-center"
+            data-dashboard="developer">
+            <div class="p-3 rounded-xl bg-violet-100 dark:bg-violet-900/30 text-violet-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">code</span>
+            </div>
+            <div>
+                <p class="font-bold text-sm leading-tight">{% trans "Developer" %}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">{% trans "Dev Console" %}</p>
+            </div>
+        </button>
+
+        <!-- Admin -->
+        <button onclick="switchDashboard('admin')"
+            class="dashboard-switcher group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-violet-400 hover:shadow-md hover:shadow-violet-100 dark:hover:shadow-violet-900/20 transition-all hover:-translate-y-0.5 text-center"
+            data-dashboard="admin">
+            <div class="p-3 rounded-xl bg-violet-100 dark:bg-violet-900/30 text-violet-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">admin_panel_settings</span>
+            </div>
+            <div>
+                <p class="font-bold text-sm leading-tight">{% trans "Admin" %}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">{% trans "Management" %}</p>
+            </div>
+        </button>
+
+        <!-- Registrar -->
+        <button onclick="switchDashboard('registrar')"
+            class="dashboard-switcher group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-sky-400 hover:shadow-md hover:shadow-sky-100 dark:hover:shadow-sky-900/20 transition-all hover:-translate-y-0.5 text-center"
+            data-dashboard="registrar">
+            <div class="p-3 rounded-xl bg-sky-100 dark:bg-sky-900/30 text-sky-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">manage_accounts</span>
+            </div>
+            <div>
+                <p class="font-bold text-sm leading-tight">{% trans "Registrar" %}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">{% trans "Students & Staff" %}</p>
+            </div>
+        </button>
+
+        <!-- Academic -->
+        <button onclick="switchDashboard('academic')"
+            class="dashboard-switcher group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-emerald-400 hover:shadow-md hover:shadow-emerald-100 dark:hover:shadow-emerald-900/20 transition-all hover:-translate-y-0.5 text-center"
+            data-dashboard="academic">
+            <div class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">school</span>
+            </div>
+            <div>
+                <p class="font-bold text-sm leading-tight">{% trans "Academic" %}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">{% trans "Timetable & Classes" %}</p>
+            </div>
+        </button>
+
+        <!-- Teacher -->
+        <button onclick="switchDashboard('teacher')"
+            class="dashboard-switcher group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-amber-400 hover:shadow-md hover:shadow-amber-100 dark:hover:shadow-amber-900/20 transition-all hover:-translate-y-0.5 text-center"
+            data-dashboard="teacher">
+            <div class="p-3 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">badge</span>
+            </div>
+            <div>
+                <p class="font-bold text-sm leading-tight">{% trans "Teacher" %}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">{% trans "Attendance & Grades" %}</p>
+            </div>
+        </button>
+
+        <!-- Student -->
+        <button onclick="switchDashboard('student')"
+            class="dashboard-switcher group flex flex-col items-center gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-rose-400 hover:shadow-md hover:shadow-rose-100 dark:hover:shadow-rose-900/20 transition-all hover:-translate-y-0.5 text-center"
+            data-dashboard="student">
+            <div class="p-3 rounded-xl bg-rose-100 dark:bg-rose-900/30 text-rose-600 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined" dir="ltr">groups</span>
+            </div>
+            <div>
+                <p class="font-bold text-sm leading-tight">{% trans "Student" %}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">{% trans "Student View" %}</p>
+            </div>
+        </button>
+
+    </div>
+</div>
+
+<!-- Current Dashboard Indicator -->
+<div class="mb-6 p-4 bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800 rounded-xl">
+    <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-violet-600" dir="ltr">info</span>
+        <div>
+            <p class="text-sm font-bold text-violet-900 dark:text-violet-100">{% trans "Developer Mode Active" %}</p>
+            <p class="text-xs text-violet-700 dark:text-violet-300">{% trans "Currently viewing:" %} <span id="current-dashboard-name" class="font-black">{% trans "Developer Console" %}</span></p>
+        </div>
+    </div>
+</div>
+{% endif %}

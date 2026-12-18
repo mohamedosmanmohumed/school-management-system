@@ -1,0 +1,211 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{% trans "Schedule Configuration" %}</h1>
+            <p class="text-slate-500 dark:text-slate-400">{% trans "Automate your school's daily session structure." %}</p>
+        </div>
+        <form method="POST" action="{% url 'generate_sessions_view' %}" onsubmit="return confirm('This will delete all existing sessions and recreate them. Existing timetable slots may be affected. Proceed?')">
+            {% csrf_token %}
+            <button type="submit" class="px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-rose-200 flex items-center gap-2">
+                <span class="material-symbols-outlined" dir="ltr">auto_fix</span>
+                {% trans "Generate Sessions" %}
+            </button>
+        </form>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Configuration Form -->
+        <div class="lg:col-span-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
+            <div class="mb-6">
+                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">{% trans "Configure For Shift" %}</label>
+                <select id="shiftSelector" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary transition-all font-bold">
+                    <option value="morning">{% trans "Morning Shift" %}</option>
+                    {% if config.has_multi_shift %}
+                    <option value="afternoon">{% trans "Afternoon Shift" %}</option>
+                    {% endif %}
+                </select>
+            </div>
+
+            <form method="POST" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Morning Shift Parameters -->
+                <div id="morning_config" class="space-y-4">
+                    <h4 class="text-[10px] font-black text-sky-500 uppercase tracking-widest flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-sm">sunny</span>
+                        {% trans "Morning Parameters" %}
+                    </h4>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.morning_start_time.label }}</label>
+                        {{ form.morning_start_time }}
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.morning_sessions_per_day.label }}</label>
+                            {{ form.morning_sessions_per_day }}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.morning_session_duration.label }}</label>
+                            {{ form.morning_session_duration }}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.morning_break_after.label }}</label>
+                            {{ form.morning_break_after }}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.morning_break_duration.label }}</label>
+                            {{ form.morning_break_duration }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Afternoon Shift Parameters -->
+                {% if config.has_multi_shift %}
+                <div id="afternoon_config" class="space-y-4 hidden">
+                    <h4 class="text-[10px] font-black text-amber-500 uppercase tracking-widest flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-sm">wb_twilight</span>
+                        {% trans "Afternoon Parameters" %}
+                    </h4>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.afternoon_start_time.label }}</label>
+                        {{ form.afternoon_start_time }}
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.afternoon_sessions_per_day.label }}</label>
+                            {{ form.afternoon_sessions_per_day }}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.afternoon_session_duration.label }}</label>
+                            {{ form.afternoon_session_duration }}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.afternoon_break_after.label }}</label>
+                            {{ form.afternoon_break_after }}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ form.afternoon_break_duration.label }}</label>
+                            {{ form.afternoon_break_duration }}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Hidden Single-Shift Compat Fields -->
+                <div class="hidden">
+                    {{ form.sessions_per_day }}
+                    {{ form.session_duration }}
+                    {{ form.break_after_session }}
+                    {{ form.break_duration }}
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-slate-900 dark:bg-primary text-white rounded-xl font-bold hover:opacity-90 transition-all shadow-lg">
+                    {% trans "Update Parameters" %}
+                </button>
+            </form>
+
+            <script>
+                document.getElementById('shiftSelector').addEventListener('change', function() {
+                    const morning = document.getElementById('morning_config');
+                    const afternoon = document.getElementById('afternoon_config');
+                    
+                    if (this.value === 'morning') {
+                        morning.classList.remove('hidden');
+                        if (afternoon) afternoon.classList.add('hidden');
+                    } else {
+                        morning.classList.add('hidden');
+                        if (afternoon) afternoon.classList.remove('hidden');
+                    }
+                });
+            </script>
+        </div>
+
+        <!-- Current Sessions Preview -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest">{% trans "Active Schedule Structure" %}</h3>
+                    <p class="text-xs text-slate-400 mt-1">{% trans "This is how your daily sessions are currently distributed." %}</p>
+                </div>
+                <div class="px-3 py-1 bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase rounded-full border border-emerald-100">{% trans "Live" %}</div>
+            </div>
+            <div class="p-8">
+                {% if sessions %}
+                    <div class="space-y-4">
+                        {% if config.has_multi_shift %}
+                            <h4 class="text-xs font-black text-sky-500 uppercase tracking-tighter mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">sunny</span>
+                                {% trans "Morning Shift Sessions" %}
+                            </h4>
+                        {% endif %}
+
+                        {% for session in sessions %}{% if session.shift == 'MORNING' or not config.has_multi_shift %}
+                        <div class="flex items-center gap-6 group">
+                            <div class="w-32 text-right">
+                                <span class="text-sm font-bold text-slate-900 dark:text-white">{{ session.start_time|time:"H:i" }}</span>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase block">{% trans "Start" %}</span>
+                            </div>
+                            <div class="relative flex flex-col items-center">
+                                <div class="size-3 rounded-full {% if session.name == 'Break' %}bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.5)]{% else %}bg-primary shadow-[0_0_10px_rgba(99,102,241,0.5)]{% endif %} z-10"></div>
+                            </div>
+                            <div class="flex-1 p-4 rounded-xl border {% if session.name == 'Break' %}bg-amber-50/30 border-amber-100 dark:border-amber-900/20{% else %}bg-slate-50 border-slate-100 dark:bg-slate-800/50 dark:border-slate-800{% endif %} group-hover:border-primary/30 transition-all">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-slate-900 dark:text-white">{{ session.name }}</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">{{ session.end_time|time:"H:i" }} End</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}{% endfor %}
+
+                        {% if config.has_multi_shift %}
+                            <div class="h-8"></div>
+                            <h4 class="text-xs font-black text-amber-500 uppercase tracking-tighter mb-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">wb_twilight</span>
+                                {% trans "Afternoon Shift Sessions" %}
+                            </h4>
+
+                            {% for session in sessions %}{% if session.shift == 'AFTERNOON' %}
+                            <div class="flex items-center gap-6 group">
+                                <div class="w-32 text-right">
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white">{{ session.start_time|time:"H:i" }}</span>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase block">{% trans "Start" %}</span>
+                                </div>
+                                <div class="relative flex flex-col items-center">
+                                    <div class="size-3 rounded-full {% if session.name == 'Break' %}bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.5)]{% else %}bg-primary shadow-[0_0_10px_rgba(99,102,241,0.5)]{% endif %} z-10"></div>
+                                </div>
+                                <div class="flex-1 p-4 rounded-xl border {% if session.name == 'Break' %}bg-amber-50/30 border-amber-100 dark:border-amber-900/20{% else %}bg-slate-50 border-slate-100 dark:bg-slate-800/50 dark:border-slate-800{% endif %} group-hover:border-primary/30 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-black text-slate-900 dark:text-white">{{ session.name }}</span>
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase">{{ session.end_time|time:"H:i" }} End</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}{% endfor %}
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="py-12 text-center text-slate-400 italic">
+                        {% trans "No sessions generated yet. Use the 'Generate Sessions' button to start." %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

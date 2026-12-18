@@ -1,0 +1,213 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% if form.instance.pk %}{% trans "Edit Student Assignment" %}{% else %}{% trans "Assign Student to Transportation" %}{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">
+            {% if form.instance.pk %}{% trans "Edit Student Assignment" %}{% else %}{% trans "Assign Student to Transportation" %}{% endif %}
+        </h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-4">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="{{ form.student.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Student" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.student }}
+                            {% if form.student.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.student.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.route.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Route" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.route }}
+                            <p class="mt-1 text-sm text-gray-500">{% trans "Select transportation route for the student" %}</p>
+                            {% if form.route.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.route.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label for="{{ form.service_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Service Type" %}
+                            </label>
+                            {{ form.service_type }}
+                            {% if form.service_type.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.service_type.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.start_date.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Start Date" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.start_date }}
+                            {% if form.start_date.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.start_date.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label for="{{ form.pickup_location.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Pickup Location" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.pickup_location }}
+                            <p class="mt-1 text-sm text-gray-500">{% trans "Where the student will be picked up" %}</p>
+                            {% if form.pickup_location.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.pickup_location.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.dropoff_location.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Dropoff Location" %} <span class="text-red-500">*</span>
+                            </label>
+                            {{ form.dropoff_location }}
+                            <p class="mt-1 text-sm text-gray-500">{% trans "Where the student will be dropped off" %}</p>
+                            {% if form.dropoff_location.errors %}
+                                <p class="mt-1 text-sm text-red-600">
+                                    {% for error in form.dropoff_location.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label for="{{ form.parent_contact_for_transport.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                            {% trans "Parent Contact for Transportation" %} <span class="text-red-500">*</span>
+                        </label>
+                        {{ form.parent_contact_for_transport }}
+                        <p class="mt-1 text-sm text-gray-500">{% trans "Parent phone number for transportation matters" %}</p>
+                        {% if form.parent_contact_for_transport.errors %}
+                            <p class="mt-1 text-sm text-red-600">
+                                {% for error in form.parent_contact_for_transport.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-6">
+                        <div class="flex items-center">
+                            {{ form.is_active }}
+                            <label for="{{ form.is_active.id_for_label }}" class="ml-2 block text-sm text-gray-700">
+                                {% trans "Transportation service is currently active" %}
+                            </label>
+                        </div>
+                        {% if form.is_active.errors %}
+                            <p class="mt-1 text-sm text-red-600">
+                                {% for error in form.is_active.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-8 flex justify-end space-x-4">
+                        <a href="{% url 'student_transportation_list' %}" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 inline-flex items-center">
+                            <span class="material-symbols-outlined mr-2">cancel</span> {% trans "Cancel" %}
+                        </a>
+                        <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 inline-flex items-center">
+                            <span class="material-symbols-outlined mr-2">save</span> {% trans "Save Assignment" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sidebar with help/info -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">{% trans "Assignment Information" %}</h3>
+                <div class="space-y-4">
+                    <div class="border-l-4 border-purple-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Service Type" %}</h4>
+                        <p class="text-sm text-gray-600">
+                            <strong>Morning Only:</strong> {% trans "Pickup for school arrival" %}<br>
+                            <strong>Afternoon Only:</strong> {% trans "Dropoff after school" %}<br>
+                            <strong>Both Ways:</strong> {% trans "Complete daily service" %}
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Pickup/Dropoff" %}</h4>
+                        <p class="text-sm text-gray-600">{% trans "Specific locations where the student will be picked up and dropped off" %}</p>
+                    </div>
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Parent Contact" %}</h4>
+                        <p class="text-sm text-gray-600">{% trans "Phone number for emergency transportation coordination" %}</p>
+                    </div>
+                    <div class="border-l-4 border-yellow-500 pl-4">
+                        <h4 class="text-sm font-medium text-gray-900">{% trans "Route Capacity" %}</h4>
+                        <p class="text-sm text-gray-600">{% trans "Make sure the selected route has available capacity for the student" %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add Tailwind classes to form fields
+    const fields = document.querySelectorAll('input, select, textarea');
+    fields.forEach(field => {
+        // Remove any existing form-control class
+        field.classList.remove('form-control');
+        // Add Tailwind classes
+        field.classList.add('w-full', 'px-3', 'py-2', 'border', 'border-gray-300', 'rounded-md', 'focus:outline-none', 'focus:ring-2', 'focus:ring-purple-500', 'focus:border-purple-500');
+    });
+    
+    // Add checkbox styling
+    const checkbox = document.querySelector('input[type="checkbox"]');
+    if (checkbox) {
+        checkbox.classList.remove('form-check-input');
+        checkbox.classList.add('h-4', 'w-4', 'text-purple-600', 'focus:ring-purple-500', 'border-gray-300', 'rounded');
+    }
+});
+</script>
+{% endblock %}

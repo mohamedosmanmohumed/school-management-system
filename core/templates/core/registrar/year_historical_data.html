@@ -1,0 +1,214 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{{ year.name }} — {% trans "Historical Data" %}{% endblock %}
+{% block content %}
+
+<!-- Header -->
+<div class="mb-8">
+    <a href="{% url 'historical_data_overview' %}" class="inline-flex items-center gap-2 text-slate-400 hover:text-primary text-sm font-bold mb-4 transition-colors">
+        <span class="material-symbols-outlined text-[18px]" dir="ltr">arrow_back</span>
+        {% trans "All Academic Years" %}
+    </a>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-black tracking-tight">{{ year.name }}</h2>
+            <p class="text-slate-500 mt-1">
+                {{ year.start_date|default:"No start date" }}
+                {% if year.end_date %} → {{ year.end_date }}{% endif %}
+            </p>
+        </div>
+        <div class="flex flex-col items-end gap-2">
+            <span class="w-fit text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-xl border
+                {% if year.status == 'ONGOING' %}bg-emerald-50 text-emerald-600 border-emerald-100
+                {% elif year.status == 'HOLIDAY' %}bg-amber-50 text-amber-600 border-amber-100
+                {% else %}bg-slate-100 text-slate-500 border-slate-200{% endif %}">
+                {{ year.get_status_display }}
+            </span>
+            <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                <a href="?term=" class="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase transition-all {% if not term_filter %}bg-white dark:bg-slate-900 text-primary shadow-sm{% else %}text-slate-400 hover:text-slate-600{% endif %}">{% trans "Overall" %}</a>
+                <a href="?term=TERM1" class="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase transition-all {% if term_filter == 'TERM1' %}bg-white dark:bg-slate-900 text-primary shadow-sm{% else %}text-slate-400 hover:text-slate-600{% endif %}">{% trans "Term 1" %}</a>
+                <a href="?term=TERM2" class="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase transition-all {% if term_filter == 'TERM2' %}bg-white dark:bg-slate-900 text-primary shadow-sm{% else %}text-slate-400 hover:text-slate-600{% endif %}">{% trans "Term 2" %}</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Summary Stats -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-[1.5rem] border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+        <p class="text-2xl font-black text-primary">{{ total_records }}</p>
+        <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mt-1">{% trans "Total Sessions" %}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-[1.5rem] border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+        <p class="text-2xl font-black text-emerald-600">{{ total_present }}</p>
+        <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mt-1">{% trans "Total Presents" %}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-[1.5rem] border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+        <p class="text-2xl font-black text-rose-500">{{ total_absent }}</p>
+        <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mt-1">{% trans "Total Absences" %}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-5 rounded-[1.5rem] border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+        <p class="text-2xl font-black text-violet-600">{{ grade_qs|length }}</p>
+        <p class="text-[9px] font-black uppercase tracking-widest text-slate-400 mt-1">{% trans "Grade Records" %}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+
+    <!-- Attendance by Student -->
+    <div class="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-50 dark:border-slate-800">
+            <h3 class="font-black text-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-500" dir="ltr">how_to_reg</span>
+                {% trans "Attendance by Student" %}
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Based on records from {{ year.start_date }} {% if year.end_date %}to {{ year.end_date }}{% endif %}</p>
+        </div>
+        <div class="overflow-auto max-h-[520px]">
+            <table class="w-full text-left">
+                <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800">
+                    <tr class="text-[9px] font-black uppercase tracking-widest text-slate-400">
+                        <th class="px-6 py-3">{% trans "Student" %}</th>
+                        <th class="px-6 py-3">{% trans "Level" %}</th>
+                        <th class="px-6 py-3">{% trans "Present" %}</th>
+                        <th class="px-6 py-3">{% trans "Absent" %}</th>
+                        <th class="px-6 py-3">{% trans "Rate" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                    {% for s in student_summary %}
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="px-6 py-3 font-bold text-sm">
+                            {{ s.student__user__first_name }} {{ s.student__user__last_name }}
+                        </td>
+                        <td class="px-6 py-3 text-xs text-slate-500">{{ s.student__current_level__name|default:"—" }}</td>
+                        <td class="px-6 py-3 font-black text-emerald-600">{{ s.present }}</td>
+                        <td class="px-6 py-3 font-black text-rose-500">{{ s.absent }}</td>
+                        <td class="px-6 py-3">
+                            <div class="flex items-center gap-2">
+                                <div class="h-1.5 w-20 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full
+                                        {% if s.pct >= 80 %}bg-emerald-500{% elif s.pct >= 60 %}bg-amber-400{% else %}bg-rose-500{% endif %}"
+                                        style="width:{{ s.pct }}%"></div>
+                                </div>
+                                <span class="text-xs font-black
+                                    {% if s.pct >= 80 %}text-emerald-600{% elif s.pct >= 60 %}text-amber-500{% else %}text-rose-500{% endif %}">
+                                    {{ s.pct }}%
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-slate-400 italic text-sm">{% trans "No attendance records found for this period." %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Attendance by Subject -->
+    <div class="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-50 dark:border-slate-800">
+            <h3 class="font-black text-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-500" dir="ltr">subject</span>
+                {% trans "Attendance by Subject" %}
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">{% trans "Breakdown of attendance rates per subject/class." %}</p>
+        </div>
+        <div class="overflow-auto max-h-[520px]">
+            <table class="w-full text-left">
+                <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800">
+                    <tr class="text-[9px] font-black uppercase tracking-widest text-slate-400">
+                        <th class="px-6 py-3">{% trans "Subject" %}</th>
+                        <th class="px-6 py-3">{% trans "Class" %}</th>
+                        <th class="px-6 py-3 text-center">{% trans "Presents" %}</th>
+                        <th class="px-6 py-3 text-center">{% trans "Absences" %}</th>
+                        <th class="px-6 py-3">{% trans "Rate" %}</th>
+                        <th class="px-6 py-3 text-right">{% trans "Action" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                    {% for sub in subject_summary %}
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="px-6 py-4">
+                            <p class="font-bold text-sm">{{ sub.assignment__subject__name }}</p>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg font-bold">
+                                {{ sub.assignment__stream__level__name }} - {{ sub.assignment__stream__name }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-center font-black text-emerald-600 text-sm">{{ sub.present }}</td>
+                        <td class="px-6 py-4 text-center font-black text-rose-500 text-sm">{{ sub.absent }}</td>
+                        <td class="px-6 py-4">
+                            <span class="text-xs font-black {% if sub.pct >= 80 %}text-emerald-600{% elif sub.pct >= 60 %}text-amber-500{% else %}text-rose-500{% endif %}">
+                                {{ sub.pct }}%
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <a href="{% url 'subject_attendance_detail' year.id sub.assignment__id %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider rounded-lg hover:bg-primary hover:text-white transition-all">
+                                <span class="material-symbols-outlined text-[14px]">visibility</span>
+                                {% trans "View Detail" %}
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-slate-400 italic text-sm">{% trans "No subject data available." %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Grade Records -->
+    <div class="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-50 dark:border-slate-800">
+            <h3 class="font-black text-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-violet-500" dir="ltr">grade</span>
+                {% trans "Grade Records" %}
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">{% trans "All recorded marks (up to 200 rows shown)" %}</p>
+        </div>
+        <div class="overflow-auto max-h-[520px]">
+            <table class="w-full text-left">
+                <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800">
+                    <tr class="text-[9px] font-black uppercase tracking-widest text-slate-400">
+                        <th class="px-6 py-3">{% trans "Student" %}</th>
+                        <th class="px-6 py-3">{% trans "Level" %}</th>
+                        <th class="px-6 py-3">{% trans "Subject" %}</th>
+                        <th class="px-6 py-3">{% trans "Mid" %}</th>
+                        <th class="px-6 py-3">{% trans "Final" %}</th>
+                        <th class="px-6 py-3">{% trans "Total" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                    {% for g in grade_qs %}
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="px-6 py-3 font-bold text-sm">
+                            {{ g.student.user.first_name }} {{ g.student.user.last_name }}
+                        </td>
+                        <td class="px-6 py-3 text-xs text-slate-500">{{ g.student.current_level.name|default:"—" }}</td>
+                        <td class="px-6 py-3 text-xs text-slate-600 dark:text-slate-400">{{ g.subject.name }}</td>
+                        <td class="px-6 py-3 text-sm">{{ g.mid_term }}</td>
+                        <td class="px-6 py-3 text-sm">{{ g.final_exam }}</td>
+                        <td class="px-6 py-3 font-black
+                            {% if g.total_score >= 70 %}text-emerald-600{% elif g.total_score >= 50 %}text-amber-500{% else %}text-rose-500{% endif %}">
+                            {{ g.total_score|floatformat:1 }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-slate-400 italic text-sm">{% trans "No grade records found." %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

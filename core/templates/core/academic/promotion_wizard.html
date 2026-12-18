@@ -1,0 +1,64 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Promotion Wizard - EduManage Academic{% endblock %}
+{% block content %}
+<div class="mb-8">
+    <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Year-End Promotion Wizard" %}</h2>
+    <p class="text-slate-500">{% trans "Mass promote students to the next academic level or trigger graduation protocol." %}</p>
+</div>
+
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+        <div class="bg-primary/5 p-6 border-b border-slate-100 dark:border-slate-800 flex items-center gap-4">
+            <div class="size-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined" dir="ltr">upgrade</span>
+            </div>
+            <div>
+                <h3 class="font-black">{% trans "Step 1: Select Source Level" %}</h3>
+                <p class="text-xs text-slate-500">{% trans "Choose the class that has completed their academic year." %}</p>
+            </div>
+        </div>
+        
+        <form method="post" class="p-8 space-y-6">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-bold mb-3 text-slate-700 dark:text-slate-300">{% trans "Target Source Level" %}</label>
+                <div class="grid grid-cols-2 gap-3">
+                    {% for level in levels %}
+                    <label class="relative group">
+                        <input type="radio" name="source_level" value="{{ level.id }}" class="peer hidden" required>
+                        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 peer-checked:border-primary peer-checked:bg-primary/5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer">
+                            <p class="font-bold text-slate-900 dark:text-white">{{ level.name }}</p>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase">Order {{ level.order }}</p>
+                            {% if level.is_exit_level %}
+                            <span class="absolute top-2 right-2 text-[8px] font-black text-rose-500 uppercase">{% trans "Exit Class" %}</span>
+                            {% endif %}
+                        </div>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
+                <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-primary" dir="ltr">info</span>
+                    {% trans "What happens next?" %}
+                </h4>
+                <ul class="text-xs text-slate-500 space-y-2 list-disc pl-4">
+                    <li>{% trans "Active students in the selected level will be moved to the" %} <strong>{% trans "next sequential level" %}</strong>.</li>
+                    <li>{% trans "If the level is an" %} <strong>{% trans "Exit Class" %}</strong>{% trans ", students will be marked as" %} <strong>{% trans "Graduated" %}</strong> {% trans "and their accounts will be" %} <strong>{% trans "Deactivated" %}</strong>.</li>
+                    <li>{% trans "Streams will be mapped by name (e.g., 1A to 2A) where possible." %}</li>
+                </ul>
+            </div>
+
+            <div class="pt-4 flex gap-4">
+                <a href="{% url 'academic_dashboard' %}" class="flex-1 text-center py-4 rounded-xl font-bold text-slate-500 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 transition-all">{% trans "Cancel" %}</a>
+                <button type="submit" class="flex-[2] bg-slate-900 dark:bg-white dark:text-slate-900 text-white font-black py-4 rounded-xl shadow-xl hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2" onclick="return confirm('WARNING: This action cannot be undone. Proceed with mass promotion?')">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">rocket_launch</span>
+                    {% trans "Perform Mass Promotion" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% load core_tags %}
+{% block title %}My Subjects - {{ student.user.get_full_name }}{% endblock %}
+{% block content %}
+<div class="mb-8 flex items-center justify-between">
+    <div>
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "My Subjects & Teachers" %}</h2>
+        <p class="text-slate-500">{% trans "Overview of your current academic curriculum and faculty." %}</p>
+    </div>
+    <div class="flex items-center gap-2">
+        <div class="hidden sm:flex bg-indigo-50 dark:bg-indigo-900/20 px-4 py-3 rounded-2xl border border-indigo-100 dark:border-indigo-900/30 items-center gap-2">
+            <span class="material-symbols-outlined text-indigo-600 text-[20px]" dir="ltr">event_repeat</span>
+            <span class="text-xs font-black text-indigo-600 uppercase tracking-widest">{{ active_year.get_current_term_display }}</span>
+        </div>
+        <div class="bg-indigo-50 dark:bg-indigo-900/20 px-6 py-3 rounded-2xl border border-indigo-100 dark:border-indigo-900/30 flex items-center gap-3">
+            <span class="material-symbols-outlined text-indigo-600" dir="ltr">auto_stories</span>
+            <div>
+                <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest leading-none mb-1">{% trans "Total Subjects" %}</p>
+                <p class="text-xl font-black text-indigo-600 leading-none">{{ total_subjects_count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-900 p-8 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm">
+    <h3 class="text-lg font-black mb-8 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary" dir="ltr">groups</span>
+        {% trans "Your Assigned Faculty" %}
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for assignment in teachers_list %}
+        <div class="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-3xl border border-slate-100 dark:border-slate-700 flex flex-col gap-4 group hover:border-primary/30 transition-all hover:shadow-xl hover:shadow-primary/5">
+            <div class="flex items-center gap-4">
+                <div class="size-14 rounded-2xl bg-white dark:bg-slate-900 flex items-center justify-center text-primary text-xl font-black shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                    {{ assignment.teacher.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <p class="font-black text-slate-900 dark:text-white group-hover:text-primary transition-colors">{{ assignment.teacher.get_full_name|default:assignment.teacher.username }}</p>
+                    <p class="text-xs font-bold text-slate-400">{% trans "Class Instructor" %}</p>
+                </div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{% trans "Teaching Subject" %}</p>
+                    {% with score=subject_stats|dict_get:assignment.id %}
+                    <span class="text-[10px] font-black {% if score > 75 %}text-emerald-500{% elif score > 50 %}text-amber-500{% else %}text-rose-500{% endif %}">
+                        {{ score }}% {% trans "Health" %}
+                    </span>
+                    {% endwith %}
+                </div>
+                <p class="text-sm font-black text-primary mb-3">{{ assignment.subject.name }}</p>
+                
+                {% with score=subject_stats|dict_get:assignment.id %}
+                <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mb-4">
+                    <div class="h-full rounded-full transition-all duration-1000 {% if score > 75 %}bg-emerald-500{% elif score > 50 %}bg-amber-500{% else %}bg-rose-500{% endif %}"
+                         style="width: {{ score }}%"></div>
+                </div>
+                {% endwith %}
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full py-20 text-center">
+            <div class="size-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <span class="material-symbols-outlined text-4xl" dir="ltr">person_off</span>
+            </div>
+            <p class="text-slate-500 font-bold italic">{% trans "No teachers have been assigned to your class yet." %}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

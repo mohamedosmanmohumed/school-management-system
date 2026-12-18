@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Dashboard - Pending Deployment{% endblock %}
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center text-center">
+    <div class="max-w-md">
+        <div class="size-20 bg-primary/10 rounded-3xl flex items-center justify-center text-primary mx-auto mb-6">
+            <span class="material-symbols-outlined text-4xl" dir="ltr">construction</span>
+        </div>
+        <h2 class="text-3xl font-black tracking-tight mb-3">{{ role }} Dashboard</h2>
+        <p class="text-slate-500 mb-8">{% trans "Please wait until your dashboard is released. Our team is currently configuring the specialized tools for your role." %}</p>
+        <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm inline-flex items-center gap-3">
+            <span class="size-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">{% trans "Modules Under Build" %}</span>
+        </div>
+        <div class="mt-12 pt-8 border-t border-slate-100 dark:border-slate-800">
+            <a href="{% url 'logout' %}" class="text-sm font-bold text-slate-400 hover:text-primary transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-sm" dir="ltr">logout</span>
+                {% trans "Sign out and return later" %}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

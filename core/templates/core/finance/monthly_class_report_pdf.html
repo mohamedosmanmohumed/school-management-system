@@ -1,0 +1,197 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% trans "Monthly Class Report" %} — {{ month_name }} {{ year_filter }}</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 12mm;
+        }
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            color: #222;
+            font-size: 8pt;
+            line-height: 1.35;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 12pt;
+            padding-bottom: 8pt;
+            border-bottom: 1pt solid #ccc;
+        }
+        .school-name {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 0 0 4pt 0;
+        }
+        .report-title {
+            font-size: 11pt;
+            color: #444;
+            margin: 0;
+        }
+        .period {
+            font-size: 10pt;
+            margin-top: 6pt;
+            font-weight: bold;
+        }
+        .meta {
+            margin: 10pt 0 12pt 0;
+            font-size: 7pt;
+            color: #555;
+        }
+        .meta table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .meta td {
+            padding: 2pt 6pt 2pt 0;
+            vertical-align: top;
+        }
+        .meta .label {
+            font-weight: bold;
+            color: #333;
+            font-size: 7pt;
+        }
+        .summary {
+            margin-bottom: 10pt;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .summary td {
+            border: 0.5pt solid #ddd;
+            padding: 6pt 8pt;
+            background: #f7f7f7;
+            font-size: 8pt;
+        }
+        .summary .num {
+            font-weight: bold;
+            font-size: 10pt;
+        }
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4pt;
+        }
+        table.data-table th {
+            background-color: #e8e8e8;
+            border: 1pt solid #bbb;
+            padding: 5pt 6pt;
+            text-align: left;
+            font-size: 7pt;
+            font-weight: bold;
+        }
+        table.data-table td {
+            border: 1pt solid #ddd;
+            padding: 4pt 6pt;
+            vertical-align: top;
+            font-size: 7pt;
+        }
+        .status-paid { color: #0a6; font-weight: bold; }
+        .status-unpaid { color: #a60; font-weight: bold; }
+        .status-free { color: #555; font-weight: bold; }
+        .footer {
+            margin-top: 14pt;
+            font-size: 6pt;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <p class="school-name">{% if school_config %}{{ school_config.name }}{% else %}{% trans "School" %}{% endif %}</p>
+        <p class="report-title">{% trans "Monthly Class Report" %}</p>
+        <p class="period">{{ month_name }} {{ year_filter }}</p>
+    </div>
+
+    <div class="meta">
+        <table>
+            <tr>
+                {% if filter_shift %}
+                <td><span class="label">{% trans "Shift" %}:</span> {{ filter_shift }}</td>
+                {% endif %}
+                {% if filter_level %}
+                <td><span class="label">{% trans "Level" %}:</span> {{ filter_level }}</td>
+                {% endif %}
+                {% if filter_stream %}
+                <td><span class="label">{% trans "Class" %}:</span> {{ filter_stream }}</td>
+                {% endif %}
+                {% if filter_status %}
+                <td><span class="label">{% trans "Status" %}:</span> {{ filter_status }}</td>
+                {% endif %}
+            </tr>
+        </table>
+    </div>
+
+    <table class="summary">
+        <tr>
+            <td>{% trans "Total students" %} <span class="num">{{ total_students }}</span></td>
+            <td>{% trans "Paid" %} <span class="num">{{ paid_students }}</span></td>
+            <td>{% trans "Unpaid" %} <span class="num">{{ unpaid_students }}</span></td>
+            <td>{% trans "Free" %} <span class="num">{{ free_students }}</span></td>
+        </tr>
+    </table>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>{% trans "Student" %}</th>
+                <th>{% trans "Admission" %}</th>
+                <th>{% trans "Level" %}</th>
+                <th>{% trans "Class" %}</th>
+                <th>{% trans "Shift" %}</th>
+                <th>{% trans "Fee category" %}</th>
+                <th>{% trans "Monthly fee" %}</th>
+                <th>{% trans "Status" %}</th>
+                <th>{% trans "Balance" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in student_data %}
+            {% with s=row.student %}
+            <tr>
+                <td>{{ s.user.get_full_name }}</td>
+                <td>{{ s.admission_number }}</td>
+                <td>{{ s.current_level.name|default:"—" }}</td>
+                <td>{% if s.stream %}{{ s.stream.name }}{% else %}—{% endif %}</td>
+                <td>{{ s.get_shift_display }}</td>
+                <td>{% if s.finance %}{{ s.finance.get_fee_category_display }}{% else %}{% trans "Not set" %}{% endif %}</td>
+                <td>{% if s.finance %}${{ s.finance.calculate_monthly_fee|floatformat:2 }}{% else %}—{% endif %}</td>
+                <td>
+                    {% if row.free %}
+                    <span class="status-free">{% trans "FREE" %}</span>
+                    {% elif row.paid %}
+                    <span class="status-paid">{% trans "PAID" %}</span>
+                    {% else %}
+                    <span class="status-unpaid">{% trans "UNPAID" %}</span>
+                    {% endif %}
+                </td>
+                <td>${{ row.balance|floatformat:2 }}</td>
+            </tr>
+            {% endwith %}
+            {% empty %}
+            <tr>
+                <td colspan="9" style="text-align:center;">{% trans "No students match the current filters." %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        {% trans "Generated" %}: {{ generated_at|date:"Y-m-d H:i" }}
+    </div>
+    <script>
+        // Immediately trigger print dialog when page loads
+        window.onload = function() {
+            window.print();
+        };
+        
+        // Optional: Close window after printing (user can cancel)
+        window.onafterprint = function() {
+            window.close();
+        };
+    </script>
+</body>
+</html>

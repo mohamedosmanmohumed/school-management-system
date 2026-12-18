@@ -1,0 +1,172 @@
+{% extends "core/base.html" %}
+{% load i18n core_tags %}
+{% block title %}{% trans "Assessment Details" %} - {{ assignment.subject.name }}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header Area -->
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-4">
+            <a href="{% url 'student_assessments' %}" class="size-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-400 hover:text-primary transition-all shadow-sm">
+                <span class="material-symbols-outlined" dir="ltr">arrow_back</span>
+            </a>
+            <div>
+                <h2 class="text-3xl font-black tracking-tight mb-1">{{ assignment.subject.name }}</h2>
+                <p class="text-slate-500 font-bold text-sm">{% trans "Teacher" %}: {{ assignment.teacher.get_full_name }}</p>
+            </div>
+        </div>
+        <div class="bg-primary/5 border border-primary/10 px-6 py-3 rounded-2xl flex items-center gap-3">
+            <div class="size-10 bg-primary text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined text-lg" dir="ltr">fact_check</span>
+            </div>
+            <div>
+                <p class="text-[10px] font-black text-primary uppercase tracking-widest leading-none mb-1">{% trans "Assigned Class" %}</p>
+                <p class="text-sm font-black text-slate-700 dark:text-slate-300">{{ assignment.stream.name }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Performance (Direct Gradebook Entries) -->
+    {% if core_grade %}
+    {% if core_grade.effective_mid_term or core_grade.effective_final_exam %}
+    <div class="bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-8">
+        <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-primary/5">
+            <div class="flex items-center gap-4">
+                <div class="size-12 rounded-2xl bg-primary text-white flex items-center justify-center">
+                    <span class="material-symbols-outlined">stars</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black text-slate-900 dark:text-white">{% trans "Core Performance" %}</h3>
+                    <p class="text-[10px] font-black text-primary uppercase tracking-widest">{% trans "Main Academic Scores" %}</p>
+                </div>
+            </div>
+            <div class="px-4 py-2 bg-white dark:bg-slate-800 rounded-xl border border-primary/20">
+                <p class="text-[9px] font-black text-slate-400 uppercase">{% trans "Term Summary" %}</p>
+                <p class="text-sm font-black text-primary">{{ core_grade.term.active_term|default:"Current Term" }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-800">
+            <!-- Mid-Term Card -->
+            <div class="p-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="size-10 rounded-xl bg-orange-50 dark:bg-orange-500/10 flex items-center justify-center text-orange-500">
+                        <span class="material-symbols-outlined">analytics</span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-black text-slate-900 dark:text-white">{% trans "Mid-Term Exam" %}</p>
+                        <p class="text-[10px] text-slate-400">{% trans "Direct Entry" %}</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-2xl font-black text-orange-500">{{ core_grade.effective_mid_term|default:"--" }}</p>
+                    <p class="text-[10px] font-bold text-slate-300">{% trans "Out of 30" %}</p>
+                </div>
+            </div>
+
+            <!-- Final Exam Card -->
+            <div class="p-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="size-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                        <span class="material-symbols-outlined">assignment_turned_in</span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-black text-slate-900 dark:text-white">{% trans "Final Exam" %}</p>
+                        <p class="text-[10px] text-slate-400">{% trans "Direct Entry" %}</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-2xl font-black text-indigo-500">{{ core_grade.effective_final_exam|default:"--" }}</p>
+                    <p class="text-[10px] font-bold text-slate-300">{% trans "Out of 50" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    <!-- Segmented Assessment Cards -->
+    <div class="grid grid-cols-1 gap-8">
+        {% for type_code, type_name in assessment_types %}
+        {% with items=grouped_assessments|dict_get:type_code totals=segment_totals|dict_get:type_code %}
+        {% if items %}
+        <div class="bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="size-12 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                        <span class="material-symbols-outlined">
+                            {% if type_code == 'QUIZ' %}quiz{% elif type_code == 'ASSIGNMENT' %}assignment{% elif type_code == 'MONTHLY_EXAM' %}event_note{% else %}grade{% endif %}
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white">{{ type_name }}</h3>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">{% trans "Teacher's Assessment Plan" %}</p>
+                    </div>
+                </div>
+                
+                <!-- Circular Progress / Total for Segment -->
+                <div class="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/50 px-5 py-3 rounded-2xl border border-slate-100 dark:border-slate-700">
+                    <div class="text-right">
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-tighter">{% trans "Segment Total" %}</p>
+                        <p class="text-xl font-black text-primary">{{ totals.earned|floatformat:1 }} <span class="text-slate-300 font-bold">/ {{ totals.max|floatformat:1 }}</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-50/50 dark:bg-slate-800/30">
+                            <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{% trans "Assessment Name" %}</th>
+                            <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{% trans "Due Date" %}</th>
+                            <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">{% trans "Max Scope" %}</th>
+                            <th class="px-8 py-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-right">{% trans "Earned Marks" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        {% for entry in items %}
+                        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+                            <td class="px-8 py-6">
+                                <p class="font-black text-slate-900 dark:text-white truncate max-w-xs">{{ entry.assessment.name }}</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">{{ entry.assessment.description|truncatechars:60 }}</p>
+                            </td>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-2 text-slate-500">
+                                    <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    <span class="text-xs font-bold">{{ entry.assessment.due_date|default:"N/A" }}</span>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6 text-center">
+                                <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg text-xs font-black">
+                                    {{ entry.assessment.max_marks|floatformat:1 }}
+                                </span>
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                <div class="inline-flex flex-col items-end">
+                                    <p class="text-lg font-black {% if entry.earned > 0 %}text-emerald-500{% else %}text-slate-300{% endif %}">
+                                        {{ entry.score.score|default:"--"|floatformat:1 }}
+                                    </p>
+                                    {% if entry.score.comments %}
+                                    <p class="text-[9px] font-bold text-amber-500 italic mt-1 max-w-[150px]">{{ entry.score.comments }}</p>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% empty %}
+        <div class="py-20 text-center bg-white dark:bg-slate-900 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="size-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <span class="material-symbols-outlined text-4xl" dir="ltr">assignment_turned_in</span>
+            </div>
+            <p class="text-slate-500 font-black italic">{% trans "No specific assessments have been entered by the teacher yet." %}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

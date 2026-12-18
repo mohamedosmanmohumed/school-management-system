@@ -1,0 +1,321 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Monthly Class Report" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+        <nav class="flex mb-4" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="{% url 'finance_dashboard' %}" class="text-gray-700 dark:text-gray-300 hover:text-primary">
+                        {% trans "Finance Dashboard" %}
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ml-1 text-gray-500 md:ml-2 font-medium">{% trans "Monthly Class Report" %}</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+
+        <h1 class="text-3xl font-bold text-slate-900 dark:text-white">{% trans "Monthly Class Report" %}</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">
+            {% trans "Payment status by class for the selected month. Filters cascade: shift narrows levels, then levels narrow classes." %}
+        </p>
+    </div>
+
+    <div class="mb-8 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+        <form id="monthly-class-report-form" method="get" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+                <div>
+                    <label for="id_shift" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        {% trans "Shift" %}
+                    </label>
+                    <select name="shift" id="id_shift"
+                            class="w-full rounded-lg border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-primary focus:border-primary px-4 py-2.5">
+                        <option value="">{% trans "All shifts" %}</option>
+                        {% for val, label in shifts %}
+                        <option value="{{ val }}" {% if selected_shift == val %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="id_level" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        {% trans "Level" %}
+                    </label>
+                    <select name="level" id="id_level"
+                            class="w-full rounded-lg border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-primary focus:border-primary px-4 py-2.5">
+                        <option value="">{% trans "All levels" %}</option>
+                        {% for level in levels %}
+                        <option value="{{ level.pk }}" {% if selected_level|stringformat:"s" == level.pk|stringformat:"s" %}selected{% endif %}>{{ level.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="id_stream" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        {% trans "Class" %}
+                    </label>
+                    <select name="stream" id="id_stream"
+                            class="w-full rounded-lg border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-primary focus:border-primary px-4 py-2.5">
+                        <option value="">{% trans "All classes" %}</option>
+                        {% for stream in streams %}
+                        <option value="{{ stream.pk }}" data-shift="{{ stream.shift }}" data-level="{{ stream.level_id }}"
+                                {% if selected_stream|stringformat:"s" == stream.pk|stringformat:"s" %}selected{% endif %}>
+                            {{ stream.level.name }} — {{ stream.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="id_month" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        {% trans "Month" %}
+                    </label>
+                    <select name="month" id="id_month"
+                            class="w-full rounded-lg border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-primary focus:border-primary px-4 py-2.5">
+                        {% for mnum, mname in months %}
+                        <option value="{{ mnum }}" {% if selected_month == mnum %}selected{% endif %}>{{ mname }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="id_year" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        {% trans "Year" %}
+                    </label>
+                    <select name="year" id="id_year"
+                            class="w-full rounded-lg border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-primary focus:border-primary px-4 py-2.5">
+                        {% for y in years %}
+                        <option value="{{ y }}" {% if selected_year == y %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="id_status" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        {% trans "Status" %}
+                    </label>
+                    <select name="status" id="id_status"
+                            class="w-full rounded-lg border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:ring-primary focus:border-primary px-4 py-2.5">
+                        <option value="">{% trans "All statuses" %}</option>
+                        <option value="paid" {% if selected_status == 'paid' %}selected{% endif %}>{% trans "Paid" %}</option>
+                        <option value="unpaid" {% if selected_status == 'unpaid' %}selected{% endif %}>{% trans "Unpaid" %}</option>
+                        <option value="free" {% if selected_status == 'free' %}selected{% endif %}>{% trans "Free" %}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <button type="submit"
+                        class="bg-blue-600 text-white rounded-lg px-5 py-2.5 hover:bg-blue-700 transition text-sm font-medium">
+                    {% trans "Apply filters" %}
+                </button>
+                <a href="{% url 'monthly_class_report_printable' %}?{% if request.GET %}{{ request.GET.urlencode }}{% endif %}"
+                   target="_blank"
+                   class="inline-flex items-center bg-green-600 text-white rounded-lg px-5 py-2.5 hover:bg-green-700 transition text-sm font-medium">
+                    {% trans "Print Report" %}
+                </a>
+                <a href="{% url 'monthly_class_report' %}"
+                   class="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline">
+                    {% trans "Reset" %}
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+            <p class="text-sm text-slate-600 dark:text-slate-400">{% trans "Total students" %}</p>
+            <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1">{{ total_students }}</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+            <p class="text-sm text-slate-600 dark:text-slate-400">{% trans "Paid" %}</p>
+            <p class="text-2xl font-bold text-green-600 dark:text-green-400 mt-1">{{ paid_students }}</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+            <p class="text-sm text-slate-600 dark:text-slate-400">{% trans "Unpaid" %}</p>
+            <p class="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">{{ unpaid_students }}</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+            <p class="text-sm text-slate-600 dark:text-slate-400">{% trans "Free" %}</p>
+            <p class="text-2xl font-bold text-slate-600 dark:text-slate-300 mt-1">{{ free_students }}</p>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700">
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-white">
+                {% trans "Students" %}
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                {% trans "Month" %}: {{ selected_month }} / {{ selected_year }}
+            </p>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700">
+                <thead class="bg-slate-50 dark:bg-slate-700/50">
+                    <tr>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{% trans "Student" %}</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{% trans "Admission" %}</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{% trans "Level" %}</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{% trans "Class" %}</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{% trans "Shift" %}</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{% trans "Status" %}</th>
+                        <th scope="col" class="px-4 py-3 text-right text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">{% trans "Balance" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-slate-800 divide-y divide-slate-200 dark:divide-slate-700">
+                    {% for row in student_data %}
+                    {% with s=row.student %}
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30">
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-900 dark:text-white">
+                            {{ s.user.get_full_name }}
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 dark:text-slate-300">
+                            {{ s.admission_number }}
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 dark:text-slate-300">
+                            {{ s.current_level.name|default:"—" }}
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 dark:text-slate-300">
+                            {% if s.stream %}{{ s.stream.name }}{% else %}—{% endif %}
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 dark:text-slate-300">
+                            {{ s.get_shift_display }}
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm">
+                            {% if row.free %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-600 dark:text-slate-100">{% trans "Free" %}</span>
+                            {% elif row.paid %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300">{% trans "Paid" %}</span>
+                            {% else %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{% trans "Unpaid" %}</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-right text-slate-900 dark:text-white">
+                            ${{ row.balance|floatformat:2 }}
+                        </td>
+                    </tr>
+                    {% endwith %}
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+                            {% trans "No students match the current filters." %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% trans "All levels" as mcr_lbl_all_levels %}
+{% trans "All classes" as mcr_lbl_all_classes %}
+<script type="application/json" id="mcr-streams-by-level">{{ streams_by_level|safe }}</script>
+<script type="application/json" id="mcr-levels-by-shift">{{ levels_by_shift|safe }}</script>
+<script type="application/json" id="mcr-streams-by-shift">{{ streams_by_shift_json|safe }}</script>
+<script type="application/json" id="mcr-all-levels">{{ all_levels_json|safe }}</script>
+<script>
+(function () {
+    var streamsByLevel = {};
+    var levelsByShift = {};
+    var streamsByShiftMap = {};
+    var allLevels = [];
+    try {
+        streamsByLevel = JSON.parse(document.getElementById('mcr-streams-by-level').textContent);
+        levelsByShift = JSON.parse(document.getElementById('mcr-levels-by-shift').textContent);
+        streamsByShiftMap = JSON.parse(document.getElementById('mcr-streams-by-shift').textContent);
+        allLevels = JSON.parse(document.getElementById('mcr-all-levels').textContent);
+    } catch (e) {
+        return;
+    }
+
+    var shiftEl = document.getElementById('id_shift');
+    var levelEl = document.getElementById('id_level');
+    var streamEl = document.getElementById('id_stream');
+    if (!shiftEl || !levelEl || !streamEl) return;
+
+    var selectedLevel = '{{ selected_level|default_if_none:""|escapejs }}';
+    var selectedStream = '{{ selected_stream|default_if_none:""|escapejs }}';
+    var selectedShift = '{{ selected_shift|default_if_none:""|escapejs }}';
+
+    var ALL_LEVELS_LBL = '{{ mcr_lbl_all_levels|escapejs }}';
+    var ALL_CLASSES_LBL = '{{ mcr_lbl_all_classes|escapejs }}';
+
+    function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function fillLevels(shiftVal, keepSelection) {
+        var opts = '<option value="">' + ALL_LEVELS_LBL + '</option>';
+        var list = (!shiftVal) ? allLevels : (levelsByShift[shiftVal] || []);
+        for (var i = 0; i < list.length; i++) {
+            var lv = list[i];
+            var sel = (keepSelection && String(lv.id) === String(selectedLevel)) ? ' selected' : '';
+            opts += '<option value="' + lv.id + '"' + sel + '>' + escapeHtml(String(lv.name)) + '</option>';
+        }
+        levelEl.innerHTML = opts;
+        if (keepSelection && selectedLevel) {
+            levelEl.value = selectedLevel;
+            if (levelEl.value !== selectedLevel) {
+                levelEl.value = '';
+                selectedLevel = '';
+            }
+        }
+    }
+
+    function fillStreams(levelId, shiftVal, keepSelection) {
+        var opts = '<option value="">' + ALL_CLASSES_LBL + '</option>';
+        var list = [];
+        if (levelId) {
+            var raw = streamsByLevel[String(levelId)] || [];
+            list = shiftVal ? raw.filter(function (st) { return st.shift === shiftVal; }) : raw.slice();
+            for (var j = 0; j < list.length; j++) {
+                var st = list[j];
+                var label = (st.level_name ? st.level_name + ' — ' : '') + st.name;
+                var sel = (keepSelection && String(st.id) === String(selectedStream)) ? ' selected' : '';
+                opts += '<option value="' + st.id + '"' + sel + '>' + escapeHtml(label) + '</option>';
+            }
+        } else if (shiftVal && streamsByShiftMap[shiftVal]) {
+            list = streamsByShiftMap[shiftVal];
+            for (var k = 0; k < list.length; k++) {
+                var st2 = list[k];
+                var label2 = st2.level_name + ' — ' + st2.name;
+                var sel2 = (keepSelection && String(st2.id) === String(selectedStream)) ? ' selected' : '';
+                opts += '<option value="' + st2.id + '"' + sel2 + '>' + escapeHtml(label2) + '</option>';
+            }
+        }
+        streamEl.innerHTML = opts;
+        if (keepSelection && selectedStream) {
+            streamEl.value = selectedStream;
+            if (streamEl.value !== selectedStream) {
+                streamEl.value = '';
+                selectedStream = '';
+            }
+        }
+    }
+
+    function onShiftChange() {
+        selectedShift = shiftEl.value;
+        selectedLevel = '';
+        selectedStream = '';
+        fillLevels(shiftEl.value, false);
+        fillStreams(levelEl.value, shiftEl.value, false);
+    }
+
+    function onLevelChange() {
+        selectedLevel = levelEl.value;
+        selectedStream = '';
+        fillStreams(levelEl.value, shiftEl.value, false);
+    }
+
+    shiftEl.addEventListener('change', onShiftChange);
+    levelEl.addEventListener('change', onLevelChange);
+})();
+</script>
+{% endblock %}

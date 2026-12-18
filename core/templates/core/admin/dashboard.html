@@ -1,0 +1,99 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Admin Dashboard - EduManage{% endblock %}
+{% block content %}
+<!-- Dashboard Switcher -->
+{% include "core/_dashboard_switcher.html" %}
+
+<div class="mb-8">
+    <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Command Center" %}</h2>
+    <p class="text-slate-500 dark:text-slate-400">{% trans "Global overview and quick management tools." %}</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-500 text-sm font-medium">{% trans "Total Users" %}</span>
+            <span class="p-2 bg-primary/10 text-primary rounded-lg">
+                <span class="material-symbols-outlined" dir="ltr">group</span>
+            </span>
+        </div>
+        <h3 class="text-2xl font-bold">{{ total_users }}</h3>
+        <p class="text-slate-400 text-xs mt-2">{% trans "All system account roles" %}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-slate-500 text-sm font-medium">{% trans "Active Students" %}</span>
+            <span class="p-2 bg-orange-100 text-orange-600 rounded-lg">
+                <span class="material-symbols-outlined" dir="ltr">school</span>
+            </span>
+        </div>
+        <h3 class="text-2xl font-bold">{{ total_students }}</h3>
+        <p class="text-emerald-500 text-xs mt-2 font-medium">{% trans "Enrolled this term" %}</p>
+    </div>
+    <!-- Add more stats as needed -->
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Recent Transfers -->
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <h3 class="font-bold flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary" dir="ltr">sync_alt</span>
+                {% trans "Recent Transfers" %}
+            </h3>
+            <a href="#" class="text-xs font-bold text-primary hover:underline">{% trans "View All" %}</a>
+        </div>
+        <div class="p-0">
+            <table class="w-full text-left text-sm">
+                <thead>
+                    <tr class="text-slate-400 border-b border-slate-50 dark:border-slate-800">
+                        <th class="px-6 py-3 font-medium">{% trans "Student" %}</th>
+                        <th class="px-6 py-3 font-medium">{% trans "Type" %}</th>
+                        <th class="px-6 py-3 font-medium text-right">{% trans "Date" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                    {% for transfer in recent_transfers %}
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/20">
+                        <td class="px-6 py-4 font-medium">{{ transfer.student.user.get_full_name }}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {% if transfer.transfer_type == 'INBOUND' %}bg-green-100 text-green-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+                                {{ transfer.transfer_type }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right text-slate-500">{{ transfer.date|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="px-6 py-12 text-center text-slate-400 italic">{% trans "No recent transfers recorded." %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quick Tooltip/Actions -->
+    <div class="bg-primary/5 p-8 rounded-2xl border border-primary/10 flex flex-col justify-center">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="p-3 bg-white dark:bg-slate-900 rounded-xl shadow-sm text-primary">
+                <span class="material-symbols-outlined" dir="ltr">bolt</span>
+            </div>
+            <div>
+                <h5 class="font-bold">{% trans "Operational Mode" %}</h5>
+                <p class="text-sm text-slate-500">{% trans "Currently configured as" %} <strong>{{ config.get_school_type_display|default:"Unconfigured" }}</strong></p>
+            </div>
+        </div>
+        <div class="flex gap-4">
+            <a href="{% url 'school_config' %}" class="px-6 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl font-bold text-sm hover:shadow-md transition-all">
+                {% trans "Change Profile" %}
+            </a>
+            <a href="{% url 'user_create' %}" class="px-6 py-3 bg-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all">
+                {% trans "Add Team Member" %}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

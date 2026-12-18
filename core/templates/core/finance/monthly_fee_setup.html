@@ -1,0 +1,272 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Monthly Fee Setup" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+        <nav class="flex mb-4" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="{% url 'finance_dashboard' %}" class="text-gray-700 hover:text-gray-900">
+                        {% trans "Finance Dashboard" %}
+                    </a>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ml-1 text-gray-500 md:ml-2 font-medium">{% trans "Monthly Fee Setup" %}</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+        
+        <h1 class="text-3xl font-bold text-gray-900">{% trans "Monthly Fee Management" %}</h1>
+        <p class="text-gray-600 mt-2">{% trans "Configure monthly tuition and bus fees for all students" %}</p>
+    </div>
+
+    <!-- Fee Configuration Form -->
+    <div class="bg-white rounded-lg shadow mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">{% trans "Configure Monthly Fees" %}</h2>
+        </div>
+        
+        <form method="post" class="p-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label for="{{ form.academic_year.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.academic_year.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.academic_year }}
+                    {% if form.academic_year.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.academic_year.errors }}
+                        </div>
+                    {% endif %}
+                    <p class="mt-1 text-sm text-gray-500">
+                        {% trans "Default is current academic year. Select previous year to setup historical fees." %}
+                    </p>
+                </div>
+                
+                <div>
+                    <label for="{{ form.monthly_tuition_fee.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.monthly_tuition_fee.label }} <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                        {{ form.monthly_tuition_fee }}
+                    </div>
+                    {% if form.monthly_tuition_fee.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.monthly_tuition_fee.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label for="{{ form.monthly_bus_fee.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.monthly_bus_fee.label }} <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                        {{ form.monthly_bus_fee }}
+                    </div>
+                    {% if form.monthly_bus_fee.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.monthly_bus_fee.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="md:col-span-2">
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-blue-800">
+                                    {% trans "Default Student Categories" %}
+                                </h3>
+                                <div class="mt-2 text-sm text-blue-700">
+                                    <p>{% trans "All students will be set to 'Full Fee' (Tuition + Bus) by default." %}</p>
+                                    <p>{% trans "Finance officers can individually change student categories to tuition-only, half-scholar, or free status." %}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-end">
+                    <button type="submit" name="action" value="setup" 
+                            class="w-full px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        {% trans "Setup Fees" %}
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <button type="submit" name="action" value="preview" 
+                        class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                    {% trans "Preview Changes" %}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Fee Categories Guide -->
+    <div class="bg-white rounded-lg shadow mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">{% trans "Fee Categories Guide" %}</h2>
+        </div>
+        
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="border rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">{% trans "Full Fee" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Students paying both tuition and bus fees" %}</p>
+                    <div class="mt-2 text-sm font-mono bg-gray-100 p-2 rounded">
+                        Tuition + Bus = Total
+                    </div>
+                </div>
+                
+                <div class="border rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">{% trans "Tuition Only" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Students paying only tuition (no bus service)" %}</p>
+                    <div class="mt-2 text-sm font-mono bg-gray-100 p-2 rounded">
+                        Tuition = Total
+                    </div>
+                </div>
+                
+                <div class="border rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">{% trans "Bus Only" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Students paying only bus fees" %}</p>
+                    <div class="mt-2 text-sm font-mono bg-gray-100 p-2 rounded">
+                        Bus = Total
+                    </div>
+                </div>
+                
+                <div class="border rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">{% trans "Half Scholar" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Students paying 50% of total fees" %}</p>
+                    <div class="mt-2 text-sm font-mono bg-gray-100 p-2 rounded">
+                        (Tuition + Bus) × 0.5 = Total
+                    </div>
+                </div>
+                
+                <div class="border rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">{% trans "Free Student" %}</h3>
+                    <p class="text-sm text-gray-600">{% trans "Students with full scholarship or staff children" %}</p>
+                    <div class="mt-2 text-sm font-mono bg-gray-100 p-2 rounded">
+                        $0 = Total
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Fee Structures -->
+    {% if fee_structures %}
+    <div class="bg-white rounded-lg shadow">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">{% trans "Current Fee Structures" %}</h2>
+        </div>
+        
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            {% trans "Level" %}
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            {% trans "Fee Type" %}
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            {% trans "Amount" %}
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            {% trans "Description" %}
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            {% trans "Mandatory" %}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for structure in fee_structures %}
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            {{ structure.level.name }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ structure.get_fee_type_display }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            ${{ structure.amount }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-500">
+                            {{ structure.description|default:"-" }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {% if structure.is_mandatory %}
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    {% trans "Yes" %}
+                                </span>
+                            {% else %}
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                                    {% trans "No" %}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Student Fee Categories Summary -->
+    {% if student_summary %}
+    <div class="bg-white rounded-lg shadow mt-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">{% trans "Student Fee Categories Summary" %}</h2>
+        </div>
+        
+        <div class="p-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                {% for category, count in student_summary.items %}
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-gray-900">{{ count }}</div>
+                    <div class="text-sm text-gray-500">{{ category }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add dollar sign styling to input fields
+    const tuitionInput = document.getElementById('{{ form.monthly_tuition_fee.id_for_label }}');
+    const busInput = document.getElementById('{{ form.monthly_bus_fee.id_for_label }}');
+    
+    if (tuitionInput) {
+        tuitionInput.style.paddingLeft = '1.5rem';
+    }
+    if (busInput) {
+        busInput.style.paddingLeft = '1.5rem';
+    }
+});
+</script>
+{% endblock %}

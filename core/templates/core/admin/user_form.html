@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{{ title }} - EduManage{% endblock %}
+{% block content %}
+<div class="mb-8">
+    <h2 class="text-3xl font-black tracking-tight mb-2">{{ title }}</h2>
+    <p class="text-slate-500 dark:text-slate-400">Complete the details below to {% if 'Create' in title %}add a new team member{% else %}update user profile{% endif %}.</p>
+</div>
+
+<div class="max-w-2xl bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+    <form method="post" class="p-8 space-y-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for field in form %}
+            <div class="{% if field.name == 'address' or field.name == 'notes' %}col-span-2{% endif %}">
+                <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">
+                    {{ field.label }}
+                    {% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <p class="mt-1 text-xs text-red-500 font-medium">{{ field.errors.0 }}</p>
+                {% endif %}
+                {% if field.help_text %}
+                <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-4">
+            <a href="{% url 'user_list' %}" class="px-6 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all">
+                {% trans "Cancel" %}
+            </a>
+            <button type="submit" class="px-8 py-2.5 text-sm font-bold bg-primary text-white rounded-lg shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                {% trans "Save User" %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

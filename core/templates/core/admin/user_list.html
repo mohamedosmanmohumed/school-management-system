@@ -1,0 +1,77 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}User Management - EduManage{% endblock %}
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "User Management" %}</h2>
+        <p class="text-slate-500 dark:text-slate-400">{% trans "Create and manage access for all school roles." %}</p>
+    </div>
+    <a href="{% url 'user_create' %}" class="bg-primary text-white px-6 py-2.5 rounded-lg font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all flex items-center gap-2">
+        <span class="material-symbols-outlined" dir="ltr">person_add</span>
+        {% trans "Create User" %}
+    </a>
+</div>
+
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 dark:bg-slate-800/50">
+                <tr>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">{% trans "User" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">{% trans "Role" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-center">{% trans "Status" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-right">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                {% for user_obj in users %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col">
+                            <span class="font-bold text-sm">{{ user_obj.get_full_name|default:user_obj.username }}</span>
+                            <span class="text-xs text-slate-500">{{ user_obj.email|default:"No email" }}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
+                            {{ user_obj.get_role_display }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <div class="flex justify-center">
+                            {% if user_obj.is_active %}
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-green-600">
+                                <span class="size-2 rounded-full bg-green-500"></span> {% trans "Active" %}
+                            </span>
+                            {% else %}
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-red-600">
+                                <span class="size-2 rounded-full bg-red-500"></span> {% trans "Inactive" %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex justify-end gap-2">
+                            <a href="{% url 'user_edit' user_obj.id %}" class="p-2 text-slate-400 hover:text-primary transition-colors" title="Edit">
+                                <span class="material-symbols-outlined text-[20px]" dir="ltr">edit</span>
+                            </a>
+                            <a href="{% url 'generate_temp_password' user_obj.id %}" class="p-2 text-slate-400 hover:text-amber-500 transition-colors" title="Reset Password" onclick="return confirm('Generate a temporary password for {{ user_obj.username }}?')">
+                                <span class="material-symbols-outlined text-[20px]" dir="ltr">lock_reset</span>
+                            </a>
+                            <a href="{% url 'user_toggle_status' user_obj.id %}" class="p-2 text-slate-400 {% if user_obj.is_active %}hover:text-red-500{% else %}hover:text-green-500{% endif %} transition-colors" title="Toggle Status">
+                                <span class="material-symbols-outlined text-[20px]" dir="ltr">{% if user_obj.is_active %}person_off{% else %}person_check{% endif %}</span>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="px-6 py-12 text-center text-slate-500">{% trans "No users found." %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[60vh]">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 md:p-12 text-center space-y-6 shadow-xl shadow-slate-200/50 dark:shadow-none">
+        
+        <!-- Warning Icon -->
+        <div class="w-20 h-20 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto text-3xl animate-pulse">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <div class="space-y-2">
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{% trans "Delete Student?" %}</h1>
+            <p class="text-slate-500 dark:text-slate-400">
+                {% trans "Are you sure you want to delete student" %} <strong>{{ student.user.get_full_name }}</strong> ({{ student.admission_number }})?
+            </p>
+        </div>
+
+        <div class="bg-red-50 dark:bg-red-500/5 border border-red-100 dark:border-red-500/10 rounded-2xl p-4 text-sm text-red-600 dark:text-red-400 text-left">
+            <p class="font-bold mb-1">{% trans "Warning: This action is permanent." %}</p>
+            <ul class="list-disc list-inside space-y-1 opacity-80">
+                <li>{% trans "Associated user account will be removed." %}</li>
+                <li>{% trans "All academic records will be lost." %}</li>
+                <li>{% trans "This student will no longer be able to log in." %}</li>
+            </ul>
+        </div>
+
+        <form method="POST" class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 w-full">
+            {% csrf_token %}
+            <a href="{% url 'student_list' %}" class="w-full sm:w-auto px-8 py-3 text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl transition-all border border-slate-200 dark:border-slate-800">
+                {% trans "No, Keep Record" %}
+            </a>
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-2xl transition-all shadow-lg shadow-red-600/20">
+                {% trans "Yes, Delete Permanently" %}
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

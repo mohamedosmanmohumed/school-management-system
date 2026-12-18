@@ -1,0 +1,185 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{% trans "Academic Marks Audit" %}</h1>
+            <p class="text-slate-500 dark:text-slate-400">{% trans "Institutional oversight of student performance and grading history." %}</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="exportReport()" class="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-sm">
+                <i class="fa-solid fa-file-excel text-sm text-emerald-600"></i>
+                {% trans "Export Excel" %}
+            </button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+        <form method="get" id="filterForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+            {% if config.has_multi_shift %}
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Shift" %}</label>
+                <select name="shift" onchange="this.form.submit()" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                    <option value="">{% trans "All Shifts" %}</option>
+                    <option value="MORNING" {% if request.GET.shift == 'MORNING' %}selected{% endif %}>{% trans "Morning" %}</option>
+                    <option value="AFTERNOON" {% if request.GET.shift == 'AFTERNOON' %}selected{% endif %}>{% trans "Afternoon" %}</option>
+                </select>
+            </div>
+            {% endif %}
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Level" %}</label>
+                <select name="level" onchange="this.form.submit()" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                    <option value="">{% trans "All Levels" %}</option>
+                    {% for level in levels %}
+                    <option value="{{ level.id }}" {% if request.GET.level == level.id|stringformat:"i" %}selected{% endif %}>{{ level.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Class" %}</label>
+                <select name="stream" onchange="this.form.submit()" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                    <option value="">{% trans "All Classes" %}</option>
+                    {% for stream in streams %}
+                    <option value="{{ stream.id }}" {% if request.GET.stream == stream.id|stringformat:"i" %}selected{% endif %}>{{ stream.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Subject" %}</label>
+                <select name="subject" onchange="this.form.submit()" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                    <option value="">{% trans "All Subjects" %}</option>
+                    {% for subject in subjects %}
+                    <option value="{{ subject.id }}" {% if request.GET.subject == subject.id|stringformat:"i" %}selected{% endif %}>{{ subject.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Teacher" %}</label>
+                <select name="teacher" onchange="this.form.submit()" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                    <option value="">{% trans "All Teachers" %}</option>
+                    {% for teacher in teachers %}
+                    <option value="{{ teacher.id }}" {% if request.GET.teacher == teacher.id|stringformat:"i" %}selected{% endif %}>{{ teacher.get_full_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <a href="{% url 'marks_audit' %}" class="w-full inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 font-bold py-2.5 rounded-xl transition-all h-[42px]">
+                    <i class="fa-solid fa-rotate-left mr-2"></i> {% trans "Reset" %}
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm border-l-4 border-l-primary">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{% trans "Total Students" %}</p>
+            <p class="text-3xl font-black text-slate-900 dark:text-white">{{ total_students }}</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm border-l-4 border-l-indigo-500">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{% trans "Average Mark" %}</p>
+            <p class="text-3xl font-black text-slate-900 dark:text-white">{{ avg_score }}%</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm border-l-4 border-l-emerald-500">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{% trans "Passed" %}</p>
+            <p class="text-3xl font-black text-emerald-500">{{ passed_count }}</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm border-l-4 border-l-rose-500">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{% trans "Failed" %}</p>
+            <p class="text-3xl font-black text-rose-500">{{ failed_count }}</p>
+        </div>
+    </div>
+
+    <!-- Marks Table -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 font-mono text-[10px] uppercase tracking-tighter">
+                        <th class="px-6 py-4 text-slate-500">{% trans "Student" %}</th>
+                        <th class="px-3 py-4 text-slate-500">{% trans "Quizzes and Assignments" %}</th>
+                        <th class="px-3 py-4 text-slate-500">{% trans "Monthly Exam" %}</th>
+                        <th class="px-3 py-4 text-slate-500">{% trans "Mid Exam" %}</th>
+                        <th class="px-3 py-4 text-slate-500">{% trans "Final Exam" %}</th>
+                        <th class="px-6 py-4 text-slate-900 dark:text-white text-right font-black">{% trans "Total" %}</th>
+                        <th class="px-4 py-4 text-slate-500 text-center">{% trans "Grade" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    {% for grade in grades %}
+                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center font-bold text-[10px] uppercase shadow-inner">
+                                    {{ grade.student.user.first_name|first }}{{ grade.student.user.last_name|first }}
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white line-clamp-1">{{ grade.student.user.get_full_name }}</p>
+                                    <p class="text-[10px] text-slate-400 font-mono">{{ grade.subject.name }} | {{ grade.student.admission_number }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-3 py-4">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">
+                                {{ grade.quizzes|add:grade.assignments|floatformat:1 }}
+                            </span>
+                        </td>
+                        <td class="px-3 py-4">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">{{ grade.monthly_exams|floatformat:1 }}</span>
+                        </td>
+                        <td class="px-3 py-4">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">{{ grade.mid_term_score|floatformat:1 }}</span>
+                        </td>
+                        <td class="px-3 py-4">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">{{ grade.final_exam_score|floatformat:1 }}</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <span class="text-sm font-black text-slate-900 dark:text-white">
+                                {{ grade.total_score|floatformat:1 }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-4 text-center">
+                            {% if not grade.audit_grade_letter or grade.audit_grade_letter == "-" %}
+                                <span class="text-xs text-slate-400 font-mono">{% trans "No Scale" %}</span>
+                            {% else %}
+                                <span title="{{ grade.audit_grade_remark }}" class="px-2 py-1 rounded-lg text-xs font-black 
+                                    {% if 'A' in grade.audit_grade_letter %}bg-violet-100 text-violet-700 dark:bg-violet-500/10 dark:text-violet-400
+                                    {% elif 'B' in grade.audit_grade_letter %}bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400
+                                    {% elif 'C' in grade.audit_grade_letter %}bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400
+                                    {% elif 'D' in grade.audit_grade_letter %}bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400
+                                    {% else %}bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400{% endif %}">
+                                    {{ grade.audit_grade_letter }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="px-6 py-12 text-center text-slate-500 dark:text-slate-400">
+                            <div class="flex flex-col items-center gap-3">
+                                <div class="w-16 h-16 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                                    <i class="fa-solid fa-file-invoice text-2xl"></i>
+                                </div>
+                                <p class="font-bold">{% trans "No academic records found in the audit trail." %}</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function exportReport() {
+            const form = document.getElementById('filterForm');
+            const params = new URLSearchParams(new FormData(form));
+            window.location.href = "{% url 'export_marks_audit' %}?" + params.toString();
+        }
+    </script>
+</div>
+{% endblock %}

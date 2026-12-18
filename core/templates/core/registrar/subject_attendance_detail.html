@@ -1,0 +1,93 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{{ assignment.subject.name }} — {% trans "Attendance Detail" %}{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <a href="{% url 'year_historical_data' year.id %}" class="inline-flex items-center gap-2 text-slate-400 hover:text-primary text-sm font-bold mb-4 transition-colors">
+        <span class="material-symbols-outlined text-[18px]" dir="ltr">arrow_back</span>
+        {% trans "Back to" %} {{ year.name }}
+    </a>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-black tracking-tight">{{ assignment.subject.name }}</h2>
+            <p class="text-slate-500 mt-1">
+                {{ assignment.stream.level.name }} - {{ assignment.stream.name }} | {% trans "Teacher" %}: {{ assignment.teacher.get_full_name }}
+            </p>
+        </div>
+        <div class="text-right">
+            <p class="text-[9px] font-black uppercase tracking-widest text-slate-400">{% trans "Academic Year" %}</p>
+            <p class="font-bold text-primary">{{ year.name }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+    <div class="px-6 py-5 border-b border-slate-50 dark:border-slate-800 flex items-center justify-between">
+        <div>
+            <h3 class="font-black text-lg">{% trans "Attendance Logs" %}</h3>
+            <p class="text-xs text-slate-400 mt-0.5">{% trans "Chronological list of all marked sessions." %}</p>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-100 dark:border-slate-700">
+            <span class="text-xs font-bold text-slate-500">{% trans "Total Logs" %}: </span>
+            <span class="text-sm font-black text-primary">{{ attendance_logs|length }}</span>
+        </div>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="text-[9px] font-black uppercase tracking-widest text-slate-400 border-b border-slate-50 dark:border-slate-800/50">
+                    <th class="px-6 py-4">{% trans "Date" %}</th>
+                    <th class="px-6 py-4">{% trans "Session" %}</th>
+                    <th class="px-6 py-4">{% trans "Student" %}</th>
+                    <th class="px-6 py-4">{% trans "Status" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                {% for log in attendance_logs %}
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                    <td class="px-6 py-4 text-sm font-bold text-slate-700 dark:text-slate-300">
+                        {{ log.date|date:"D, d M Y" }}
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-[10px] font-black uppercase px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+                            {{ log.session.name }} ({{ log.session.start_time|time:"H:i" }})
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold">{{ log.student.user.get_full_name }}</span>
+                            <span class="text-[10px] text-slate-400">{{ log.student.id }}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider
+                            {% if log.status == 'PRESENT' %}bg-emerald-50 text-emerald-600 border border-emerald-100
+                            {% elif log.status == 'ABSENT' %}bg-rose-50 text-rose-600 border border-rose-100
+                            {% elif log.status == 'LATE' %}bg-amber-50 text-amber-600 border border-amber-100
+                            {% else %}bg-slate-50 text-slate-600 border border-slate-100{% endif %}">
+                            <span class="w-1.5 h-1.5 rounded-full 
+                                {% if log.status == 'PRESENT' %}bg-emerald-500
+                                {% elif log.status == 'ABSENT' %}bg-rose-500
+                                {% elif log.status == 'LATE' %}bg-amber-500
+                                {% else %}bg-slate-400{% endif %}"></span>
+                            {{ log.get_status_display }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="px-6 py-12 text-center">
+                        <div class="flex flex-col items-center gap-2">
+                            <span class="material-symbols-outlined text-4xl text-slate-200">content_paste_off</span>
+                            <p class="text-slate-400 italic text-sm">{% trans "No detailed logs found for this subject." %}</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

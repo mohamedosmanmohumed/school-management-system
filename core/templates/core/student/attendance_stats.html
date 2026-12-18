@@ -1,0 +1,229 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Attendance Analytics - {{ student.user.get_full_name }}{% endblock %}
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div class="px-2 md:px-0">
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Attendance Analytics" %}</h2>
+        <p class="text-slate-500 font-medium">{% trans "Detailed breakdown of your session presence and subject-wise health." %}</p>
+    </div>
+    <div class="px-5 py-2.5 bg-primary/10 rounded-2xl flex items-center gap-2 self-start md:self-auto">
+        <span class="size-2 bg-primary rounded-full animate-pulse"></span>
+        <p class="text-[10px] font-black text-primary uppercase tracking-widest">{{ active_year.name }} • {{ active_year.get_current_term_display }}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+    <!-- Main Chart Card -->
+    <div
+        class="lg:col-span-8 bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+        <div class="absolute top-0 right-0 p-6 md:p-8">
+            <div
+                class="size-12 md:size-16 bg-primary/5 rounded-2xl md:rounded-3xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl md:text-3xl">insights</span>
+            </div>
+        </div>
+        <h3 class="text-lg md:text-xl font-black mb-1">{% trans "Attendance Overview" %}</h3>
+        <p class="text-[10px] text-slate-400 font-bold mb-8 uppercase tracking-widest">{% trans "Presence vs Absence Distribution" %}</p>
+
+        <div class="h-[250px] md:h-[300px] w-full">
+            <canvas id="attendanceChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Quick Stats Column -->
+    <div class="lg:col-span-4 flex flex-col gap-6">
+        <!-- Overall Rate Ring -->
+        <div
+            class="bg-gradient-to-br from-primary to-indigo-600 p-8 rounded-[2.5rem] text-white shadow-xl shadow-primary/20 flex flex-col items-center justify-center text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <div class="absolute -top-10 -right-10 size-32 bg-white rounded-full"></div>
+                <div class="absolute -bottom-10 -left-10 size-48 bg-white rounded-full"></div>
+            </div>
+            <div class="relative size-32 mb-4">
+                <svg class="size-full -rotate-90" viewBox="0 0 36 36">
+                    <path class="text-white/20" stroke-width="3" stroke="currentColor" fill="none"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="text-white" stroke-width="3" stroke-dasharray="{{ attendance_percentage }}, 100"
+                        stroke-linecap="round" stroke="currentColor" fill="none"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-2xl font-black">{{ attendance_percentage }}%</span>
+                </div>
+            </div>
+            <p class="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">{% trans "Overall Attendance" %}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 flex-1">
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-center">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{% trans "Presents" %}
+                </p>
+                <p class="text-2xl md:text-3xl font-black text-emerald-500">{{ present_days }}</p>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-center">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{% trans "Leaves" %}</p>
+                <p class="text-2xl md:text-3xl font-black text-rose-500">{{ absent_days }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Subject breakdown -->
+    <div
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-sm">
+        <div class="px-6 md:px-8 py-7 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div>
+                <h3 class="text-xl font-black tracking-tight">{% trans "Subject-wise Performance" %}</h3>
+                <p class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">{% trans "Presence health per course" %}</p>
+            </div>
+            <span class="size-10 hidden sm:flex items-center justify-center bg-slate-50 dark:bg-slate-800 rounded-2xl text-slate-400">
+                <span class="material-symbols-outlined">menu_book</span>
+            </span>
+        </div>
+
+        <!-- Desktop View: Table -->
+        <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-slate-50/50 dark:bg-slate-800/30">
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800">{% trans "Subject" %}</th>
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center border-b border-slate-100 dark:border-slate-800">{% trans "Total Sessions" %}</th>
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center border-b border-slate-100 dark:border-slate-800">{% trans "Presence" %}</th>
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800">{% trans "Attendance Score" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    {% for subject, stats in subject_attendance.items %}
+                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-all group">
+                        <td class="px-8 py-6">
+                            <div class="flex items-center gap-4">
+                                <div class="size-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-black text-xs">
+                                    {{ forloop.counter }}
+                                </div>
+                                <p class="font-black text-sm text-slate-900 dark:text-white group-hover:text-primary transition-colors">{{ subject }}</p>
+                            </div>
+                        </td>
+                        <td class="px-8 py-6 text-center">
+                            <span class="text-sm font-bold text-slate-500">{{ stats.total }}</span>
+                        </td>
+                        <td class="px-8 py-6 text-center">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl {% if stats.present == stats.total %}bg-emerald-50 text-emerald-600{% else %}bg-slate-50 text-slate-600{% endif %}">
+                                <span class="text-sm font-black">{{ stats.present }}</span>
+                                <span class="text-[10px] opacity-60">/ {{ stats.total }}</span>
+                            </div>
+                        </td>
+                        <td class="px-8 py-6">
+                            <div class="flex items-center gap-4">
+                                <div class="flex-1 bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="{% if stats.percent > 75 %}bg-emerald-500{% elif stats.percent > 50 %}bg-amber-500{% else %}bg-rose-500{% endif %} h-full rounded-full" style="width: {{ stats.percent }}%"></div>
+                                </div>
+                                <span class="text-xs font-black {% if stats.percent > 75 %}text-emerald-500{% elif stats.percent > 50 %}text-amber-500{% else %}text-rose-500{% endif %}">{{ stats.percent }}%</span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Mobile View: Stacked Cards -->
+        <div class="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+            {% for subject, stats in subject_attendance.items %}
+            <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="size-8 rounded-lg bg-primary/5 flex items-center justify-center text-primary font-black text-[10px]">
+                            {{ forloop.counter }}
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400">Class: {{ assignment.stream.name }} | Subject: {{ assignment.subject.name }} | {{ active_year.get_current_term_display }}</p>
+                    </div>
+                    <span class="text-xs font-black {% if stats.percent > 75 %}text-emerald-500{% elif stats.percent > 50 %}text-amber-500{% else %}text-rose-500{% endif %} bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded-lg">
+                        {{ stats.percent }}%
+                    </span>
+                </div>
+                
+                <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm opacity-50">done_all</span>
+                        <span>{{ stats.present }} {% trans "Presents" %}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm opacity-50">event_busy</span>
+                        <span>{{ stats.total }} {% trans "Total" %}</span>
+                    </div>
+                </div>
+
+                <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div class="{% if stats.percent > 75 %}bg-emerald-500{% elif stats.percent > 50 %}bg-amber-500{% else %}bg-rose-500{% endif %} h-full rounded-full" 
+                        style="width: {{ stats.percent }}%"></div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="px-8 py-16 text-center">
+                <div class="flex flex-col items-center gap-3 opacity-30">
+                    <span class="material-symbols-outlined text-5xl">inventory_2</span>
+                    <p class="text-sm font-bold italic">{% trans "No attendance records found yet." %}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('attendanceChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['{% trans "Presents" %}', '{% trans "Leaves" %}'],
+                datasets: [{
+                    data: [{{ present_days }}, {{ absent_days }}],
+                    backgroundColor: [
+                        '#10b981', // emerald-500
+                        '#f43f5e'  // rose-500
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 20
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 30,
+                            font: {
+                                family: "'Plus Jakarta Sans', sans-serif",
+                                weight: '800',
+                                size: 12
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = {{ total_sessions }};
+                                const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                return ` ${label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                },
+                layout: {
+                    padding: 20
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

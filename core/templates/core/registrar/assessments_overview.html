@@ -1,0 +1,183 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Assessments Overview - EduManage{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Assessment Hub Overview" %}</h2>
+        <p class="text-slate-500 dark:text-slate-400">{% trans "Monitor and review all quizzes, monthly exams, and term exams created by teachers across the school." %}</p>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 mb-8 shadow-sm">
+    <form method="get" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Level" %}</label>
+            <select name="level" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                <option value="">{% trans "All Levels" %}</option>
+                {% for level in levels %}
+                <option value="{{ level.id }}" {% if request.GET.level == level.id|stringformat:"i" %}selected{% endif %}>{{ level.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Class" %}</label>
+            <select name="stream" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                <option value="">{% trans "All Classes" %}</option>
+                {% for stream in streams %}
+                <option value="{{ stream.name }}" {% if request.GET.stream == stream.name %}selected{% endif %}>{{ stream.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Subject" %}</label>
+            <select name="subject" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                <option value="">{% trans "All Subjects" %}</option>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}" {% if request.GET.subject == subject.id|stringformat:"i" %}selected{% endif %}>{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Teacher" %}</label>
+            <select name="teacher" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                <option value="">{% trans "All Teachers" %}</option>
+                {% for teacher in teachers %}
+                <option value="{{ teacher.id }}" {% if request.GET.teacher == teacher.id|stringformat:"i" %}selected{% endif %}>{{ teacher.get_full_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Type" %}</label>
+            <select name="type" class="w-full rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 focus:ring-primary focus:border-primary">
+                <option value="">{% trans "All Types" %}</option>
+                {% for val, label in types %}
+                <option value="{{ val }}" {% if request.GET.type == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white dark:text-slate-900 text-white font-bold py-2.5 rounded-xl transition-all h-[42px]">
+                <i class="fa-solid fa-filter"></i> {% trans "Filter" %}
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/50">
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Date" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Assessment" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Details" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Teacher" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Max" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest text-right">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                {% for assessment in assessments %}
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all">
+                    <td class="px-6 py-4">
+                        <span class="text-xs font-bold text-slate-500">{{ assessment.created_at|date:"j M Y" }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="font-bold text-slate-900 dark:text-white">{{ assessment.name }}</p>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter bg-indigo-100 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400">
+                            {{ assessment.get_type_display }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ assessment.assignment.subject.name }}</p>
+                        <p class="text-[11px] font-black tracking-widest text-slate-400 uppercase">{{ assessment.assignment.stream.level.name }} - {{ assessment.assignment.stream.name }}</p>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ assessment.assignment.teacher.get_full_name }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400">
+                            {{ assessment.max_marks }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <a href="{% url 'assessment_scoring' assessment.id %}" class="size-8 flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition-all" title="{% trans "Scores" %}">
+                                <i class="fa-solid fa-list-check"></i>
+                            </a>
+                            <a href="{% url 'edit_assessment' assessment.id %}" class="size-8 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all" title="{% trans "Edit" %}">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </a>
+                            <form action="{% url 'delete_assessment' assessment.id %}" method="post" class="inline" onsubmit="return confirm('{% trans "Are you sure you want to delete this assessment? All scores will be permanently removed." %}')">
+                                {% csrf_token %}
+                                <button type="submit" class="size-8 flex items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-all" title="{% trans "Delete" %}">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="px-6 py-12 text-center text-slate-500">
+                        <div class="size-16 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-folder-open text-2xl text-slate-400"></i>
+                        </div>
+                        <p class="font-bold">{% trans "No assessments found matching your filters." %}</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if direct_assignments %}
+<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 mt-12">
+    <div>
+        <h3 class="text-xl font-black tracking-tight mb-2 text-amber-600">{% trans "Direct Gradebook Entries" %}</h3>
+        <p class="text-xs text-slate-500 font-bold uppercase tracking-widest">{% trans "Subjects with recorded Mid-Term/Final scores but NO segmented assessments" %}</p>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/30 rounded-2xl overflow-hidden shadow-sm shadow-amber-500/5">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-amber-50/50 dark:bg-amber-900/10">
+                    <th class="px-6 py-4 text-xs font-bold text-amber-700/60 uppercase tracking-widest">{% trans "Last Active" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-amber-700/60 uppercase tracking-widest">{% trans "Subject & Class" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-amber-700/60 uppercase tracking-widest">{% trans "Teacher" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-amber-700/60 uppercase tracking-widest text-right">{% trans "Status" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-100 dark:divide-amber-900/20">
+                {% for assign in direct_assignments %}
+                <tr class="hover:bg-amber-50/30 dark:hover:bg-amber-900/5 transition-all">
+                    <td class="px-6 py-4">
+                        <span class="text-xs font-bold text-slate-500">{{ assign.created_at|date:"j M Y" }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="font-bold text-slate-900 dark:text-white">{{ assign.subject.name }}</p>
+                        <p class="text-[10px] font-black uppercase tracking-tighter text-slate-400">
+                            {{ assign.stream.level.name }} - {{ assign.stream.name }}
+                        </p>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ assign.teacher.get_full_name }}</span>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <span class="px-3 py-1 bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 rounded-lg text-[10px] font-black uppercase tracking-widest">
+                            {% trans "Gradebook Only" %}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

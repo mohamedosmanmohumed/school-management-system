@@ -1,0 +1,1849 @@
+# Somali (so) translations for EduManage
+# Generated manually
+msgid ""
+msgstr ""
+"Language: so\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ""
+"'The roots of education are bitter, but the fruit is sweet. We are "
+"incredibly proud of your accomplishments and wish you success in all your "
+"future endeavors.'"
+msgstr ""
+"Xididdada waxbarashadu waa qadhaadh yihiin, laakiin midhuhu waa macaan "
+"yihiin. Waxaan si cajiib ah ugu hanweynahay guulahaaga waxaanan kuu "
+"rajeyneynaa inaad ku guuleysato dhammaan dadaalladaada mustaqbalka.'"
+
+msgid ", students will be marked as"
+msgstr ", ardayda waxaa loo calaamadayn doonaa sida"
+
+msgid ""
+". Selected subjects will be automatically assigned to **all** checked "
+"classes above."
+msgstr ""
+". Maadooyinka la xushay ayaa si toos ah loogu meelayn doonaa **dhammaan** "
+"fasalada sare ee la hubiyay."
+
+msgid ". Your status has been updated to"
+msgstr ". Xaaladdaada waa la cusboonaysiiyay"
+
+msgid "40% weight"
+msgstr "40% miisaanka"
+
+msgid "60% weight"
+msgstr "60% miisaanka"
+
+msgid ": Student must change their password before dashboard access."
+msgstr "Ardaygu waa inuu beddelaa furaha sirta ah ka hor marinka dashboardka."
+
+msgid ""
+"A complete record of your journey at this school — all years, grades, and "
+"attendance."
+msgstr ""
+"Diiwaanka safarkaaga dugsigan oo dhammaystiran - sanadaha oo dhan, "
+"darajooyinka, iyo imaanshaha."
+
+msgid "A new chapter begins!"
+msgstr "Cutub cusub ayaa bilaabmay!"
+
+msgid "ABSENT"
+msgstr "MAQAN"
+
+msgid "Absent"
+msgstr "Maqan"
+
+msgid "Academic Attendance Hub"
+msgstr "Xarunta Xaadirinta Waxbarashada"
+
+msgid "Academic Command"
+msgstr "Taliska tacliinta"
+
+msgid "Academic History"
+msgstr "Taariikhda Tacliinta"
+
+msgid "Academic Information"
+msgstr "Macluumaadka Waxbarashada"
+
+msgid "Academic Level"
+msgstr "Heerka Waxbarashada"
+
+msgid "Academic Marks Audit"
+msgstr "Xisaabinta Dhibcaha Waxbarashada"
+
+msgid "Academic Oversight"
+msgstr "Kormeerka tacliinta"
+
+msgid "Academic Registrar"
+msgstr "Diiwaan-hayaha tacliinta"
+
+msgid "Academic Session"
+msgstr "Kulanka Waxbarashada"
+
+msgid "Academic Structure Configuration"
+msgstr "Qaab dhismeedka Waxbarashada"
+
+msgid "Academic Year Management"
+msgstr "Maamulka Sannad Dugsiyeedka"
+
+msgid "Academic Year Name"
+msgstr "Magaca Sannadka Waxbarashada"
+
+msgid ""
+"Academic Year {name} started. All students have been leveled up and "
+"graduates deactivated."
+msgstr ""
+"Sannad dugsiyeedka {name} bilaabay. Dhammaan ardaydii waa la simeeyay, "
+"ardaydii qalin jabisayna waa la joojiyay."
+
+msgid "Academic Year {year.name} has been moved to Summer Holiday status."
+msgstr "Sannad dugsiyeedka {year.name} waxa loo raray heerka Fasaxa xagaaga."
+
+msgid "Academic Years"
+msgstr "Sanadaha Tacliinta"
+
+msgid ""
+"Academic sessions have been automatically generated based on your settings."
+msgstr ""
+"Kulamada tacliinta si toos ah ayaa loo soo saaray iyadoo lagu salaynayo "
+"habayntaada."
+
+msgid "Academics"
+msgstr "Waxbarashada"
+
+msgid "Account Active"
+msgstr "Akoonka Active"
+
+msgid "Account Information"
+msgstr "Macluumaadka Xisaabaadka"
+
+msgid "Action Restricted"
+msgstr "Ficilku wuu xadidan yahay"
+
+msgid "Actions"
+msgstr "Ficilada"
+
+msgid "Active"
+msgstr "Firfircoon"
+
+msgid "Active Assignments"
+msgstr "Shaqooyinka Firfircoon"
+
+msgid "Active Faculty"
+msgstr "Kulliyada Firfircoon"
+
+msgid "Active Schedule"
+msgstr "Jadwalka Firfircoon"
+
+msgid "Active Schedule Structure"
+msgstr "Qaabdhismeedka Jadwalka Firfircoon"
+
+msgid "Active Sessions"
+msgstr "Fadhiyo Firfircoon"
+
+msgid "Active Student List"
+msgstr "Liiska Ardayga Firfircoon"
+
+msgid "Active Students"
+msgstr "Ardayda Firfircoon"
+
+msgid "Active students in the selected level will be moved to the"
+msgstr "Ardayda firfircoon ee heerka la doortay ayaa loo wareejin doonaa"
+
+msgid "Add Team Member"
+msgstr "Kudar Xubinta Kooxda"
+
+msgid "Address"
+msgstr "Cinwaanka"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Admission #"
+msgstr "Gelitaanka #"
+
+msgid "Admission & Transfer Hub"
+msgstr "Gelitaanka & Hubka Wareejinta"
+
+msgid "Admission No."
+msgstr "Ogolaansha No."
+
+msgid "Admission Number"
+msgstr "Lambarka gelitaanka"
+
+msgid "Admission Number (Username)"
+msgstr "Lambarka gelitaanka (Magaca isticmaalaha)"
+
+msgid "Admission/Student ID"
+msgstr "Gelitaanka/Aqoonsiga Ardayga"
+
+msgid "AdmissionNumber + 123"
+msgstr "Lambarka gelitaanka +123"
+
+msgid "Admit New Student"
+msgstr "Qaado Arday Cusub"
+
+msgid "Admit Student"
+msgstr "Diiwaangelinta Arday"
+
+msgid "All Academic Years"
+msgstr "Dhammaan Sannadaha Waxbarashada"
+
+msgid "All Levels"
+msgstr "Dhammaan Heerarka"
+
+msgid "All Recorded Grades"
+msgstr "Dhammaan Calaamadaha La Diiwaangeliyay"
+
+msgid "All academic records will be lost."
+msgstr "Dhammaan diiwaanada tacliinta waa la lumin doonaa."
+
+msgid ""
+"All current **Active** students will be promoted to the next Level based on "
+"school order."
+msgstr ""
+"Dhammaan ardayda ** Firfircoon** waxa loo gudbin doonaa Heerka xiga iyadoo "
+"lagu salaynayo nidaamka dugsiga."
+
+msgid "All recorded marks (up to 200 rows shown)"
+msgstr "Dhammaan calaamadaha la duubay (ilaa 200 oo saf ayaa la muujiyay)"
+
+msgid "All system account roles"
+msgstr "Dhammaan doorarka xisaabta nidaamka"
+
+msgid "All-time Attendance"
+msgstr "Xaadrinta Waqti Kasta"
+
+msgid "Arabic"
+msgstr "Carabi"
+
+msgid "Are you sure you want to delete student"
+msgstr "Ma hubtaa inaad doonayso inaad tirtirto ardayga"
+
+msgid "Assign"
+msgstr "U qoondee"
+
+msgid "Assign New Slot"
+msgstr "U qoondee Slot Cusub"
+
+msgid "Assign Slot"
+msgstr "U qoondee Slot"
+
+msgid "Assign to Multiple Classes (Optional)"
+msgstr "U qoondee Fasalo Badan (Ikhtiyaar)"
+
+msgid "Assigned Classes"
+msgstr "Fasalada loo qoondeeyay"
+
+msgid "Assigned Level"
+msgstr "Heerka loo qoondeeyay"
+
+msgid "Assignments"
+msgstr "Meelayn"
+
+msgid "Associated user account will be removed."
+msgstr "Koontada isticmaale ee ku xidhan waa laga saari doonaa"
+
+msgid "Attendance"
+msgstr "Xaadrinta"
+
+msgid "Attendance Analytics"
+msgstr "Falanqaynta imaanshaha"
+
+msgid "Attendance Grid"
+msgstr "Grid xaadirka"
+
+msgid "Attendance Stats"
+msgstr "Xogta Xaadrinta"
+
+msgid "Attendance This Year"
+msgstr "Xaadrinta Sanadkan"
+
+msgid ""
+"Attendance audit for {selected_assignment.subject.name} on {target_date} "
+"({selected_session.name}) updated successfully."
+msgstr ""
+"Hantidhawrka imaanshaha ee {selected_assignment.subject.name} ee "
+"{target_date} ({selected_session.name}) ayaa si guul leh loo "
+"cusboonaysiiyay."
+
+msgid "Attendance by Student"
+msgstr "Xaadrinta Arday Kasta"
+
+msgid "Attendance by Subject"
+msgstr "Xaadrinta Maad Kasta"
+
+msgid ""
+"Attendance for {assignment.subject.name} ({assignment.stream.name}) has been"
+" submitted and locked for today."
+msgstr ""
+"Imaanshaha {assignment.subject.name} ({assignment.stream.name}) waa la "
+"gudbiyay oo la xidhay maanta."
+
+msgid ""
+"Attendance for {assignment.subject.name} has been submitted and locked."
+msgstr "Imaanshaha {assignment.subject.name} waa la gudbiyay oo la xidhay."
+
+msgid "Attendance session has been locked again."
+msgstr "Fadhiga imaanshaha mar kale ayaa la xidhay."
+
+msgid "Attendance session has been unlocked for the teacher (10 min window)."
+msgstr "Casharka imaanshaha ayaa loo furay macalinka (daaqadaha 10 daqiiqo)."
+
+msgid "Attendance window has been refreshed for another 10 minutes."
+msgstr "Daaqada imaanshaha ayaa dib loo cusbooneysiiyay 10 daqiiqo oo kale."
+
+msgid "Audit Actions"
+msgstr "Tallaabooyinka Hanti-dhawrka"
+
+msgid "Audit Status"
+msgstr "Xaaladda Hanti-dhawrka"
+
+msgid "Automate your school's daily session structure."
+msgstr "Si otomaatig ah u samee qaabka fadhiga maalinlaha ah ee dugsigaaga."
+
+msgid "Avg Stability"
+msgstr "Celceliska Xasiloonida"
+
+msgid "Avg. Performance"
+msgstr "Celcelis Waxqabadka"
+
+msgid "Back"
+msgstr "Dib u noqo"
+
+msgid "Back to Dashboard"
+msgstr "Ku Noqo Xaashida Hore"
+
+msgid "Back to Year Management"
+msgstr "Ku laabo Maamulka Sannadka"
+
+msgid "Both"
+msgstr "Labadaba"
+
+msgid "Break"
+msgstr "Nasasho"
+
+msgid "Break Duration (Minutes)"
+msgstr "Muddada Nasashada (daqiiqado)"
+
+msgid "Break occurs after Session X"
+msgstr "Nasashadu waxay dhacdaa ka dib Casharka X"
+
+msgid "Bulk Enrollment (.xlsx)"
+msgstr "Diiwaangelinta badan (.xlsx)"
+
+msgid "Cancel"
+msgstr "Jooji"
+
+msgid ""
+"Cannot delete '{name}' as students are assigned to it. Move them first."
+msgstr "Ma tirtiri karo '{name}' sida ardayda lagu qoray. Horay u dhaqaaji."
+
+msgid "Change Profile"
+msgstr "Beddel Xogta"
+
+msgid "Changes will be reflected in the registrar's"
+msgstr "Isbeddellada ayaa ka muuqan doona diiwaan-hayaha"
+
+msgid "Changing this will update the student's login username."
+msgstr ""
+"Beddelidda tan waxay cusboonaysiin doontaa magaca isticmaale ee ardayga."
+
+msgid ""
+"Check your assigned classes, free periods, and breaks for the entire week."
+msgstr ""
+"Hubi xiisadaha laguu qoondeeyay, xilliyada bilaashka ah, iyo nasashada "
+"toddobaadka oo dhan."
+
+msgid "Choose a clear, descriptive name for the new session."
+msgstr "Dooro magac qeexan oo cad, kalfadhiga cusub."
+
+msgid "Choose the class that has completed their academic year."
+msgstr "Dooro fasalka dhammaystay sannad dugsiyeedkooda."
+
+msgid "Chronological Absence Log"
+msgstr "Diiwaanka Maqnaanshaha Soo jireenka ah"
+
+msgid "Class '{name}' added to {level.name}."
+msgstr "Fasalka '{name}' ayaa lagu daray {level.name}."
+
+msgid "Class '{name}' already exists for {level.name}."
+msgstr "Fasalka '{name}' wuxuu horeyba ugu jiray {level.name}."
+
+msgid "Class '{name}' deleted successfully."
+msgstr "Fasalka '{name}' waa la tirtiray si guul leh."
+
+msgid "Class (Stream)"
+msgstr "Heerka (Stream)"
+
+msgid "Class 8 Certificate"
+msgstr "Shahaadada fasalka 8"
+
+msgid "Class Closed."
+msgstr "Fasalka wuu xidhan yahay"
+
+msgid "Class Config"
+msgstr "Habaynta Fasalka"
+
+msgid "Class Configuration"
+msgstr "Habaynta Fasalka"
+
+msgid "Class Instructor"
+msgstr "Macallinka fasalka"
+
+msgid "Class Name"
+msgstr "Magaca Fasalka"
+
+msgid "Class Name/Section"
+msgstr "Magaca/Qaybta Fasalka"
+
+msgid "Class Section"
+msgstr "Qaybta Fasalka"
+
+msgid "Class renamed to '{new_name}'."
+msgstr "Fasalka waxaa loo beddelay '{new_name}'."
+
+msgid "Clear"
+msgstr "Cad"
+
+msgid "Clear All (Whole School)"
+msgstr "Nadiifi Dhammaan (Dugsiga oo dhan)"
+
+msgid "Clear Schedule"
+msgstr "Nadiifi Jadwalka"
+
+msgid "Clear filters"
+msgstr "Nadiifi filtarrada"
+
+msgid "Code"
+msgstr "Koodhka"
+
+msgid "Code (e.g. MATH101)"
+msgstr "Koodhka (tusaale, MATH101)"
+
+msgid "Command Center"
+msgstr "Xarunta Taliska"
+
+msgid "Commit Attendance Audit"
+msgstr "Ballanqaadka Xisaabinta Imaanshaha"
+
+msgid "Complete Admission"
+msgstr "Gelitaanka dhamaystiran"
+
+msgid "Complete Transfer"
+msgstr "Wareejin Dhamaystiran"
+
+msgid "Completion Rate"
+msgstr "Heerka Dhamaystirka"
+
+msgid "Compulsory record of all missed academic sessions."
+msgstr "Diiwaanka qasabka ah ee dhammaan fadhiyada waxbarasho ee seegay."
+
+msgid "Configure Institutional Session"
+msgstr "Habee Kalfadhiga Hay'adaha"
+
+msgid "Configured"
+msgstr "La habeeyay"
+
+msgid "Confirm Assignment"
+msgstr "Xaqiiji Meelaynta"
+
+msgid "Conflict: {e.messages[0]}"
+msgstr "Khilaaf: {e. fariimo[0]}"
+
+msgid "Contact Email"
+msgstr "Iimayl la xidhiidh"
+
+msgid ""
+"Coordinate teachers, classrooms, and subjects with zero-collision "
+"enforcement."
+msgstr ""
+"Isku duw macalimiinta, fasalada, iyo maaddooyinka iyada oo la adeegsanayo "
+"xoojinta isku dhaca eber."
+
+msgid "Core Subject Expertise"
+msgstr "Khibrada Mawduuca Muhiimka ah"
+
+msgid "Create User"
+msgstr "Abuur Isticmaale"
+
+msgid "Create and manage access for all school roles."
+msgstr "Abuur oo maamul gelitaanka dhammaan doorarka dugsiga."
+
+msgid "Credential Policy"
+msgstr "Siyaasadda aqoonsiga"
+
+msgid "Current Active Year"
+msgstr "Sannadka Firfircoon ee Hadda"
+
+msgid "Current Level"
+msgstr "Heerka Hadda"
+
+msgid "Current Levels Configuration"
+msgstr "Habaynta Heerarka Hadda"
+
+msgid "Current Status"
+msgstr "Xaalada Hadda"
+
+msgid "Currently configured as"
+msgstr "Hadda loo habeeyey sidii"
+
+# Navigation
+msgid "Dashboard"
+msgstr "Xaashida Hore"
+
+msgid "Database State"
+msgstr "Gobolka Database"
+
+msgid "Date"
+msgstr "Taariikhda"
+
+msgid "Day"
+msgstr "Maalinta"
+
+msgid "Deactivated"
+msgstr "Demiyey"
+
+msgid "Define daily academic slots and durations for the institution."
+msgstr ""
+"Qeex boosaska tacliimeed ee maalinlaha ah iyo muddada ay qaadanayso "
+"machadka."
+
+msgid "Define the class sections available for each academic level."
+msgstr "Qeex qaybaha fasalka diyaar u ah heer kasta oo waxbarasho."
+
+msgid "Defined sessions will be available for timetable scheduling."
+msgstr "Kalfadhiyo qeexan ayaa diyaar u noqon doona jadwalka jadwalka."
+
+msgid "Delete Student?"
+msgstr "Tirtir Ardayga?"
+
+msgid "Deploy Shuffle"
+msgstr "Geli isku shaandhaynta"
+
+msgid "Detailed breakdown of your session presence and subject-wise health."
+msgstr ""
+"Faahfaahin faahfaahsan oo ku saabsan joogitaanka fadhigaaga iyo caafimaadka "
+"mawduuca."
+
+msgid "Download Final Transcript"
+msgstr "Soo deji qoraalkii u dambeeyay"
+
+msgid "Download Template"
+msgstr "Soo deji Template"
+
+msgid "Driver"
+msgstr "Darawal"
+
+msgid "ENTIRE school timetable has been cleared."
+msgstr "Jadwalka dugsiga oo dhan waa la nadiifiyay."
+
+msgid "Edit"
+msgstr "Wax ka beddel"
+
+msgid "Edit Student"
+msgstr "Wax ka beddel Ardayga"
+
+msgid "Edit Student Record"
+msgstr "Wax ka beddel Diiwaanka Ardayga"
+
+msgid "EduFlow School Management System • v4.2.0"
+msgstr "Nidaamka Maamulka Dugsiga EduFlow • v4.2.0"
+
+msgid "EduManage"
+msgstr "EduManage"
+
+msgid "EduManage Admin"
+msgstr "EduManage Admin"
+
+msgid "EduManage Alumni Network"
+msgstr "EduManage Alumni Network"
+
+msgid "Email"
+msgstr "iimaylka"
+
+msgid "Email Address"
+msgstr "Ciwaanka iimaylka"
+
+msgid "End Date"
+msgstr "Taariikhda dhamaadka"
+
+msgid "End Time"
+msgstr "Dhamaadka wakhtiga"
+
+msgid "End Year & Start Holiday"
+msgstr "Sanadka Dhamaadka & Bilawga Fasaxa"
+
+msgid "English"
+msgstr "Ingiriis"
+
+msgid "Enjoy Your Summer Break!"
+msgstr "Raaxayso Fasaxaada Xagaaga!"
+
+msgid "Enroll Faculty Member"
+msgstr "Isku qor Xubinta Kuliyada"
+
+msgid "Enrolled this term"
+msgstr "Diiwaangashada muddadan"
+
+msgid "Enter Student Name or Admission Number..."
+msgstr "Geli Magaca Ardayga ama Lambarka Galitaanka..."
+
+msgid "Enter full name"
+msgstr "Geli magac buuxa"
+
+msgid "Error registering student: {str(e)}"
+msgstr "Khalad diiwangelinta ardayga: {str(e)}"
+
+msgid "Error registering teacher: {str(e)}"
+msgstr "Khalad diiwaangelinta macalinka: {str(e)}"
+
+msgid "Error: {str(e)}"
+msgstr "Khalad: {str(e)}"
+
+msgid "Excel must contain: {', '.join(required_columns)}"
+msgstr ""
+"Excel waa in uu ka kooban yahay: {','.ku biir(columns_loo baahan yahay)}"
+
+msgid "Exit Class"
+msgstr "Ka bax fasalka"
+
+msgid "Expertise & Specializations"
+msgstr "Khibrad & Takhasusyo"
+
+msgid ""
+"Expertise for {teacher.get_full_name() or teacher.username} updated "
+"successfully."
+msgstr ""
+"Khibrad u leh {teacher.get_full_name() ama teacher.username} si guul leh "
+"ayaa loo cusboonaysiiyay."
+
+msgid "Expired (Refresh Unlock)"
+msgstr "Dhacay (Cusbooneysii Furitaan)"
+
+msgid "Export Report"
+msgstr "Warbixinta Dhoofinta"
+
+msgid "Faculty Onboarding"
+msgstr "Kulliyada Dusha"
+
+msgid "Failed to generate sessions. Please check school configuration."
+msgstr "Ku guul daraystay in uu dhaliyo fadhiyo Fadlan hubi qaabka dugsiga"
+
+msgid "Filter"
+msgstr "Shaandhayso"
+
+msgid ""
+"Filter by level, stream, and subject to view or audit attendance records."
+msgstr ""
+"Ku kala sooc heer, qulqul, iyo mawduuc si loo eego ama u xisaabiyo "
+"diiwaanada imaanshaha."
+
+msgid "Final"
+msgstr "Ugu dambayn"
+
+msgid "Final (60%)"
+msgstr "Ugu dambayn (60%)"
+
+msgid "Final Exam"
+msgstr "Imtixaanka u dambeeya"
+
+msgid "Final Records Access"
+msgstr "Helitaanka Diiwaanada kama dambaysta ah"
+
+msgid "Finance Officer"
+msgstr "Sarkaalka Maaliyadda"
+
+msgid "Financial Clear"
+msgstr "Dhaqaale cad"
+
+msgid "First Login Requirement"
+msgstr "Shuruudaha Gelitaanka Koowaad"
+
+msgid "First Name"
+msgstr "Magaca Hore"
+
+msgid "Free"
+msgstr "Bilaash"
+
+msgid "Full Name"
+msgstr "Magaca oo buuxa"
+
+msgid "Generate Sessions"
+msgstr "Abuur Fadhiyo"
+
+msgid ""
+"Generate leaving certificates and academic transcripts with financial "
+"gatekeeping."
+msgstr ""
+"Samee shahaadooyinka tagitaanka iyo qoraallada akadeemiyadeed oo leh ilaalin"
+" dhaqaale."
+
+msgid "Global overview and quick management tools."
+msgstr "Dulmar caalami ah iyo agabka maaraynta degdega ah."
+
+msgid "Go to Academic Year Management"
+msgstr "Aad Maamulka Sannad Dugsiyeedka"
+
+msgid "Grade Records"
+msgstr "Diiwaannada Calaamadaha"
+
+msgid "Gradebook layout updated."
+msgstr "Nashqada Buugga Fasalka waa la cusboonaysiiyay."
+
+msgid "Grades"
+msgstr "Darajooyinka"
+
+msgid "Grades updated successfully."
+msgstr "Fasallada si guul leh ayaa loo cusboonaysiiyay"
+
+msgid "Graduated"
+msgstr "Qalinjabiyey"
+
+msgid "Graduated student accounts will be **deactivated** automatically."
+msgstr "Xisaabaadka ardayda qalin jabiyay ** si toos ah ayaa loo dami doonaa."
+
+msgid "Graduation Class"
+msgstr "Fasalka qalin-jabinta"
+
+msgid "Has Assignments"
+msgstr "Leeyahay Shaqooyin"
+
+msgid "Has Quizzes"
+msgstr "Leeyahay Su'aalo"
+
+msgid "Health Indicator"
+msgstr "Tilmaamaha Caafimaadka"
+
+msgid ""
+"Heatmaps and chronic absenteeism reports will appear here once data is "
+"populated."
+msgstr ""
+"Khariidadaha kulaylka iyo warbixinnada maqnaanshaha joogtada ah ayaa halkan "
+"ka soo bixi doona marka xogta la buuxiyo."
+
+msgid "Hello,"
+msgstr "Hello,"
+
+msgid "Here's an overview of your classes and weekly schedule."
+msgstr ""
+"Halkan waxaa ah dulmar ku saabsan xiisadahaaga iyo jadwalka toddobaadlaha."
+
+msgid "Hierarchy Order"
+msgstr "Amarka kala sareynta"
+
+msgid "Historical Data"
+msgstr "Xogta Taariikhiga ah"
+
+msgid "Identity Records"
+msgstr "Diiwaanada aqoonsiga"
+
+msgid "If the level is an"
+msgstr "Haddii heerku yahay a"
+
+msgid "Inactive"
+msgstr "Firfircoonayn"
+
+msgid "Inbound"
+msgstr "Soo galitaanka"
+
+msgid "Initialize New Academic Year"
+msgstr "Bilow Sannad Waxbarasho oo Cusub"
+
+msgid ""
+"Initiate the new school session and promote students to the next level."
+msgstr "Bilow kalfadhiga cusub ee dugsiga oo kor u qaad ardayda heerka xiga."
+
+msgid "Institutional engine for identity, enrollment, and attendance."
+msgstr "Mashiinka hay'adaha aqoonsiga, diiwaangelinta, iyo imaanshaha."
+
+msgid "Institutional oversight of student performance and grading history."
+msgstr "Kormeerka hay'adaha waxqabadka ardayga iyo taariikhda buundooyinka."
+
+msgid "Invalid username or password."
+msgstr "Magaca isticmaale ama erayga sirta ah ee aan ansax ahayn"
+
+msgid "Irreversible Action"
+msgstr "Tallaabo aan laga noqosho lahayn"
+
+msgid "Is Active"
+msgstr "Waa Firfircoon"
+
+msgid "Journey Continued."
+msgstr "Socdaalkii Oo Socda."
+
+msgid "Language successfully changed."
+msgstr "Luuqada si guul leh ayaa loo bedelay"
+
+msgid "Last Name"
+msgstr "Magaca Dambe"
+
+msgid "Late"
+msgstr "Daahsan"
+
+msgid "Latest Grades"
+msgstr "Calaamadaha Ugu Dambeeyay"
+
+msgid "Leave History"
+msgstr "Taariikhda Maqnaanshaha"
+
+msgid "Level"
+msgstr "Heerka"
+
+msgid "Level & Class"
+msgstr "Heerka & Fasalka"
+
+msgid "Level Name"
+msgstr "Magaca Heerka"
+
+msgid "Levels"
+msgstr "Heerarka"
+
+msgid "Live"
+msgstr "noolow"
+
+msgid "Live Editor"
+msgstr "Tafatiraha tooska ah"
+
+msgid "Lock Access"
+msgstr "Helitaanka Quful"
+
+msgid "Locked"
+msgstr "Quful"
+
+msgid "Locked - Database Immutable"
+msgstr "Quful - Database ma beddeli karo"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Manage curriculum, student distribution, and academic progression."
+msgstr "Maamul manhajka, qaybinta ardayda, iyo horumarka tacliinta."
+
+msgid "Manage school sessions, holidays, and student promotions."
+msgstr "Maamul fadhiyada dugsiga, fasaxyada, iyo dalacsiinta ardayda."
+
+msgid "Manage teacher expertise, assignments, and account status."
+msgstr "Maamul khibrada macalinka, meelaynta, iyo heerka xisaabta"
+
+msgid "Manage the school's academic subjects and curriculum."
+msgstr "Maamul maaddooyinka tacliinta iyo manhajka dugsiga."
+
+msgid ""
+"Manage your school's global identity, operational modes, and financial "
+"settings."
+msgstr ""
+"Maamul aqoonsiga caalamiga ah ee dugsigaaga, qaababka hawlgelinta, iyo "
+"dejinta maaliyadeed."
+
+msgid "Mark All Absent"
+msgstr "Calaamadee Dhamaan Maqan"
+
+msgid "Mark All Present"
+msgstr "Calaamadee dhammaan hadda"
+
+msgid "Mark Attendance"
+msgstr "Mark Imaanshaha"
+
+msgid "Marking for:"
+msgstr "Calaamadaynta:"
+
+msgid "Marks Audit"
+msgstr "Hubinta Calaamadaha"
+
+msgid ""
+"Mass promote students to the next academic level or trigger graduation "
+"protocol."
+msgstr ""
+"Mass wuxuu kor u qaadaa ardayda heerka tacliineed ee xiga ama kicinaya "
+"borotokoolka qalin-jabinta."
+
+msgid "Mid"
+msgstr "Dhex"
+
+msgid "Mid-Term"
+msgstr "Muddada dhexe"
+
+msgid "Mid-Term (40%)"
+msgstr "Muddada dhexe (40%)"
+
+msgid "Mid-term (40%)"
+msgstr "Muddada dhexe (40%)"
+
+msgid "Modules Under Build"
+msgstr "Modules Hoos La Dhisayo"
+
+msgid "Monday"
+msgstr "Isniin"
+
+msgid "Multi-Class Onboarding"
+msgstr "Dusha sare ee Fasalka Badan"
+
+msgid "My Academic History 📚"
+msgstr "Taariikhdayda Waxbarasho 📚"
+
+msgid "My Classes"
+msgstr "Fasaladayda"
+
+msgid "My Dashboard"
+msgstr "Xaashidayda"
+
+msgid "My Schedule"
+msgstr "Jadwalkayga"
+
+msgid "My Subjects"
+msgstr "Maaddooyinkayga"
+
+msgid "My Subjects & Teachers"
+msgstr "Maadooyinkayga & Macalimiintayda"
+
+# Academic year banners
+msgid "New Academic Year Has Started"
+msgstr "Sanadka Cusub ee Tacliinta Ayaa Bilaabmay"
+
+msgid "New Admission Wizard"
+msgstr "Wizard Ogolaanshaha Cusub"
+
+msgid "New Class Section"
+msgstr "Qaybta Cusub"
+
+msgid "New Session"
+msgstr "Kulan Cusub"
+
+msgid "New Student"
+msgstr "Arday Cusub"
+
+msgid "New Teacher"
+msgstr "Macallin Cusub"
+
+msgid "Newly created teachers will receive a default temporary password:"
+msgstr ""
+"Macalimiinta cusub ayaa heli doona furaha sirta ah ee ku meel gaarka ah:"
+
+msgid "No"
+msgstr "Maya"
+
+msgid "No Active Academic Year"
+msgstr "Ma jiro Sannad Waxbarasho oo Firfircoon"
+
+msgid "No Record"
+msgstr "Ma jiro Diiwaan"
+
+msgid "No Students Found"
+msgstr "Lama Helin Arday"
+
+msgid "No academic records found in the audit trail."
+msgstr "Wax diiwaanno tacliimeed ah lagama helin raad-raacii hanti-dhawrka."
+
+msgid "No academic years found yet."
+msgstr "Wali lama helin sannado waxbarasho"
+
+msgid "No academic years have been created yet."
+msgstr "Weli sannado waxbarasho lama abuurin."
+
+msgid "No active students found in the system."
+msgstr "Arday firfircoon lagama helin nidaamka"
+
+msgid "No attendance records found for this period."
+msgstr "Lama helin diiwaanka imaanshaha muddadan."
+
+msgid "No attendance records found."
+msgstr "Lama helin diiwaanka imaanshaha"
+
+msgid "No attendance records yet."
+msgstr "Wali ma jiro diiwaanka imaanshaha"
+
+msgid "No classes assigned (Available)"
+msgstr "Ma jiro fasallo loo qoondeeyay (La heli karo)"
+
+msgid "No classes available. Please create levels and streams first."
+msgstr ""
+"Wax casharo ah ma jiraan Fadlan samee heerarka iyo durdurrada marka hore."
+
+msgid "No classes registered for this level yet."
+msgstr "Weli ma jiraan fasallo loo diiwaan geliyay heerkan"
+
+msgid "No classes scheduled"
+msgstr "Ma jiro fasallo la qorsheeyay"
+
+msgid "No code"
+msgstr "kood ma jiro"
+
+msgid "No grade records found."
+msgstr "Wax diiwaan ah lama helin"
+
+msgid "No historical records found."
+msgstr "Wax diiwaan ah oo taariikhi ah lama helin"
+
+msgid "No recent transfers recorded."
+msgstr "Wareejin dhaw oo la duubay ma jiro"
+
+msgid "No sessions defined yet."
+msgstr "Weli kulamo lama qeexin"
+
+msgid ""
+"No sessions generated yet. Use the 'Generate Sessions' button to start."
+msgstr ""
+"Weli kulamo lama dhalin Isticmaal badhanka 'Abuur Fadhiyada' si aad u "
+"bilowdo."
+
+msgid "No specializations set"
+msgstr "Wax takhasus ah oo la dhigay ma jiro"
+
+msgid "No streams defined"
+msgstr "Wax durdurro ah lama qeexin"
+
+msgid "No students found matching your search."
+msgstr "Lama helin arday ku habboon raadintaada."
+
+msgid "No subjects registered yet. Start by adding one above."
+msgstr "Weli maadooyin ma diiwaangashanayn Ka bilow inaad ku darto mid sare."
+
+msgid "No teachers have been assigned to your class yet."
+msgstr "Weli ma jiraan macalimiin loo diray fasalkaaga."
+
+msgid "No users found."
+msgstr "Isticmaalayaal lama helin"
+
+msgid "No, Keep Record"
+msgstr "Maya, Hayso Diiwaanka"
+
+msgid "Number of Sessions per Day"
+msgstr "Tirada Kulamada maalintii"
+
+msgid "OR Manual Entry"
+msgstr "AMA Gelitaanka gacanta"
+
+msgid "Official Email"
+msgstr "Iimayl rasmi ah"
+
+msgid "Open Full Schedule"
+msgstr "Fur jadwal buuxa"
+
+msgid "Operational Links"
+msgstr "Xidhiidhada Hawlgalka"
+
+msgid "Operational Mode"
+msgstr "Habka hawlgalka"
+
+msgid "Outbound"
+msgstr "Ka baxsan"
+
+msgid "Overall Rate"
+msgstr "Sicirka Guud"
+
+msgid "Overview of your current academic curriculum and faculty."
+msgstr ""
+"Dulmar guud oo ku saabsan manhajkaaga waxbarasho iyo kuliyadaada hadda."
+
+msgid "Password"
+msgstr "Furaha"
+
+msgid "Perfect Attendance!"
+msgstr "Ka soo qayb gal sax ah!"
+
+msgid "Perform Mass Promotion"
+msgstr "Samee Horumarin ballaaran"
+
+msgid "Performance"
+msgstr "Waxqabadka"
+
+msgid "Performance tracking"
+msgstr "Dabagalka waxqabadka"
+
+msgid "Please change your temporary password before proceeding."
+msgstr ""
+"Fadlan beddel eraygaaga sirta ah ee ku meel gaarka ah ka hor intaadan sii "
+"wadin."
+
+msgid "Please select a class"
+msgstr "Fadlan dooro fasal"
+
+msgid "Please select both source and target streams."
+msgstr "Fadlan dooro ilaha iyo durdurrada bartilmaameedka ah."
+
+msgid "Please sign in to access the system."
+msgstr "Fadlan gal si aad u gasho nidaamka"
+
+msgid "Please upload only Excel (.xlsx) files."
+msgstr "Fadlan soo rar kaliya faylasha Excel (.xlsx)."
+
+msgid ""
+"Please wait until your dashboard is released. Our team is currently "
+"configuring the specialized tools for your role."
+msgstr ""
+"Fadlan sug ilaa dashboardkaaga la sii daayo. Kooxdayadu waxay hadda u "
+"habaynaysaa qalabka gaarka ah ee doorkaaga."
+
+msgid "Present"
+msgstr "La joogo"
+
+msgid "Present Days"
+msgstr "Maalmaha La Joogi"
+
+msgid "Presents"
+msgstr "Soo bandhiga"
+
+# Registrar
+msgid "Previous Academic Years"
+msgstr "Sanadihii Hore ee Tacliinta"
+
+msgid "Previous School"
+msgstr "Dugsigii Hore"
+
+msgid "Previous School (Optional)"
+msgstr "Dugsigii Hore (Ikhtiyaar)"
+
+msgid "Previous Years Data"
+msgstr "Xogta Sanadihii Hore"
+
+msgid "Previous academic year will be archived as **Ended**."
+msgstr "Sannad-dugsiyeedkii hore waxa loo kaydin doonaa sida ** Dhammaatay**."
+
+msgid "Primary"
+msgstr "Asal ahaan"
+
+msgid "Promotion Wizard"
+msgstr "Wizard Promotion"
+
+msgid "Promotion completed for {count} students."
+msgstr "Horumarintu waxay dhammaatay {count} ardayda"
+
+msgid "Quick Actions"
+msgstr "Ficillada Degdegga ah"
+
+msgid "Quick Operational Links"
+msgstr "Xiriirinta Hawlgelinta Degdegga ah"
+
+msgid "Quizzes"
+msgstr "Su'aalo"
+
+msgid "Random Class Shuffle"
+msgstr "Isku shaandhaynta Heerka Random"
+
+msgid "Rate"
+msgstr "Qiime"
+
+msgid "Recent Transfers"
+msgstr "Wareejintii dhawaa"
+
+msgid "Records"
+msgstr "Diiwaannada"
+
+msgid ""
+"Redistribute students from source streams into new target streams randomly."
+msgstr ""
+"U qaybi ardayda il-biyoodka isha una qaybi durdurrada bartilmaameedka cusub "
+"si aan kala sooc lahayn."
+
+msgid "Register Class"
+msgstr "Fasalka diwaangeli"
+
+msgid "Register New Subject"
+msgstr "Diiwaangeli Mawduuc Cusub"
+
+msgid "Register New Teacher"
+msgstr "Is diwaangeli macalinka cusub"
+
+msgid "Register Student & Create Identity"
+msgstr "Diiwaangeli Ardayga & Samee Aqoonsiga"
+
+msgid "Register Subject"
+msgstr "Maadada diwaangeli"
+
+msgid "Register a student manually or use the bulk process below."
+msgstr "Ardayga ku diwaangeli gacanta ama isticmaal habka bulk ee hoose."
+
+msgid "Register new teachers and assign their core subject expertise."
+msgstr ""
+"Diiwaangeli macalimiin cusub oo ku meelee khibraddooda maaddooyinka asaasiga"
+" ah."
+
+msgid "Registrar Command Center"
+msgstr "Xarunta Taliska Diiwaangelinta"
+
+msgid "Remaining"
+msgstr "Haraaga"
+
+msgid "Role"
+msgstr "Doorka"
+
+msgid "Saturday"
+msgstr "Sabti"
+
+msgid "Save"
+msgstr "Badbaadin"
+
+msgid "Save Attendance"
+msgstr "Badbaadiso imaanshaha"
+
+msgid "Save Changes"
+msgstr "Badbaadada isbedelada"
+
+msgid "Save Configuration"
+msgstr "Kaydi qaabaynta"
+
+msgid "Save Marks Batch"
+msgstr "Save Marks Dufcaddii"
+
+msgid "Save Session"
+msgstr "Fadhiga Badbaadiso"
+
+msgid "Save Specializations"
+msgstr "Kaydi Takhasusyada"
+
+msgid "Save User"
+msgstr "Keydi Isticmaalaha"
+
+msgid "Schedule"
+msgstr "Jadwalka"
+
+msgid "Schedule Config"
+msgstr "Habaynta Jadwalka"
+
+msgid "Schedule Configuration"
+msgstr "Habaynta Jadwalka"
+
+msgid "Schedule Parameters"
+msgstr "Qiyaasta Jadwalka"
+
+msgid "Schedule parameters updated and sessions regenerated successfully."
+msgstr ""
+"Jadwalka cabbirada waa la cusboonaysiiyay oo fadhiyada si guul leh ayaa dib "
+"loo soo celiyay."
+
+msgid "Scheduling"
+msgstr "Jadwalka"
+
+msgid "Scheduling Hub"
+msgstr "Jadwalka Hub"
+
+msgid "School Config"
+msgstr "Habaynta Dugsiga"
+
+msgid "School Is Closed"
+msgstr "Dugsigu Waa Xidhan Yahay"
+
+msgid "School Name"
+msgstr "Magaca Dugsiga"
+
+msgid "School Profile"
+msgstr "Xogta Dugsiga"
+
+msgid "School Session Ongoing"
+msgstr "Kulanka Dugsiga Oo Socda"
+
+msgid "School Starts At"
+msgstr "Dugsiga Wuxuu Ka Bilaabanayaa"
+
+msgid "School Type"
+msgstr "Nooca Dugsiga"
+
+msgid "School configuration updated successfully."
+msgstr "Qaabaynta dugsiga si guul leh ayaa loo cusboonaysiiyay."
+
+msgid "Search by name or admission number..."
+msgstr "Ku raadi magaca ama lambarka gelitaanka..."
+
+msgid "Search student to initiate transfer"
+msgstr "Raadi arday si aad u bilowdo beddelka"
+
+msgid "Secondary"
+msgstr "Sare"
+
+msgid "Security Action Required"
+msgstr "Tallaabo Amni Ayaa Loo Baahan Yahay"
+
+msgid "Select Class"
+msgstr "Xulo Fasalka"
+
+msgid "Select Level"
+msgstr "Dooro Heerka"
+
+msgid "Select Session"
+msgstr "Dooro Casharka"
+
+msgid "Select Subject"
+msgstr "Dooro mawduuc"
+
+msgid "Select Teacher"
+msgstr "Dooro Macallin"
+
+msgid "Select a Class (Stream)"
+msgstr "Dooro Fasalka (Stream)"
+
+msgid ""
+"Select a stream from the dropdown above to manage its specific timetable and"
+" assignments."
+msgstr ""
+"Ka dooro qulqulka hoos u dhaca sare si aad u maamusho jadwalkeeda gaarka ah "
+"iyo hawlaheeda."
+
+msgid "Select a year to browse its attendance records and grade data."
+msgstr "Dooro sanad si aad u baadho diiwaanada imaanshaha iyo xogta darajada"
+
+msgid "Session"
+msgstr "Casharka"
+
+msgid "Session Duration (Minutes)"
+msgstr "Mudada Casharka (Daqiiqado)"
+
+msgid "Session Initalization Logic:"
+msgstr "Caqliga Bilowga Kulanka:"
+
+msgid "Session Name"
+msgstr "Magaca Kulanka"
+
+msgid "Session {name} created successfully."
+msgstr "Kulanka {name} ayaa si guul leh u abuuray"
+
+msgid "Sessions"
+msgstr "Xiliyada"
+
+msgid "Shuffle failed. Ensure target streams exist."
+msgstr ""
+"Isku shaandheyn waa fashilantay. Hubi in durdurrada bartilmaameedku jiraan."
+
+msgid "Sign In"
+msgstr "Soo gal"
+
+msgid "Sign Out"
+msgstr "Ka Bax"
+
+msgid "Sign out and return later"
+msgstr "Saxiix oo soo noqo hadhow"
+
+msgid ""
+"Slot updated: {assignment.subject.name} by "
+"{assignment.teacher.get_full_name()}."
+msgstr ""
+"Slot la cusboonaysiiyay: {assignment.subject.name} by "
+"{assignment.teacher.get_full_name()}."
+
+msgid "Somali"
+msgstr "Soomaali"
+
+msgid "Source Streams"
+msgstr "Source Streams"
+
+msgid "Start"
+msgstr "Bilow"
+
+msgid "Start Date"
+msgstr "Taariikhda Bilawga"
+
+msgid "Start First Academic Year"
+msgstr "Bilaw Sannad Dugsiyeedka Koowaad"
+
+msgid "Start New Academic Year"
+msgstr "Bilaw Sannad Waxbarasho Cusub"
+
+msgid "Start Time"
+msgstr "Waqtiga Bilawga"
+
+msgid ""
+"Start by defining institutional sessions (e.g., Session 1, Lunch Break, "
+"Session 2)."
+msgstr ""
+"Ku bilow adiga oo qeexaya fadhiyada hay'adaha (tusaale, Casharka 1, "
+"Nasashada Qadada, Casharka 2)."
+
+msgid "Status"
+msgstr "Xaalada"
+
+msgid "Step 1: Select Source Level"
+msgstr "Tallaabada 1: Dooro Heerka Isha"
+
+msgid "Stream"
+msgstr "Qulqulka"
+
+msgid "Stream Pending"
+msgstr "Qaybta Sugaysa"
+
+msgid "Stream Shuffle"
+msgstr "Qeybinta Ardayda"
+
+msgid ""
+"Streamline student transitions, data imports, and graduation workflows."
+msgstr ""
+"Hagaajinta isbeddelka ardayga, soo dejinta xogta, iyo socodka shaqada qalin-"
+"jabinta."
+
+msgid "Streams"
+msgstr "durdurrada"
+
+msgid "Streams will be mapped by name (e.g., 1A to 2A) where possible."
+msgstr ""
+"Durdurrada waxa lagu khariidadi doonaa magac ahaan (tusaale, 1A ilaa 2A) "
+"halka ay suurtagal tahay."
+
+msgid "Student"
+msgstr "Ardayga"
+
+msgid "Student & Transfer Details"
+msgstr "Ardayga & Faahfaahinta Wareejinta"
+
+msgid "Student Information"
+msgstr "Macluumaadka Ardayga"
+
+msgid "Student Inventory"
+msgstr "Liiska Ardayga"
+
+msgid "Student List"
+msgstr "Liiska Ardayda"
+
+msgid "Student Management"
+msgstr "Maamulka Ardayga"
+
+msgid "Student Name"
+msgstr "Magaca Ardayga"
+
+msgid "Student Redistribution"
+msgstr "Dib u qaybinta ardayda"
+
+msgid "Student Registration"
+msgstr "Diiwaangelinta Ardayga"
+
+msgid "Student Shuffle"
+msgstr "Isku-shaandhaynta Ardayga"
+
+msgid "Student and user account deleted successfully."
+msgstr "Ardayga iyo koontada isticmaaluhu waa la tirtiray si guul leh."
+
+msgid ""
+"Student {full_name} registered. Username: {username}, Temp Password: "
+"{temp_password}"
+msgstr ""
+"Ardayga {ful_name} waa la diiwaan galiyay Magaca isticmaalaha: {username}, "
+"Password Temper: {temp_password}"
+
+msgid "Student {student.admission_number} updated successfully."
+msgstr ""
+"Ardayga {student.admission_number} si guul leh ayaa loo cusboonaysiiyay."
+
+msgid "Student {user.get_full_name()} admitted successfully."
+msgstr "Ardayga {user.get_full_name()} ayaa qirtay si guul leh."
+
+msgid "Students"
+msgstr "Ardayda"
+
+msgid "Students have been randomly redistributed into the target streams."
+msgstr ""
+"Ardayda si aan kala sooc lahayn ayaa dib loogu qaybiyay durdurrada la "
+"beegsanayo."
+
+msgid ""
+"Students in **Exit Levels** (Form 4/Class 8) will be marked as "
+"**Graduated**."
+msgstr ""
+"Ardayda ku jirta **Heerarka Ka Bixida** (Foomka 4/Fasalka 8) waxa lagu "
+"calaamadayn doonaa **Qalinjabiyay**."
+
+msgid "Subject"
+msgstr "Mawduuc"
+
+msgid "Subject '{name}' already exists."
+msgstr "Mawduuca '{name}' waa horeba u jiray"
+
+msgid "Subject '{name}' created successfully."
+msgstr "Mawduuca '{name}' ayaa loo sameeyay si guul leh."
+
+msgid "Subject Gradebook"
+msgstr "Mawduuca Buugga Fasalka"
+
+msgid "Subject Hub"
+msgstr "Mawduuca Hub"
+
+msgid "Subject Name"
+msgstr "Magaca mawduuca"
+
+msgid "Subject Name (e.g. Mathematics)"
+msgstr "Magaca mawduuca (tusaale Xisaabta)"
+
+msgid "Subject-wise Health"
+msgstr "Caafimaadka Mawduuca-xikmad leh"
+
+msgid "Subjects"
+msgstr "Maaddooyinka"
+
+msgid "Subjects Graded"
+msgstr "Maaddooyinka La Calaamadiyay"
+
+msgid "Successfully registered {success_count} students."
+msgstr "Si guul leh u diiwaan gashan {success_count} ardayda"
+
+msgid "Summer Holiday"
+msgstr "Fasaxa xagaaga"
+
+msgid "Sunday"
+msgstr "Axad"
+
+msgid "System Configuration"
+msgstr "Habaynta Nidaamka"
+
+msgid "System Managed"
+msgstr "Nidaamka la maamulay"
+
+msgid "System Username"
+msgstr "Magaca Isticmaalaha Nidaamka"
+
+msgid "Target Source Level"
+msgstr "Heerka Isha bartilmaameedka"
+
+msgid "Target Streams"
+msgstr "Bartilmaameedka"
+
+msgid "Teacher"
+msgstr "Macallin"
+
+msgid "Teacher Access:"
+msgstr "Helitaanka Macallinka:"
+
+msgid "Teacher Faculty"
+msgstr "Kulliyada macalinka"
+
+msgid "Teacher List"
+msgstr "Liiska Macallimiinta"
+
+msgid ""
+"Teacher {full_name} registered successfully. Expertise and class assignments"
+" mapped."
+msgstr ""
+"Macallinka {ful_name} ayaa si guul leh u diiwaan gashan. Shaqooyinka "
+"khibradda leh iyo fasalka ayaa la sameeyay."
+
+msgid "Teacher {name} and all their records have been deleted."
+msgstr "Macallin {magaca} iyo dhammaan diiwaankooda waa la tirtiray."
+
+msgid "Teacher@123"
+msgstr "Macallin@123"
+
+msgid "Teachers"
+msgstr "Macallimiinta"
+
+msgid "Teaching Subject"
+msgstr "Maadada Barida"
+
+msgid "Temporary Access Active"
+msgstr "Helitaanka Ku Meel Gaarka ah ee Firfircoon"
+
+msgid "Temporary Password is"
+msgstr "Furaha ku meel gaadhka ah waa"
+
+msgid ""
+"Temporary password for {user.username}: {temp_password}. Force change "
+"enabled."
+msgstr ""
+"Furaha ku meel gaadhka ah ee {user.username}: {temp_password}. Awood "
+"beddelka waa la oggolaaday."
+
+msgid ""
+"The Academic Registrar has granted you temporary access. You must submit "
+"this attendance within:"
+msgstr ""
+"Diiwaan-hayaha tacliinta ayaa ku siiyay gelitaan ku meel gaar ah. Waa inaad "
+"ku soo gudbisaa imaanshahan gudaha:"
+
+msgid ""
+"The school is currently between sessions or in a transition state. Please "
+"start a new academic year to enable student services."
+msgstr ""
+"Dugsigu hadda waxa uu u dhexeeyaa xiisado ama xaalad kala guur ah. Fadlan "
+"bilow sannad-waxbarasheed cusub si aad awood ugu yeelato adeegyada ardayda."
+
+msgid "The school_type field is immutable and cannot be changed."
+msgstr "Goobta nooca_dugsiga waa mid aan bedeli karin lamana bedeli karo"
+
+msgid "There are no active students registered in this class."
+msgstr "Ma jiro arday firfircoon oo ka diiwaan gashan fasalkan."
+
+msgid ""
+"This attendance session is locked. Please contact the Academic Registrar to "
+"unlock it."
+msgstr ""
+"Fadhigan xaadiriska ah waa xidhan yahay. Fadlan la xidhiidh Diiwaan-hayaha "
+"Tacliinta si aad u furto."
+
+msgid "This is how your daily sessions are currently distributed."
+msgstr "Sidan ayaa ah sida fadhiyadaada maalinlaha ah hadda loo qaybiyo."
+
+msgid ""
+"This student has an outstanding balance. Clear financial records before "
+"generating official transcripts."
+msgstr ""
+"Ardaygan waxa uu leeyahay dheelitirnaan aad u wanaagsan. Nadiifi diiwaanada "
+"maaliyadeed ka hor inta aanad dhalin qoraalada rasmiga ah."
+
+msgid "This student will no longer be able to log in."
+msgstr "Ardaygan ma awoodo inuu galo"
+
+msgid "This will be the student's username."
+msgstr "Kani wuxuu ahaan doonaa magaca isticmaalaha ardayga."
+
+msgid ""
+"This will immediately shuffle all students from selected source streams into"
+" the target streams using Python's random distribution."
+msgstr ""
+"Tani waxay isla markiiba isku shaandheyn doontaa dhammaan ardayda laga soo "
+"bilaabo ilo la doortay oo geli doona durdurrada la beegsanayo iyadoo la "
+"isticmaalayo Python's random qaybinta."
+
+msgid "Time / Day"
+msgstr "Waqtiga / Maalinta"
+
+msgid "Time Configuration"
+msgstr "Qaabaynta Waqtiga"
+
+msgid "Timetable Builder"
+msgstr "Jadwal dhise"
+
+msgid "Timetable for this class cleared successfully."
+msgstr "Jadwalka fasalkan waa la nadiifiyay si guul leh."
+
+msgid "Total"
+msgstr "Wadarta"
+
+msgid "Total Absences"
+msgstr "Wadarta Maqnaanshaha"
+
+msgid "Total Absents"
+msgstr "Wadarta Maqnaanshaha"
+
+msgid "Total Presents"
+msgstr "Wadarta Jooogitaanka"
+
+msgid "Total Records"
+msgstr "Wadarta Diiwaanada"
+
+msgid "Total Score"
+msgstr "Wadarta dhibcaha"
+
+msgid "Total Sessions"
+msgstr "Wadarta Xiliyada"
+
+msgid "Total Students"
+msgstr "Wadarta Ardayda"
+
+msgid "Total Subjects"
+msgstr "Wadarta Mawduucyada"
+
+msgid "Total Users"
+msgstr "Wadarta Isticmaalayaasha"
+
+msgid "Total Weight"
+msgstr "Wadarta Miisaanka"
+
+msgid "Transfer Letter"
+msgstr "Warqadda Wareejinta"
+
+msgid "Transfer Out"
+msgstr "Wareejinta"
+
+msgid "Transfer Reason"
+msgstr "Sababta wareejinta"
+
+msgid "Transfer-Out Management"
+msgstr "Maamulka Wareejinta"
+
+msgid "Transferred"
+msgstr "Wareejiyay"
+
+msgid "Tuesday"
+msgstr "Talaado"
+
+msgid "Type"
+msgstr "Nooca"
+
+msgid "Unlock for Teacher"
+msgstr "U fur Macallinka"
+
+msgid "Unlocked"
+msgstr "Furmay"
+
+msgid "Update & Continue"
+msgstr "Cusbooneysii & Sii wad"
+
+msgid "Update Parameters"
+msgstr "Cusbooneysii Parameters"
+
+msgid "Update Password"
+msgstr "Cusbooneysii erayga sirta ah"
+
+msgid "Update Subject Expertise"
+msgstr "Cusbooneysii Mawduuca Khibradda"
+
+msgid "Update Subjects"
+msgstr "Cusbooneysii Mawduucyada"
+
+msgid "Update View"
+msgstr "Cusbooneysii Muuqaalka"
+
+msgid "Update personal and academic details for"
+msgstr "U cusboonaysii tafaasiisha shaqsiyeed iyo tacliineed"
+
+msgid "Upload & Register"
+msgstr "Soo rar & Isdiiwaangeli"
+
+msgid "Upload Failed! {str(e)}"
+msgstr "Soo dejintii waa fashilantay! {str(e)}"
+
+msgid "User"
+msgstr "Isticmaale"
+
+msgid "User Management"
+msgstr "Maaraynta Isticmaalayaasha"
+
+msgid "User created successfully."
+msgstr "Isticmaalaha si guul leh ayuu u sameeyay"
+
+msgid "User updated successfully."
+msgstr "Isticmaalaha si guul leh ayaa loo cusboonaysiiyay"
+
+msgid "User {user.username} has been {status}."
+msgstr "Isticmaalaha {user.username} wuxuu ahaa {status}."
+
+msgid "Username"
+msgstr "Magaca isticmaale"
+
+msgid "Username is the Admission Number."
+msgstr "Isticmaaluhu waa lambarka gelitaanka."
+
+msgid "Verified"
+msgstr "La xaqiijiyay"
+
+msgid "View Academic History"
+msgstr "Arag Taariikhda Tacliinta"
+
+msgid "View All"
+msgstr "Daawo Dhammaan"
+
+msgid "View Full Analytics"
+msgstr "Daawo Falanqaynta Buuxda"
+
+msgid "View My Records"
+msgstr "Arag Diiwaannadeeyda"
+
+msgid "View Previous Year"
+msgstr "Arag Sanadkii Hore"
+
+msgid "View Records"
+msgstr "Arag Diiwaannada"
+
+msgid "View Your Full Timetable"
+msgstr "Eeg Jadwalkaaga oo Buuxa"
+
+msgid "View, search, and manage all registered students."
+msgstr "Arag, raadi, oo maamul dhammaan ardayda diiwaangashan."
+
+msgid "Warning: This action is permanent."
+msgstr "Digniin: Tallaabadani waa mid joogto ah."
+
+msgid "Wednesday"
+msgstr "Arbacada"
+
+msgid "Weekly Schedule"
+msgstr "Jadwalka toddobaadlaha ah"
+
+msgid "Weekly Slots"
+msgstr "naadi todobaadle ah"
+
+# Student dashboard
+msgid "Welcome back"
+msgstr "Ku soo dhawow"
+
+msgid "What happens next?"
+msgstr "Maxaa dhacaya marka xiga?"
+
+msgid "Year Ended"
+msgstr "Sannadku Dhamaaday"
+
+msgid "Year Name"
+msgstr "Magaca sanadka"
+
+msgid "Year-End Promotion Wizard"
+msgstr "Saaxir Dhiirigelinta Sannad-Dhammaadka"
+
+msgid "Yes"
+msgstr "Haa"
+
+msgid "Yes, Delete Permanently"
+msgstr "Haa, Tirtir si joogto ah"
+
+msgid "You are not authorized to mark attendance for this class."
+msgstr "Laguuma oggola inaad calaamadiso imaanshaha fasalkan."
+
+msgid "You are now in"
+msgstr "Hadda waad ku jirtaa"
+
+msgid ""
+"You are using a temporary password. For security reasons, you must change it"
+" before accessing the dashboard."
+msgstr ""
+"Waxaad isticmaalaysaa furaha sirta ah ee ku meel gaadhka ah. Sababaha amniga"
+" awgood, waa in aad bedeshaa ka hor inta aanad galin dashboard-ka."
+
+msgid "You don't have any classes assigned for this term."
+msgstr "Ma haysatid wax xiisado ah oo laguu qoondeeyay muddadan."
+
+msgid ""
+"You have no recorded absences. Keep up the excellent commitment to your "
+"studies."
+msgstr ""
+"Maqnaansho la duubay ma lihid. Sii wad dadaalka wanaagsan ee "
+"waxbarashadaada."
+
+msgid "You have officially completed your academic journey at"
+msgstr "Waxaad si rasmi ah u dhamaystirtay safarkaaga waxbarasho ee"
+
+msgid "You haven't been assigned to any classes yet."
+msgstr "Wali laguma meel dhigin wax xiisado ah"
+
+msgid "Your Assigned Faculty"
+msgstr "Kulliyada laguu qoondeeyay"
+
+msgid "Your complete weekly timetable."
+msgstr "Jadwalkaaga toddobaadlaha ah oo dhammaystiran."
+
+msgid ""
+"Your password has been updated successfully. You can now access your "
+"dashboard."
+msgstr ""
+"Furahaaga si guul leh ayaa loo cusboonaysiiyay Hadda waxaad geli kartaa "
+"dashboardkaaga."
+
+msgid "and their accounts will be"
+msgstr "oo xisaabaadkoodu noqon doono"
+
+msgid "e.g. 1A, Blue, North"
+msgstr "tusaale. 1A, Buluug, Waqooyi"
+
+msgid "e.g. 2026001"
+msgstr "tusaale. 2026001"
+
+msgid "e.g. Mohamed Abdi"
+msgstr "tusaale. Maxamed Cabdi"
+
+msgid "e.g. Session 1 or Morning Slot"
+msgstr "tusaale. Casharka 1aad ama Afyare subax"
+
+msgid "e.g. mohamed.a"
+msgstr "tusaale. maxamed.a"
+
+msgid "e.g., 2026-2027"
+msgstr "tusaale, 2026-2027"
+
+msgid "next sequential level"
+msgstr "heerka xiga ee xiga"
+
+msgid "on"
+msgstr "on"
+
+msgid "pts"
+msgstr "pts"
+
+msgid "reports immediately after submission."
+msgstr "warbixinta isla markiiba ka dib gudbinta."
+
+msgid "teacher@school.com"
+msgstr "macalin@school.com"

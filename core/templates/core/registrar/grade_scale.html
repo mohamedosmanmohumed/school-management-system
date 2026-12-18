@@ -1,0 +1,113 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="p-6 space-y-6 max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+            <h1 class="text-2xl font-black text-slate-900 dark:text-white">{% trans "Grading Scale" %}</h1>
+            <p class="text-sm text-slate-500 mt-1">{% trans "Define grade letter thresholds used in the Marks Audit." %}</p>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    {% for message in messages %}
+    <div class="px-4 py-3 rounded-xl text-sm font-bold {% if message.tags == 'error' %}bg-rose-100 text-rose-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+
+    <!-- Add Grade Entry Form -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+        <h2 class="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">{% trans "Add Grade Entry" %}</h2>
+        <form method="post" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add">
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Letter" %}</label>
+                <input type="text" name="letter" maxlength="5" placeholder="e.g. A+" required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-bold transition-all placeholder:text-slate-400">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Min Score" %}</label>
+                <input type="number" name="min_score" step="0.01" min="0" max="1000" placeholder="e.g. 90" required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-bold transition-all placeholder:text-slate-400">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Max Score" %}</label>
+                <input type="number" name="max_score" step="0.01" min="0" max="1000" placeholder="e.g. 100" required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-bold transition-all placeholder:text-slate-400">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">{% trans "Remark" %}</label>
+                <input type="text" name="remark" placeholder="e.g. Excellent" maxlength="50"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-bold transition-all placeholder:text-slate-400">
+            </div>
+            <div class="md:col-span-4">
+                <button type="submit" class="bg-primary hover:bg-primary/90 text-white font-bold px-6 py-2.5 rounded-xl transition-all">
+                    <i class="fa-solid fa-plus mr-2"></i>{% trans "Add Entry" %}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Current Scale Table -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <h2 class="font-black text-sm uppercase tracking-widest text-slate-400">{% trans "Current Scale" %}</h2>
+            {% if grade_scales %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="clear_all">
+                {% trans "Are you sure you want to clear all grade entries?" as confirm_msg %}
+                <button type="submit" onclick="return confirm('{{ confirm_msg|escapejs }}')"
+                    class="text-xs font-bold text-rose-500 hover:underline">{% trans "Clear All" %}</button>
+            </form>
+            {% endif %}
+        </div>
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                    <th class="px-6 py-4">{% trans "Grade" %}</th>
+                    <th class="px-6 py-4">{% trans "Min Score" %}</th>
+                    <th class="px-6 py-4">{% trans "Max Score" %}</th>
+                    <th class="px-6 py-4">{% trans "Remark" %}</th>
+                    <th class="px-6 py-4 text-right">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                {% for scale in grade_scales %}
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all">
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-lg text-sm font-black bg-indigo-100 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400">
+                            {{ scale.letter }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-sm font-bold text-slate-700 dark:text-slate-300">{{ scale.min_score }}</td>
+                    <td class="px-6 py-4 text-sm font-bold text-slate-700 dark:text-slate-300">{{ scale.max_score }}</td>
+                    <td class="px-6 py-4 text-xs text-slate-500">{{ scale.remark|default:"—" }}</td>
+                    <td class="px-6 py-4 text-right">
+                        <form method="post" class="inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="scale_id" value="{{ scale.id }}">
+                            <button type="submit" class="text-rose-500 hover:text-rose-700 font-bold text-xs transition-colors">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                        <i class="fa-solid fa-chart-bar text-3xl mb-3 block"></i>
+                        <p class="font-bold">{% trans "No grade entries defined yet. Add one above." %}</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,451 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Payment Receipt" %} - {{ payment.receipt_number }}</title>
+    <style>
+        /* A5 Paper Size: 148mm x 210mm */
+        @page {
+            size: A5;
+            margin: 4mm;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+        
+        .receipt-container {
+            width: 140mm;
+            min-height: 202mm;
+            margin: 0 auto;
+            padding: 8mm;
+            box-sizing: border-box;
+            background: white;
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1e40af;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .logo-left, .logo-right {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+        
+        .header-center {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .school-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .school-address {
+            font-size: 9px;
+            color: #6b7280;
+            margin-bottom: 6px;
+            white-space: pre-line;
+        }
+        
+        .receipt-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .receipt-number {
+            font-size: 10px;
+            color: #374151;
+            font-weight: bold;
+        }
+        
+        .date {
+            text-align: right;
+            font-size: 10px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        
+        .section {
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 2px;
+            text-transform: uppercase;
+            color: #374151;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            gap: 4px;
+            font-size: 10px;
+        }
+        
+        .info-label {
+            color: #6b7280;
+            font-weight: normal;
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .payment-details {
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            border-left: 3px solid #1e40af;
+        }
+        
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3px;
+            padding-bottom: 2px;
+        }
+        
+        .payment-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .amount-section {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 12px;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 12px;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .amount-label {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        
+        .amount-value {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        
+        .slsh-amount {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .exchange-rate {
+            font-size: 9px;
+            opacity: 0.8;
+            margin-top: 3px;
+        }
+        
+        .balance-section {
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .balance-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+            padding-bottom: 2px;
+        }
+        
+        .balance-row:last-child {
+            margin-bottom: 0;
+            padding-top: 4px;
+            border-top: 1px solid #d1d5db;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        
+        .footer {
+            margin-top: 16px;
+            padding-top: 8px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 9px;
+            color: #6b7280;
+        }
+        
+        .notes {
+            margin-top: 8px;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            font-size: 9px;
+            border-left: 2px solid #d1d5db;
+        }
+        
+        .notes-title {
+            font-weight: bold;
+            margin-bottom: 2px;
+            color: #374151;
+        }
+        
+        .processed-by {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: #6b7280;
+            margin-top: 8px;
+            padding: 6px;
+            background: #f9fafb;
+            border-radius: 3px;
+        }
+        
+        .status-badge {
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .status-completed {
+            background: #10b981;
+            color: white;
+        }
+        
+        .status-pending {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .status-failed {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 48px;
+            color: #e5e7eb;
+            font-weight: bold;
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .receipt-container {
+                border: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+    <script>
+        // Auto-print when page loads
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500);
+        };
+        
+        // Handle print completion
+        window.onafterprint = function() {
+            window.close();
+        };
+    </script>
+</head>
+<body>
+    <div class="receipt-container">
+        <div class="watermark">PAID</div>
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                {% if school_config.logo %}
+                <img src="{{ school_config.logo.url }}" alt="School Logo" class="logo-left">
+                {% else %}
+                <div class="logo-left"></div>
+                {% endif %}
+                
+                <div class="header-center">
+                    <div class="school-name">{{ school_config.name }}</div>
+                    <div class="school-address">{{ school_config.address|default:"" }}</div>
+                </div>
+                
+                {% if school_config.logo %}
+                <img src="{{ school_config.logo.url }}" alt="School Logo" class="logo-right">
+                {% else %}
+                <div class="logo-right"></div>
+                {% endif %}
+            </div>
+            <div class="receipt-title">Official Receipt</div>
+            <div class="receipt-number">No: {{ payment.receipt_number }}</div>
+            <div class="date">{{ payment.payment_date|date:"F d, Y" }}</div>
+        </div>
+
+        <!-- Student Information -->
+        <div class="section">
+            <div class="section-title">Student Information</div>
+            <div class="info-grid">
+                <div class="info-label">Name:</div>
+                <div class="info-value">{{ payment.student.user.get_full_name }}</div>
+                
+                <div class="info-label">Admission:</div>
+                <div class="info-value">{{ payment.student.admission_number }}</div>
+                
+                <div class="info-label">Class:</div>
+                <div class="info-value">
+                    {% if payment.student.current_level %}
+                        {{ payment.student.current_level.name }}
+                        {% if payment.student.stream %}
+                            - {{ payment.student.stream.name }}
+                        {% endif %}
+                    {% else %}
+                        Not Assigned
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="section">
+            <div class="section-title">Payment Details</div>
+            <div class="payment-details">
+                <div class="payment-row">
+                    <span>Payment Method:</span>
+                    <span>{{ payment.get_payment_method_display }}</span>
+                </div>
+                <div class="payment-row">
+                    <span>Period:</span>
+                    <span>{{ payment.get_payment_month_display }} {{ payment.payment_year }}</span>
+                </div>
+                {% if payment.fee_structure %}
+                <div class="payment-row">
+                    <span>Fee Type:</span>
+                    <span>{{ payment.fee_structure.name }}</span>
+                </div>
+                {% endif %}
+                {% if payment.transaction_id %}
+                <div class="payment-row">
+                    <span>Transaction ID:</span>
+                    <span>{{ payment.transaction_id }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Amount -->
+        <div class="amount-section">
+            <div class="amount-label">Amount Paid</div>
+            <div class="amount-value">${{ payment.amount|floatformat:2 }}</div>
+            {% if payment.amount_slsh %}
+            <div class="slsh-amount">{{ payment.amount_slsh|floatformat:0 }} SLSH</div>
+            {% endif %}
+            {% if payment.exchange_rate %}
+            <div class="exchange-rate">Exchange Rate: 1 USD = {{ payment.exchange_rate|floatformat:0 }} SLSH</div>
+            {% endif %}
+        </div>
+
+        <!-- Notes -->
+        {% if payment.notes %}
+        <div class="notes">
+            <div class="notes-title">Notes:</div>
+            <div>{{ payment.notes }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Financial Status -->
+        <div class="balance-section">
+            <div class="section-title">Account Summary</div>
+            <div class="balance-row">
+                <span>Total Required:</span>
+                <span>${{ payment.student.finance.total_fees_required|floatformat:2 }}</span>
+            </div>
+            <div class="balance-row">
+                <span>Total Paid:</span>
+                <span>${{ payment.student.finance.total_fees_paid|floatformat:2 }}</span>
+            </div>
+            <div class="balance-row">
+                <span>Balance:</span>
+                <span {% if payment.student.finance.outstanding_balance > 0 %}style="color: #dc2626;"{% else %}style="color: #059669;"{% endif %}>
+                    ${{ payment.student.finance.outstanding_balance|floatformat:2 }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Processed By -->
+        <div class="processed-by">
+            <div>
+                Processed by: 
+                <span>
+                    {% if payment.processed_by %}
+                        {{ payment.processed_by.get_full_name }}
+                    {% else %}
+                        System
+                    {% endif %}
+                </span>
+            </div>
+            <div>
+                Status: 
+                <span class="status-badge status-{% if payment.status %}{{ payment.status|lower }}{% else %}completed{% endif %}">
+                    {% if payment.status %}{{ payment.get_status_display }}{% else %}Completed{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div><strong>{{ school_config.name }}</strong> - Official Payment Receipt</div>
+            <div>This receipt serves as proof of payment. Thank you for your business!</div>
+            <div style="margin-top: 4px; font-size: 8px;">Generated on {% now "F d, Y h:i A" %}</div>
+        </div>
+    </div>
+</body>
+</html>

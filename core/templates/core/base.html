@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+{% load i18n %}
+
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}" dir="{% if request.LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EduManage{% endblock %}</title>
+
+    {% if school_config.logo %}
+
+    <link rel="icon" href="{{ school_config.logo.url }}?v={% now 'U' %}" type="image/webp">
+
+    <link rel="shortcut icon" href="{{ school_config.logo.url }}?v={% now 'U' %}" type="image/webp">
+
+    {% endif %}
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+
+        .glass { background: rgba(255,255,255,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+        .dark .glass { background: rgba(15,23,42,0.85); }
+
+        [dir="rtl"] .material-symbols-outlined { transform: scaleX(-1); }
+
+
+
+        /* Mobile drawer slide-in */
+
+        #mobile-drawer {
+
+            transform: translateX(-100%);
+
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+
+        }
+
+        [dir="rtl"] #mobile-drawer {
+
+            transform: translateX(100%);
+
+        }
+
+        #mobile-drawer.open {
+
+            transform: translateX(0) !important;
+
+        }
+
+        #drawer-backdrop {
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transition: opacity 0.3s ease;
+
+        }
+
+        #drawer-backdrop.open {
+
+            opacity: 1;
+
+            pointer-events: auto;
+
+        }
+
+
+
+        /* Active nav item */
+
+        .nav-link.active {
+
+            background: rgb(99 102 241 / 0.1);
+
+            color: #6366f1;
+
+        }
+
+        .nav-link.active .material-symbols-outlined { color: #6366f1; }
+
+
+
+        /* Lock scroll */
+
+        .no-scroll {
+
+            overflow: hidden !important;
+
+            height: 100vh;
+
+        }
+
+    </style>
+
+    <script>
+
+        tailwind.config = {
+
+            darkMode: 'class',
+
+            theme: { extend: { colors: { primary: '#6366f1' } } }
+
+        }
+
+    </script>
+
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors">
+
+
+
+{% if user.is_authenticated %}
+
+
+
+<!-- ======= MOBILE BACKDROP ======= -->
+
+<div id="drawer-backdrop" class="fixed inset-0 bg-black/60 z-[60] lg:hidden backdrop-blur-sm" onclick="closeMobileMenu()"></div>
+
+
+
+<!-- ======= MOBILE TOP BAR ======= -->
+
+<header class="lg:hidden fixed top-0 inset-x-0 z-30 glass border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 py-3">
+
+    <button onclick="openMobileMenu()" class="size-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Open menu">
+
+        <span class="material-symbols-outlined" dir="ltr">menu</span>
+
+    </button>
+
+    <h1 class="text-lg font-black text-primary">{% trans "EduManage" %}</h1>
+
+    <div class="size-10 flex items-center justify-center rounded-xl bg-primary/10 text-primary font-black text-sm">
+
+        {{ user.username|first|upper }}
+
+    </div>
+
+</header>
+
+
+
+<!-- ======= MOBILE DRAWER ======= -->
+
+<aside id="mobile-drawer" class="fixed top-0 start-0 h-[100dvh] w-72 z-[70] bg-white dark:bg-slate-900 border-e border-slate-200 dark:border-slate-800 flex flex-col shadow-2xl lg:hidden overflow-hidden">
+
+    <div class="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800">
+
+        <div>
+
+            <h1 class="text-xl font-black text-primary">{% trans "EduManage" %}</h1>
+
+            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">
+
+                {% if user.role == 'ADMIN' %}Admin Core{% elif user.role == 'REGISTRAR' %}Registrar Engine{% elif user.role == 'TEACHER' %}Teacher Suite{% else %}Student Portal{% endif %}
+
+            </p>
+
+        </div>
+
+        <button onclick="closeMobileMenu()" class="size-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 transition-colors">
+
+            <span class="material-symbols-outlined text-base" dir="ltr">close</span>
+
+        </button>
+
+    </div>
+
+
+
+    <nav class="flex-1 p-4 space-y-1 overflow-y-auto pb-10">
+
+        {% include "core/_nav_links.html" %}
+
+    </nav>
+
+
+
+    <div class="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+
+        <form action="{% url 'set_language' %}" method="POST">
+
+            {% csrf_token %}
+
+            <select name="language" onchange="this.form.submit()" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-500">
+
+                <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>{% trans "English" %}</option>
+
+                <option value="so" {% if request.LANGUAGE_CODE == 'so' %}selected{% endif %}>{% trans "Somali" %}</option>
+
+                <option value="ar" {% if request.LANGUAGE_CODE == 'ar' %}selected{% endif %}>{% trans "Arabic" %}</option>
+
+            </select>
+
+        </form>
+
+        <div class="flex items-center gap-3">
+
+            <div class="size-9 bg-primary/10 text-primary rounded-xl flex items-center justify-center font-black text-sm shrink-0">{{ user.username|first|upper }}</div>
+
+            <div class="overflow-hidden">
+
+                <p class="font-black text-sm truncate">{{ user.get_full_name|default:user.username }}</p>
+
+                <p class="text-[9px] font-bold text-slate-400 uppercase">{{ user.get_role_display }}</p>
+
+            </div>
+
+        </div>
+
+        <form action="{% url 'logout' %}" method="post">
+
+            {% csrf_token %}
+
+            <button type="submit" class="w-full flex items-center justify-center gap-2 bg-rose-50 dark:bg-rose-900/10 text-rose-600 py-2.5 rounded-xl text-xs font-bold hover:bg-rose-100 transition-all">
+
+                <span class="material-symbols-outlined text-sm" dir="ltr">logout</span> {% trans "Sign Out" %}
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+
+
+{% endif %}
+
+
+
+<!-- ======= MAIN SHELL ======= -->
+
+<div class="flex min-h-screen">
+
+
+
+    {% if user.is_authenticated %}
+
+    <!-- ======= DESKTOP SIDEBAR ======= -->
+
+    <aside class="hidden lg:flex w-64 xl:w-72 glass border-e border-slate-200 dark:border-slate-800 sticky top-0 h-screen flex-col transition-all overflow-y-auto shrink-0">
+
+        <div class="p-6 xl:p-8">
+
+            <h1 class="text-xl xl:text-2xl font-black tracking-tighter text-primary">{% trans "EduManage" %}</h1>
+
+            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">
+
+                {% if user.role == 'ADMIN' %}Admin Core{% elif user.role == 'REGISTRAR' %}Registrar Engine{% elif user.role == 'TEACHER' %}Teacher Suite{% else %}Student Portal{% endif %}
+
+            </p>
+
+        </div>
+
+
+
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+
+            {% include "core/_nav_links.html" %}
+
+        </nav>
+
+
+
+        <div class="p-4 xl:p-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
+
+            <form action="{% url 'set_language' %}" method="POST">
+
+                {% csrf_token %}
+
+                <select name="language" onchange="this.form.submit()" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-500">
+
+                    <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>{% trans "English" %}</option>
+
+                    <option value="so" {% if request.LANGUAGE_CODE == 'so' %}selected{% endif %}>{% trans "Somali" %}</option>
+
+                    <option value="ar" {% if request.LANGUAGE_CODE == 'ar' %}selected{% endif %}>{% trans "Arabic" %}</option>
+
+                </select>
+
+            </form>
+
+            <div class="flex items-center gap-3">
+
+                <div class="size-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center font-black shrink-0">{{ user.username|first|upper }}</div>
+
+                <div class="overflow-hidden">
+
+                    <p class="font-black text-sm truncate">{{ user.get_full_name|default:user.username }}</p>
+
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{{ user.get_role_display }}</p>
+
+                </div>
+
+            </div>
+
+            <form action="{% url 'logout' %}" method="post">
+
+                {% csrf_token %}
+
+                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-rose-50 dark:bg-rose-900/10 text-rose-600 dark:text-rose-500 py-3 rounded-xl text-xs font-bold hover:bg-rose-100 transition-all">
+
+                    <span class="material-symbols-outlined text-sm" dir="ltr">logout</span> {% trans "Sign Out" %}
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    {% endif %}
+
+
+
+    <!-- ======= PAGE CONTENT ======= -->
+
+    <main class="flex-1 overflow-y-auto {% if user.is_authenticated %}pt-16 lg:pt-0{% endif %}">
+
+        <div class="p-4 sm:p-6 lg:p-10 max-w-7xl mx-auto w-full">
+
+
+
+            <!-- Flash Messages -->
+
+            {% if messages %}
+
+            <div class="fixed top-4 inset-x-4 sm:inset-x-auto sm:start-1/2 sm:-translate-x-1/2 rtl:sm:translate-x-1/2 z-50 flex flex-col gap-2 w-auto sm:w-full sm:max-w-md">
+
+                {% for message in messages %}
+
+                <div class="p-4 rounded-2xl glass shadow-2xl border {% if message.tags == 'success' %}border-emerald-100 text-emerald-700 bg-emerald-50/90{% else %}border-blue-100 text-blue-700 bg-blue-50/90{% endif %} flex items-center gap-3">
+
+                    <span class="material-symbols-outlined shrink-0" dir="ltr">{% if message.tags == 'success' %}check_circle{% else %}info{% endif %}</span>
+
+                    <span class="text-sm font-bold">{{ message }}</span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+
+            {% block content %}{% endblock %}
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+    function openMobileMenu() {
+
+        document.getElementById('mobile-drawer').classList.add('open');
+
+        document.getElementById('drawer-backdrop').classList.add('open');
+
+        document.body.classList.add('no-scroll');
+
+    }
+
+    function closeMobileMenu() {
+
+        document.getElementById('mobile-drawer').classList.remove('open');
+
+        document.getElementById('drawer-backdrop').classList.remove('open');
+
+        document.body.classList.remove('no-scroll');
+
+    }
+
+    // Close drawer when any nav link is clicked on mobile
+
+    document.querySelectorAll('#mobile-drawer a').forEach(function(link) {
+
+        link.addEventListener('click', closeMobileMenu);
+
+    });
+
+    // Highlight active nav link
+
+    const currentPath = window.location.pathname;
+
+    document.querySelectorAll('.nav-link').forEach(function(link) {
+
+        if (link.getAttribute('href') === currentPath) {
+
+            link.classList.add('active');
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>
+

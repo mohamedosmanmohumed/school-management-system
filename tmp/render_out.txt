@@ -1,0 +1,33 @@
+SO:
+
+    <a href="/admin/dashboard/" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">dashboard</span>
+        <span class="font-bold text-sm">Xaashida Hore</span>
+    </a>
+    <a href="/admin/users/" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">group</span>
+        <span class="font-bold text-sm">Maaraynta Isticmaalayaasha</span>
+    </a>
+    <a href="/admin/config/" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">settings</span>
+        <span class="font-bold text-sm">Habaynta Dugsiga</span>
+    </a>
+
+
+
+AR:
+
+    <a href="/admin/dashboard/" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">dashboard</span>
+        <span class="font-bold text-sm">لوحة التحكم</span>
+    </a>
+    <a href="/admin/users/" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">group</span>
+        <span class="font-bold text-sm">إدارة المستخدمين</span>
+    </a>
+    <a href="/admin/config/" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+        <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">settings</span>
+        <span class="font-bold text-sm">إعدادات المدرسة</span>
+    </a>
+
+

@@ -1,0 +1,108 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Breadcrumbs -->
+    <nav class="flex mb-6 text-sm text-slate-500 dark:text-slate-400">
+        <a href="{% url 'student_list' %}" class="hover:text-primary transition-colors">{% trans "Students" %}</a>
+        <span class="mx-2 text-slate-300 dark:text-slate-700">/</span>
+        <span class="text-slate-900 dark:text-white font-medium">{% trans "Edit Student" %}</span>
+    </nav>
+
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="p-6 md:p-8 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+            <h1 class="text-xl font-bold text-slate-900 dark:text-white">{% trans "Edit Student Record" %}</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{% trans "Update personal and academic details for" %} <strong>{{ student.admission_number }}</strong></p>
+        </div>
+
+        <form method="POST" class="p-6 md:p-8 space-y-8">
+            {% csrf_token %}
+            
+            <!-- Account Section -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-2 text-slate-900 dark:text-white font-semibold">
+                    <div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                        <i class="fa-solid fa-user-circle"></i>
+                    </div>
+                    {% trans "Account Information" %}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "First Name" %}</label>
+                        {{ form.first_name }}
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Last Name" %}</label>
+                        {{ form.last_name }}
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Email Address" %}</label>
+                        {{ form.email }}
+                    </div>
+                    <div class="flex items-center gap-3 pt-8">
+                        {{ form.is_active }}
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Account Active" %}</label>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-200 dark:border-slate-800">
+
+            <!-- Academic Section -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-2 text-slate-900 dark:text-white font-semibold">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    {% trans "Academic Information" %}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Admission Number (Username)" %}</label>
+                        {{ form.admission_number }}
+                        <p class="text-[11px] text-slate-400 italic">{% trans "Changing this will update the student's login username." %}</p>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Previous School" %}</label>
+                        {{ form.previous_school }}
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Current Level" %}</label>
+                        {{ form.current_level }}
+                    </div>
+                    {% if config.has_multi_shift %}
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Shift" %}</label>
+                        {{ form.shift }}
+                    </div>
+                    {% endif %}
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Class Section" %}</label>
+                        {{ form.stream }}
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Responsible Contact 1" %}</label>
+                        {{ form.parent_contact_1 }}
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-slate-700 dark:text-slate-300">{% trans "Responsible Contact 2" %}</label>
+                        {{ form.parent_contact_2 }}
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actions -->
+            <div class="flex items-center justify-end gap-3 pt-4">
+                <a href="{% url 'student_list' %}" class="px-6 py-2.5 text-slate-600 dark:text-slate-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all">
+                    {% trans "Cancel" %}
+                </a>
+                <button type="submit" class="px-8 py-2.5 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl transition-all shadow-sm shadow-primary/20">
+                    {% trans "Save Changes" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

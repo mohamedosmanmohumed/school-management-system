@@ -1,0 +1,147 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Academic Dashboard - EduManage{% endblock %}
+{% block content %}
+<!-- Dashboard Switcher -->
+{% include "core/_dashboard_switcher.html" %}
+
+<div class="mb-8 flex items-center justify-between">
+    <div>
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Academic Command" %}</h2>
+        <p class="text-slate-500 dark:text-slate-400">{% trans "Manage curriculum, student distribution, and academic progression." %}</p>
+    </div>
+    <div class="flex gap-3">
+        <a href="{% url 'stream_shuffle' %}" class="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/20">
+            <span class="material-symbols-outlined text-sm" dir="ltr">shuffle</span>
+            {% trans "Random Class Shuffle" %}
+        </a>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="size-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined" dir="ltr">layers</span>
+        </div>
+        <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">{% trans "Levels" %}</p>
+        <p class="text-3xl font-black text-slate-900 dark:text-white">{{ levels.count }}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="size-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined" dir="ltr">diversity_3</span>
+        </div>
+        <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">{% trans "Active Students" %}</p>
+        <p class="text-3xl font-black text-slate-900 dark:text-white">{{ total_students }}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="size-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined" dir="ltr">hub</span>
+        </div>
+        <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">{% trans "Streams" %}</p>
+        <p class="text-3xl font-black text-slate-900 dark:text-white">{{ streams }}</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="size-12 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined" dir="ltr">menu_book</span>
+        </div>
+        <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">{% trans "Subjects" %}</p>
+        <p class="text-3xl font-black text-slate-900 dark:text-white">{{ subjects }}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <!-- Quick Actions -->
+    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="text-xl font-black mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary" dir="ltr">bolt</span>
+            {% trans "Operational Links" %}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="{% url 'manage_classes' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">account_tree</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Class Configuration" %}</span>
+            </a>
+            <a href="{% url 'timetable_builder' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">event_repeat</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Scheduling Hub" %}</span>
+            </a>
+            <a href="{% url 'stream_shuffle' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">shuffle</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Student Redistribution" %}</span>
+            </a>
+            <a href="{% url 'promotion_wizard' %}" class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl hover:bg-primary/5 hover:text-primary transition-all group">
+                <div class="size-10 bg-white dark:bg-slate-900 rounded-xl flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm" dir="ltr">keyboard_double_arrow_up</span>
+                </div>
+                <span class="font-bold text-sm">{% trans "Promotion Wizard" %}</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Review -->
+    <div class="bg-indigo-900 dark:bg-indigo-950 p-8 rounded-3xl text-white flex flex-col justify-center">
+        <h3 class="text-2xl font-black mb-4">{% trans "Academic Oversight" %}</h3>
+        <p class="text-indigo-200 mb-6 text-sm">You are overseeing {{ levels.count }} academic levels. Ensure all streams are registered before the registration window closes.</p>
+        <div class="flex gap-4">
+             <div class="p-4 bg-white/10 rounded-2xl backdrop-blur-md flex-1">
+                <p class="text-sm font-bold opacity-60">{% trans "Avg Stability" %}</p>
+                <p class="text-xl font-black">98.2%</p>
+             </div>
+             <div class="p-4 bg-white/10 rounded-2xl backdrop-blur-md flex-1">
+                <p class="text-sm font-bold opacity-60">{% trans "Completion Rate" %}</p>
+                <p class="text-xl font-black">74%</p>
+             </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+    <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-black text-lg">{% trans "Current Levels Configuration" %}</h3>
+    </div>
+    <div class="p-0 overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/50">
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Level Name" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Hierarchy Order" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Streams" %}</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">{% trans "Graduation Class" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                {% for level in levels %}
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all">
+                    <td class="px-6 py-4">
+                        <span class="font-bold text-slate-900 dark:text-white">{{ level.name }}</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-slate-500">{{ level.order }}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex gap-2">
+                            {% for stream in level.streams.all %}
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-[10px] font-bold text-slate-600">{{ stream.name }} {% if config.has_multi_shift %}({{ stream.get_shift_display|first }}){% endif %}</span>
+                            {% empty %}
+                            <span class="text-xs text-slate-400">{% trans "No streams defined" %}</span>
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        {% if level.is_exit_level %}
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-600 text-[10px] font-bold rounded-full uppercase">{% trans "Yes" %}</span>
+                        {% else %}
+                        <span class="px-3 py-1 bg-slate-100 text-slate-400 text-[10px] font-bold rounded-full uppercase">{% trans "No" %}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

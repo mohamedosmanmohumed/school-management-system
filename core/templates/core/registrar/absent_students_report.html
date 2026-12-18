@@ -1,0 +1,157 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Absent Students Report" %} - {{ config.school_name }}{% endblock %}
+
+{% block content %}
+<div class="p-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+            <h1 class="text-2xl font-black text-slate-800 dark:text-white flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">person_off</span>
+                {% trans "Absent Students Report" %}
+                {% if active_year %}
+                <span class="ml-2 px-3 py-1 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded-full shadow-sm shadow-primary/20">
+                    {{ active_year.get_current_term_display }}
+                </span>
+                {% endif %}
+            </h1>
+            <p class="text-slate-500 mt-1">{% trans "Daily attendance monitoring and parental contact registry for" %} <strong>{{ active_year.name }}</strong>.</p>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <a href="?{% if request.GET %}{{ request.GET.urlencode }}&{% endif %}export=pdf" 
+               class="bg-rose-500 hover:bg-rose-600 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-rose-200 dark:shadow-none">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
+                {% trans "Export PDF" %}
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 mb-8">
+        <form method="get" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+            <div>
+                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">{% trans "Shift" %}</label>
+                <select name="shift" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm">
+                    <option value="">{% trans "All Shifts" %}</option>
+                    <option value="MORNING" {% if selected_shift == 'MORNING' %}selected{% endif %}>{% trans "Morning" %}</option>
+                    <option value="AFTERNOON" {% if selected_shift == 'AFTERNOON' %}selected{% endif %}>{% trans "Afternoon" %}</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">{% trans "Level" %}</label>
+                <select name="level" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm">
+                    <option value="">{% trans "All Levels" %}</option>
+                    {% for level in levels %}
+                        <option value="{{ level.id }}" {% if selected_level == level.id %}selected{% endif %}>{{ level.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">{% trans "Class / Stream" %}</label>
+                <select name="stream" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm">
+                    <option value="">{% trans "All Classes" %}</option>
+                    {% for stream in streams %}
+                        <option value="{{ stream.id }}" {% if selected_stream == stream.id %}selected{% endif %}>{{ stream.name }} ({{ stream.level.name }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">{% trans "Report Date" %}</label>
+                <input type="date" name="date" value="{{ target_date|date:'Y-m-d' }}" onchange="this.form.submit()"
+                       class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm">
+            </div>
+
+            <div class="flex gap-2">
+                <a href="{% url 'absent_students_report' %}" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 py-3 rounded-xl hover:bg-slate-200 transition-all font-bold text-sm text-center">
+                    {% trans "Reset" %}
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Table -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800/50">
+                        <th class="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest">{% trans "Student" %}</th>
+                        <th class="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest">{% trans "Admission" %}</th>
+                        <th class="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest">{% trans "Class / Stream" %}</th>
+                        <th class="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest">{% trans "Absent Sessions" %}</th>
+                        <th class="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest">{% trans "Parent Contact 1" %}</th>
+                        <th class="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest">{% trans "Parent Contact 2" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    {% for item in student_absences %}
+                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
+                                    {{ item.student__user__first_name|first }}{{ item.student__user__last_name|first }}
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-800 dark:text-white">
+                                        {{ item.student__user__first_name }} {{ item.student__user__last_name }}
+                                    </div>
+                                    <div class="text-xs text-rose-500 font-medium">{% trans "Absent on" %} {{ target_date }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="font-mono text-sm text-slate-500">{{ item.student__admission_number }}</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ item.student__current_level__name }}</div>
+                            <div class="text-xs text-slate-400">{{ item.student__stream__name }}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-black">
+                                {{ item.absent_count }} {% trans "Sessions" %}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            {% if item.student__parent_contact_1 %}
+                                <a href="tel:{{ item.student__parent_contact_1 }}" class="flex items-center gap-2 text-sm text-primary hover:underline">
+                                    <span class="material-symbols-outlined text-sm">call</span>
+                                    {{ item.student__parent_contact_1 }}
+                                </a>
+                            {% else %}
+                                <span class="text-slate-300 text-xs uppercase font-black">--</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4">
+                            {% if item.student__parent_contact_2 %}
+                                <a href="tel:{{ item.student__parent_contact_2 }}" class="flex items-center gap-2 text-sm text-primary hover:underline">
+                                    <span class="material-symbols-outlined text-sm">call</span>
+                                    {{ item.student__parent_contact_2 }}
+                                </a>
+                            {% else %}
+                                <span class="text-slate-300 text-xs uppercase font-black">--</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-20 text-center">
+                            <div class="flex flex-col items-center opacity-20">
+                                <span class="material-symbols-outlined text-6xl">verified_user</span>
+                                <h3 class="text-xl font-bold mt-4">{% trans "Perfect Attendance!" %}</h3>
+                                <p>{% trans "No students were recorded absent for this period." %}</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

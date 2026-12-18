@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Offline – EduManage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            70% { transform: scale(1.15); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.25);
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow { animation: spin-slow 8s linear infinite; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeInUp 0.6s ease both; }
+        .fade-up-2 { animation: fadeInUp 0.6s 0.15s ease both; }
+        .fade-up-3 { animation: fadeInUp 0.6s 0.3s ease both; }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center p-4">
+
+    <!-- Background decoration -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-red-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative w-full max-w-lg">
+
+        <!-- Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl text-center">
+
+            <!-- Icon -->
+            <div class="fade-up flex justify-center mb-8">
+                <div class="relative inline-flex pulse-ring">
+                    <div class="w-24 h-24 rounded-full bg-red-500/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-red-400" style="font-size: 48px;">
+                            cloud_off
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="fade-up-2 text-2xl sm:text-3xl font-black text-white mb-3">
+                Database Not Connected
+            </h1>
+            <p class="fade-up-2 text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+                The application cannot reach the <strong class="text-slate-300">MySQL database</strong>.
+                This usually means the database server (XAMPP) is not running.
+            </p>
+
+            <!-- Steps -->
+            <div class="fade-up-3 bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 text-left mb-8 space-y-4">
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">How to fix this</p>
+
+                <div class="flex items-start gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">1</div>
+                    <div>
+                        <p class="text-white text-sm font-semibold">Open XAMPP Control Panel</p>
+                        <p class="text-slate-400 text-xs mt-0.5">Launch the XAMPP application on your computer</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">2</div>
+                    <div>
+                        <p class="text-white text-sm font-semibold">Start the MySQL Service</p>
+                        <p class="text-slate-400 text-xs mt-0.5">Click the <strong class="text-slate-300">Start</strong> button next to <strong class="text-slate-300">MySQL</strong> in the XAMPP panel</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">3</div>
+                    <div>
+                        <p class="text-white text-sm font-semibold">Reload this page</p>
+                        <p class="text-slate-400 text-xs mt-0.5">Once MySQL is running, refresh the browser</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Retry button -->
+            <button
+                onclick="window.location.reload()"
+                class="fade-up-3 w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-2xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] text-sm"
+            >
+                <span class="material-symbols-outlined text-base" style="font-size:18px">refresh</span>
+                Try Again
+            </button>
+
+            <!-- Auto-retry indicator -->
+            <p class="mt-4 text-xs text-slate-600" id="auto-retry-text">Auto-retrying in <span id="countdown">30</span>s…</p>
+        </div>
+
+        <!-- Brand -->
+        <p class="text-center text-slate-700 text-xs font-bold mt-6 tracking-widest uppercase">EduManage System</p>
+    </div>
+
+    <script>
+        // Countdown + auto-reload every 30 seconds
+        let seconds = 30;
+        const countdownEl = document.getElementById('countdown');
+        const interval = setInterval(function () {
+            seconds--;
+            if (seconds <= 0) {
+                clearInterval(interval);
+                window.location.reload();
+            } else {
+                countdownEl.textContent = seconds;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Mark Entry Hub" %} - {% trans "Academic Registrar" %}{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex items-center justify-between">
+    <div>
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Mark Entry Hub" %}</h2>
+        <p class="text-slate-500">{% trans "Select a class and subject to enter grades or manage assessments." %}</p>
+    </div>
+    <div class="flex items-center gap-3">
+        <div class="px-4 py-2 bg-primary/10 text-primary rounded-xl border border-primary/20 flex items-center gap-2 h-10">
+            <span class="material-symbols-outlined text-sm">calendar_today</span>
+            <span class="text-[10px] font-black uppercase tracking-widest">{{ active_year.name }}</span>
+        </div>
+        
+        <div class="px-4 py-2 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-100 dark:border-indigo-800 flex items-center gap-2 h-10">
+            <span class="material-symbols-outlined text-sm">event_repeat</span>
+            <span class="text-[10px] font-black uppercase tracking-widest">{{ active_year.get_current_term_display }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] p-6 shadow-sm mb-8">
+    <form method="GET" id="filterForm" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">{% trans "Shift" %}</label>
+            <select name="shift" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 text-sm font-bold focus:ring-2 focus:ring-primary/20">
+                <option value="">{% trans "All Shifts" %}</option>
+                {% for code, label in shift_choices %}
+                <option value="{{ code }}" {% if selected_shift == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">{% trans "Level" %}</label>
+            <select name="level" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 text-sm font-bold focus:ring-2 focus:ring-primary/20">
+                <option value="">{% trans "All Levels" %}</option>
+                {% for level in levels %}
+                <option value="{{ level.id }}" {% if selected_level == level.id|stringformat:"s" %}selected{% endif %}>{{ level.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">{% trans "Class (Stream)" %}</label>
+            <select name="stream" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 text-sm font-bold focus:ring-2 focus:ring-primary/20">
+                <option value="">{% trans "All Classes" %}</option>
+                {% for stream in streams %}
+                <option value="{{ stream.id }}" {% if selected_stream == stream.id|stringformat:"s" %}selected{% endif %}>{{ stream.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">{% trans "Subject" %}</label>
+            <select name="subject" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl px-4 py-3 text-sm font-bold focus:ring-2 focus:ring-primary/20">
+                <option value="">{% trans "All Subjects" %}</option>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}" {% if selected_subject == subject.id|stringformat:"s" %}selected{% endif %}>{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="flex items-end">
+            <a href="{% url 'mark_entry_hub' %}" class="w-full py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-xl font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all text-center">
+                {% trans "Reset" %}
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Assignments Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for assignment in assignments %}
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all group flex flex-col">
+        <div class="flex items-start justify-between mb-6">
+            <div class="size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                <span class="material-symbols-outlined font-black">edit_square</span>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+                <div class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                    <span class="text-[9px] font-black text-slate-500 uppercase tracking-widest">{{ assignment.stream.name }}</span>
+                </div>
+                <div class="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-900/20 rounded-md">
+                    <span class="text-[8px] font-black text-indigo-500 uppercase tracking-widest">{{ assignment.stream.get_shift_display }}</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">{{ assignment.subject.name }}</h3>
+        <p class="text-xs font-bold text-slate-400 mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px]">person</span>
+            {{ assignment.teacher.get_full_name }}
+        </p>
+
+        <div class="mt-auto space-y-3">
+            <a href="{% url 'gradebook_entry' assignment.id %}" class="flex items-center justify-between w-full p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-white dark:hover:bg-slate-800 transition-all group/btn">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-emerald-500">article</span>
+                    <span class="text-sm font-black text-slate-700 dark:text-slate-300">{% trans "Main Grades" %}</span>
+                </div>
+                <span class="material-symbols-outlined text-slate-300 group-hover/btn:text-primary transition-colors">chevron_right</span>
+            </a>
+            
+            <a href="{% url 'assessment_list' assignment.id %}" class="flex items-center justify-between w-full p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-primary/30 hover:bg-white dark:hover:bg-slate-800 transition-all group/btn">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-blue-500">history_edu</span>
+                    <span class="text-sm font-black text-slate-700 dark:text-slate-300">{% trans "Assessments" %}</span>
+                </div>
+                <span class="material-symbols-outlined text-slate-300 group-hover/btn:text-primary transition-colors">chevron_right</span>
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full py-24 text-center bg-white dark:bg-slate-900 rounded-[3rem] border border-slate-200 dark:border-slate-800">
+        <div class="size-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300">
+            <span class="material-symbols-outlined text-4xl">search_off</span>
+        </div>
+        <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">{% trans "No Assignments Found" %}</h3>
+        <p class="text-slate-400">{% trans "Try adjusting your filters to find specific subject assignments." %}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

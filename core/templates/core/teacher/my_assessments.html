@@ -1,0 +1,64 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}My Assessments - EduManage{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Exam & Assessment Hub" %}</h2>
+        <p class="text-slate-500 dark:text-slate-400">{% trans "View and manage all quizzes, monthly exams, and term exams across your classes." %}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+    {% for assessment in assessments %}
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+        <div>
+            <div class="flex items-start justify-between mb-4">
+                <div class="size-12 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-file-signature text-xl"></i>
+                </div>
+                <div class="text-right">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">{{ assessment.assignment.stream.name }}</p>
+                    <p class="text-xs font-bold text-slate-600 dark:text-slate-300">{{ assessment.assignment.subject.name }}</p>
+                </div>
+            </div>
+            <h4 class="font-black text-xl mb-2">{{ assessment.name }}</h4>
+            <p class="text-sm text-slate-500 mb-4 line-clamp-2" title="{{ assessment.description }}">{{ assessment.description }}</p>
+            
+            <div class="space-y-2 mb-6 text-xs font-bold text-slate-400">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-star w-4"></i> {{ assessment.max_marks }} {% trans "Marks" %}
+                </div>
+                {% if assessment.due_date %}
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-calendar w-4"></i> {% trans "Due" %}: {{ assessment.due_date|date:"jS M Y" }}
+                </div>
+                {% endif %}
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-clock w-4"></i> {% trans "Created" %}: {{ assessment.created_at|date:"j M Y" }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3 mt-auto">
+            <a href="{% url 'assessment_list' assessment.assignment.id %}" class="flex items-center justify-center gap-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700">
+                <i class="fa-solid fa-layer-group"></i> {% trans "Details" %}
+            </a>
+            <a href="{% url 'assessment_scoring' assessment.id %}" class="flex items-center justify-center gap-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl transition-colors shadow-sm shadow-indigo-500/20">
+                <i class="fa-solid fa-pen-clip"></i> {% trans "Scores" %}
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-1 md:col-span-2 xl:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center">
+        <div class="size-20 bg-slate-50 dark:bg-slate-800 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-folder-open text-3xl"></i>
+        </div>
+        <h4 class="text-lg font-black mb-1">{% trans "No Exams or Assessments Yet" %}</h4>
+        <p class="text-sm font-bold text-slate-500 mb-6">{% trans "You haven't created any exams or assessments for your classes yet." %}</p>
+        <p class="text-xs text-slate-400">{% trans "To create one, go to your Dashboard, select a class's Gradebook, and click 'Manage Exams & Assessments'." %}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

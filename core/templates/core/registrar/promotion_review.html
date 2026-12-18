@@ -1,0 +1,225 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Promotion Review - EduManage{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+            <h2 class="text-3xl font-black tracking-tight mb-2">{% trans "Promotion Review" %}</h2>
+            <p class="text-slate-500">{% trans "Manage manual overrides for students who haven't met the 50% performance threshold." %}</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="{% url 'academic_year_list' %}" class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-6 py-3 rounded-2xl font-black border border-slate-100 dark:border-slate-800 hover:bg-primary hover:text-white transition-all">
+                {% trans "Back to Year Management" %}
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] p-6 shadow-sm">
+        <form method="GET" id="filterForm" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <div class="space-y-1.5 line-clamp-1">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">{% trans "Search Student" %}</label>
+                <input type="text" name="q" value="{{ search_query }}" placeholder="{% trans 'Name or Adm #' %}" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl px-5 py-3.5 font-bold focus:ring-2 focus:ring-primary transition-all">
+            </div>
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">{% trans "Level" %}</label>
+                <select name="level" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl px-5 py-3.5 font-bold focus:ring-2 focus:ring-primary transition-all">
+                    <option value="">{% trans "All Levels" %}</option>
+                    {% for level in levels %}
+                    <option value="{{ level.id }}" {% if selected_level == level.id|stringformat:"i" %}selected{% endif %}>{{ level.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="space-y-1.5">
+                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">{% trans "Class" %}</label>
+                <select name="stream" onchange="this.form.submit()" class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-2xl px-5 py-3.5 font-bold focus:ring-2 focus:ring-primary transition-all">
+                    <option value="">{% trans "All Classes" %}</option>
+                    {% for stream in streams %}
+                    <option value="{{ stream.id }}" {% if selected_stream == stream.id|stringformat:"i" %}selected{% endif %}>{{ stream.name }} ({{ stream.level.name }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="space-y-1.5 flex flex-col justify-center">
+                <label class="flex items-center gap-2 cursor-pointer group mt-4">
+                    <div class="relative">
+                        <input type="checkbox" name="failed_only" {% if failed_only %}checked{% endif %} 
+                               onchange="this.form.submit()" 
+                               class="peer sr-only">
+                        <div class="w-10 h-6 bg-slate-200 dark:bg-slate-700 rounded-full peer peer-checked:bg-rose-500 transition-all after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 group-hover:text-rose-500 transition-colors">
+                        {% trans "Failed Only" %}
+                    </span>
+                </label>
+            </div>
+            <div class="flex items-end gap-2">
+                <button type="submit" class="bg-primary text-white p-3.5 rounded-2xl transition-all hover:scale-105 flex items-center justify-center">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+                <a href="{% url 'promotion_review' %}" class="text-slate-400 hover:text-primary transition-all mb-4 ml-2 text-xs font-bold">{% trans "Clear" %}</a>
+            </div>
+        </form>
+    </div>
+
+    <form method="POST" action="{% url 'bulk_promotion_override' %}" id="bulkActionForm">
+        {% csrf_token %}
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] overflow-hidden shadow-sm">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <h4 class="text-sm font-black uppercase tracking-widest text-slate-400">{% trans "Student List" %}</h4>
+                    <span class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        {{ review_list|length }} {% trans "Displaying" %}
+                    </span>
+                </div>
+                
+                <div id="bulkActions" class="hidden flex items-center gap-2 animate-in fade-in slide-in-from-right duration-300">
+                    <button type="submit" name="action" value="permit" class="bg-emerald-500 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-sm shadow-emerald-200 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                        {% trans "Permit All Selected" %}
+                    </button>
+                    <button type="submit" name="action" value="revoke" class="bg-rose-500 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-rose-600 transition-all shadow-sm shadow-rose-200 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">cancel</span>
+                        {% trans "Revoke Selected" %}
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-[10px] font-black uppercase tracking-widest text-slate-400 border-b border-slate-50 dark:border-slate-800/50">
+                            <th class="px-8 py-4 w-10">
+                                <input type="checkbox" id="selectAll" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary">
+                            </th>
+                            <th class="px-8 py-4">{% trans "Student" %}</th>
+                            <th class="px-8 py-4">{% trans "Performance" %}</th>
+                            <th class="px-8 py-4">{% trans "Default Outcome" %}</th>
+                            <th class="px-8 py-4">{% trans "Final Expected Fate" %}</th>
+                            <th class="px-8 py-4 text-center">{% trans "Override Action" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                        {% for item in review_list %}
+                        <tr class="{% if item.is_promoted_anyway %}bg-amber-50/20 dark:bg-amber-900/10{% endif %} hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                            <td class="px-8 py-6">
+                                <input type="checkbox" name="student_ids" value="{{ item.student.id }}" class="student-checkbox w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary transition-all">
+                            </td>
+                            <td class="px-8 py-6">
+                                <p class="font-bold text-slate-900 dark:text-white">{{ item.student.user.get_full_name }}</p>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{{ item.student.current_level.name }} • {{ item.student.admission_number }}</p>
+                            </td>
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-3">
+                                    <span class="font-black {% if item.percentage < 50 %}text-rose-600{% else %}text-emerald-600{% endif %}">{{ item.percentage }}%</span>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6">
+                                <span class="text-xs font-bold text-slate-400">
+                                    {% if item.default_status == 'GRADUATE' %}{% trans "Default: Graduate" %}
+                                    {% elif item.default_status == 'PROMOTE' %}{% trans "Default: Promote" %}
+                                    {% else %}{% trans "Default: Repeat" %}{% endif %}
+                                </span>
+                            </td>
+                            <td class="px-8 py-6">
+                                {% if item.fate == 'GRADUATE' %}
+                                <span class="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-slate-100 text-slate-600 border border-slate-200">
+                                    <span class="material-symbols-outlined text-sm">school</span>
+                                    {% trans "Graduating" %}
+                                </span>
+                                {% elif item.fate == 'PROMOTE' %}
+                                <span class="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-600 border border-emerald-100">
+                                    <span class="material-symbols-outlined text-sm">trending_up</span>
+                                    {% trans "Promoting" %}
+                                </span>
+                                {% else %}
+                                <span class="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-amber-50 text-amber-600 border border-amber-100">
+                                    <span class="material-symbols-outlined text-sm">replay</span>
+                                    {% trans "Repeating" %}
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-8 py-6 text-center">
+                                <button type="button" 
+                                        onclick="toggleSingle('{{ item.student.id }}')"
+                                        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black transition-all border
+                                        {% if item.is_promoted_anyway %}bg-rose-50 text-rose-600 border-rose-100 hover:bg-rose-100
+                                        {% else %}
+                                            {% if item.default_status == 'GRADUATE' %}bg-amber-50 text-amber-600 border-amber-100 hover:bg-amber-100
+                                            {% elif item.default_status == 'PROMOTE' %}bg-rose-50 text-rose-600 border-rose-100 hover:bg-rose-100
+                                            {% else %}bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-100{% endif %}
+                                        {% endif %}">
+                                    <span class="material-symbols-outlined text-[16px]">
+                                        {% if item.is_promoted_anyway %}cancel
+                                        {% else %}
+                                            {% if item.default_status == 'GRADUATE' %}replay
+                                            {% elif item.default_status == 'PROMOTE' %}replay
+                                            {% else %}trending_up{% endif %}
+                                        {% endif %}
+                                    </span>
+                                    {% if item.is_promoted_anyway %}{% trans "Cancel Override" %}
+                                    {% else %}
+                                        {% if item.default_status == 'GRADUATE' %}{% trans "Allow Repeating" %}
+                                        {% elif item.default_status == 'PROMOTE' %}{% trans "Force Repeat" %}
+                                        {% else %}{% trans "Allow Promotion" %}{% endif %}
+                                    {% endif %}
+                                </button>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="px-8 py-12 text-center text-slate-400 italic">
+                                <span class="material-symbols-outlined text-4xl block mb-2 opacity-50">check_circle</span>
+                                {% trans "No failed students found for the current selection." %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </form>
+
+    <!-- Hidden form for single toggles -->
+    <form id="singleToggleForm" method="POST" class="hidden">
+        {% csrf_token %}
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const selectAll = document.getElementById('selectAll');
+    const studentCheckboxes = document.querySelectorAll('.student-checkbox');
+    const bulkActions = document.getElementById('bulkActions');
+
+    function updateBulkVisibility() {
+        const checkedCount = document.querySelectorAll('.student-checkbox:checked').length;
+        if (checkedCount > 0) {
+            bulkActions.classList.remove('hidden');
+        } else {
+            bulkActions.classList.add('hidden');
+        }
+    }
+
+    if (selectAll) {
+        selectAll.addEventListener('change', function() {
+            studentCheckboxes.forEach(cb => cb.checked = selectAll.checked);
+            updateBulkVisibility();
+        });
+    }
+
+    studentCheckboxes.forEach(cb => {
+        cb.addEventListener('change', updateBulkVisibility);
+    });
+});
+
+function toggleSingle(studentId) {
+    const form = document.getElementById('singleToggleForm');
+    form.action = `/registrar/promotion-override/${studentId}/`;
+    form.submit();
+}
+</script>
+</div>
+{% endblock %}

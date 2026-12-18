@@ -1,0 +1,547 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Enhanced Payment" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+        <nav class="flex mb-4" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="{% url 'finance_dashboard' %}" class="text-gray-700 hover:text-gray-900">
+                        {% trans "Finance Dashboard" %}
+                    </a>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ml-1 text-gray-500 md:ml-2 font-medium">{% trans "Enhanced Payment" %}</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+        
+        <h1 class="text-3xl font-bold text-gray-900">{% trans "Enhanced Payment Recording" %}</h1>
+        <p class="text-gray-600 mt-2">{% trans "Enter student ID to fetch payment details and record payment" %}</p>
+    </div>
+
+    <!-- Student ID Lookup Form -->
+    <div class="bg-white rounded-lg shadow mb-6">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">{% trans "Student Lookup" %}</h2>
+        </div>
+        
+        <form id="student-lookup-form" class="p-6">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2">
+                    <label for="student-id" class="block text-sm font-medium text-gray-700 mb-2">
+                        {% trans "Student ID / Admission Number" %} <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="student-id" name="student_id" 
+                           class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-2.5"
+                           placeholder="{% trans 'Enter student ID or admission number' %}">
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" 
+                            class="w-full px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        {% trans "Fetch Student" %}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Student Info Card (Hidden initially) -->
+    <div id="student-info" class="hidden bg-white rounded-lg shadow mb-6">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">{% trans "Student Information" %}</h2>
+        </div>
+        
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 id="student-name" class="text-lg font-medium text-gray-900"></h3>
+                    <p id="student-admission" class="text-gray-600"></p>
+                    <p id="student-class" class="text-sm text-gray-500 mt-1"></p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-gray-500">{% trans "Current Balance" %}</p>
+                    <p id="student-balance" class="text-2xl font-bold"></p>
+                </div>
+            </div>
+            
+            <!-- Current Month Outstanding Balance -->
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                <h4 class="text-sm font-medium text-yellow-800 mb-2">
+                    <span class="material-symbols-outlined text-sm align-middle mr-1">account_balance</span>
+                    {% trans "Current Month Outstanding Balance" %}
+                </h4>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">{% trans "March 2026 Balance:" %}</span>
+                    <span id="current-month-balance" class="text-xl font-bold text-yellow-800">$0.00</span>
+                </div>
+            </div>
+            
+            <!-- Unpaid Months Indicator -->
+            <div id="unpaid-months-section" {% if unpaid_months %}{% else %}hidden{% endif %}">
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <h4 class="text-sm font-medium text-red-800 mb-2">
+                        <span class="material-symbols-outlined text-sm align-middle mr-1">warning</span>
+                        {% trans "Unpaid Months" %}
+                    </h4>
+                    <div id="unpaid-months-list" class="flex flex-wrap gap-2">
+                        <!-- Unpaid months will be populated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Monthly Fee Breakdown -->
+            <div class="bg-gray-50 rounded-lg p-4">
+                <h4 class="text-sm font-medium text-gray-900 mb-3">{% trans "Monthly Fee Details" %}</h4>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">{% trans "Tuition Fee:" %}</span>
+                        <span id="tuition-fee" class="font-semibold"></span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">{% trans "Bus Fee:" %}</span>
+                        <span id="bus-fee" class="font-semibold"></span>
+                    </div>
+                    <div class="border-t pt-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-medium text-gray-900">{% trans "Total Monthly:" %}</span>
+                            <span id="total-monthly" class="text-lg font-bold text-primary"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment History -->
+            <div class="mt-4">
+                <h4 class="text-sm font-medium text-gray-900 mb-2">{% trans "Recent Payment History" %}</h4>
+                <div id="payment-history" class="space-y-2 max-h-32 overflow-y-auto">
+                    <!-- Payment history will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Form (Hidden initially) -->
+    <div id="payment-form-container" class="hidden bg-white rounded-lg shadow">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">{% trans "Payment Details" %}</h2>
+        </div>
+        
+        <form method="post" id="payment-form" class="p-6">
+            {% csrf_token %}
+            <input type="hidden" id="hidden-student-id" name="student_id">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="{{ form.payment_month.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.payment_month.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.payment_month }}
+                    {% if form.payment_month.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.payment_month.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label for="{{ form.payment_year.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.payment_year.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.payment_year }}
+                    {% if form.payment_year.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.payment_year.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label for="{{ form.amount.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.amount.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.amount }}
+                    {% if form.amount.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.amount.errors }}
+                        </div>
+                    {% endif %}
+                    <p class="mt-1 text-sm text-gray-500">
+                        {% trans "Expected monthly payment:" %} <span id="expected-amount" class="font-semibold"></span>
+                    </p>
+                </div>
+                
+                <!-- Exchange Rate and SLSH Amount -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ form.exchange_rate_display.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                            {{ form.exchange_rate_display.label }}
+                        </label>
+                        {{ form.exchange_rate_display }}
+                        <p class="mt-1 text-sm text-gray-500">
+                            {% trans "Current USD to SLSH exchange rate" %}
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <label for="{{ form.amount_slsh.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                            {{ form.amount_slsh.label }}
+                        </label>
+                        {{ form.amount_slsh }}
+                        <p class="mt-1 text-sm text-gray-500">
+                            {% trans "Automatically calculated SLSH amount" %}
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="{{ form.payment_method.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.payment_method.label }} <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.payment_method }}
+                    {% if form.payment_method.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.payment_method.errors }}
+                        </div>
+                    {% endif %}
+                    <p class="mt-1 text-sm text-gray-500">
+                        {% trans "Select payment method. Hybrid allows multiple payment methods." %}
+                    </p>
+                </div>
+                
+                <!-- Hybrid Payment Breakdown (shown only when HYBRID is selected) -->
+                <div id="hybrid-breakdown" class="hidden bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="text-sm font-medium text-blue-800 mb-3">
+                        {% trans "Hybrid Payment Breakdown" %}
+                    </h4>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                {% trans "Cash Amount ($)" %}
+                            </label>
+                            <input type="number" id="cash-amount" step="0.01" min="0" 
+                                   class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                {% trans "Zaad Amount ($)" %}
+                            </label>
+                            <input type="number" id="zaad-amount" step="0.01" min="0" 
+                                   class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                {% trans "Edahab Amount ($)" %}
+                            </label>
+                            <input type="number" id="edahab-amount" step="0.01" min="0" 
+                                   class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary px-4 py-2.5">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <p class="text-sm text-blue-800">
+                            {% trans "Total Hybrid Amount:" %} $<span id="hybrid-total">0.00</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <label for="{{ form.notes.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ form.notes.label }}
+                </label>
+                {{ form.notes }}
+                {% if form.notes.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.notes.errors }}
+                    </div>
+                {% endif %}
+                <p class="mt-1 text-sm text-gray-500">{% trans "Optional notes about this payment" %}</p>
+            </div>
+            
+            <div class="mt-8 p-4 bg-blue-50 rounded-lg">
+                <p class="text-sm text-blue-800">
+                    <strong>{% trans "Payment Date:" %}</strong> <span id="payment-date-time"></span><br>
+                    <strong>{% trans "Processed by:" %}</strong> {{ request.user.get_full_name|default:request.user.username }}
+                </p>
+            </div>
+            
+            <div class="mt-8 flex justify-end space-x-3">
+                <a href="{% url 'finance_dashboard' %}" 
+                   class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                    {% trans "Cancel" %}
+                </a>
+                <button type="submit" 
+                        class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                    {% trans "Record Payment" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set current date and time
+    const now = new Date();
+    const dateTimeString = now.toLocaleString() + ' (' + now.toLocaleTimeString() + ')';
+    const paymentDateElement = document.getElementById('payment-date-time');
+    if (paymentDateElement) {
+        paymentDateElement.textContent = dateTimeString;
+    }
+    
+    // Student lookup form
+    const lookupForm = document.getElementById('student-lookup-form');
+    const studentIdInput = document.getElementById('student-id');
+    const studentInfo = document.getElementById('student-info');
+    const paymentFormContainer = document.getElementById('payment-form-container');
+    
+    lookupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const studentId = studentIdInput.value.trim();
+        
+        if (!studentId) {
+            alert('{% trans "Please enter a student ID" %}');
+            return;
+        }
+        
+        // Fetch student data
+        fetch(`/api/student-lookup/${studentId}/`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+                
+                // Populate student information
+                document.getElementById('student-name').textContent = data.name;
+                document.getElementById('student-admission').textContent = data.admission_number;
+                document.getElementById('student-class').textContent = data.class;
+                
+                // Set balance text and color
+                const balanceElement = document.getElementById('student-balance');
+                balanceElement.textContent = data.balance;
+                
+                // Apply red color if balance is greater than zero (unpaid)
+                const balanceValue = parseFloat(data.balance.replace('$', ''));
+                if (balanceValue > 0) {
+                    balanceElement.classList.remove('text-green-600', 'text-gray-800');
+                    balanceElement.classList.add('text-red-600');
+                } else {
+                    balanceElement.classList.remove('text-red-600');
+                    balanceElement.classList.add('text-green-600');
+                }
+                
+                document.getElementById('tuition-fee').textContent = data.tuition_fee;
+                document.getElementById('bus-fee').textContent = data.bus_fee;
+                document.getElementById('total-monthly').textContent = data.total_monthly;
+                document.getElementById('expected-amount').textContent = data.total_monthly;
+                document.getElementById('hidden-student-id').value = data.student_id;
+                
+                // Set current month outstanding balance
+                document.getElementById('current-month-balance').textContent = data.current_month_balance;
+                
+                // Populate payment history
+                const historyContainer = document.getElementById('payment-history');
+                historyContainer.innerHTML = '';
+                if (data.payment_history && data.payment_history.length > 0) {
+                    data.payment_history.forEach(payment => {
+                        const paymentDiv = document.createElement('div');
+                        paymentDiv.className = 'flex justify-between items-center text-sm';
+                        paymentDiv.innerHTML = `
+                            <span>${payment.month} ${payment.year}</span>
+                            <span class="font-semibold">${payment.amount}</span>
+                        `;
+                        historyContainer.appendChild(paymentDiv);
+                    });
+                } else {
+                    historyContainer.innerHTML = '<p class="text-sm text-gray-500">{% trans "No payment history found" %}</p>';
+                }
+                
+                // Populate unpaid months
+                const unpaidMonthsSection = document.getElementById('unpaid-months-section');
+                const unpaidMonthsList = document.getElementById('unpaid-months-list');
+                
+                if (data.unpaid_months && data.unpaid_months.length > 0) {
+                    unpaidMonthsList.innerHTML = '';
+                    data.unpaid_months.forEach(month => {
+                        const monthBadge = document.createElement('span');
+                        monthBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800';
+                        monthBadge.textContent = `${month.name} ${month.year}`;
+                        unpaidMonthsList.appendChild(monthBadge);
+                    });
+                    unpaidMonthsSection.classList.remove('hidden');
+                }
+                
+                // Show student info and payment form
+                studentInfo.classList.remove('hidden');
+                paymentFormContainer.classList.remove('hidden');
+                
+                // Scroll to student info
+                studentInfo.scrollIntoView({ behavior: 'smooth' });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('{% trans "Error fetching student data" %}');
+            });
+    });
+    
+    // SLSH calculation and exchange rate functionality
+    const amountInput = document.getElementById('payment-amount');
+    const amountSlshInput = document.getElementById('id_amount_slsh');
+    const exchangeRateInput = document.getElementById('id_exchange_rate_display');
+    const paymentMethodSelect = document.getElementById('payment-method');
+    const hybridBreakdown = document.getElementById('hybrid-breakdown');
+    
+    // Load current exchange rate
+    fetch('/api/exchange-rate/')
+        .then(response => response.json())
+        .then(data => {
+            if (data.rate) {
+                exchangeRateInput.value = data.rate;
+                calculateSlsh();
+            }
+        })
+        .catch(error => console.error('Error fetching exchange rate:', error));
+    
+    // Calculate SLSH when amount changes
+    function calculateSlsh() {
+        const amount = parseFloat(amountInput.value) || 0;
+        const rate = parseFloat(exchangeRateInput.value) || 0;
+        const slshAmount = amount * rate;
+        amountSlshInput.value = slshAmount.toFixed(2);
+    }
+    
+    if (amountInput) {
+        amountInput.addEventListener('input', calculateSlsh);
+    }
+    
+    // Show/hide hybrid payment breakdown
+    if (paymentMethodSelect) {
+        paymentMethodSelect.addEventListener('change', function() {
+            if (this.value === 'HYBRID') {
+                hybridBreakdown.classList.remove('hidden');
+            } else {
+                hybridBreakdown.classList.add('hidden');
+            }
+        });
+    }
+    
+    // Hybrid payment calculation
+    const hybridInputs = ['cash-amount', 'zaad-amount', 'edahab-amount'];
+    const hybridTotal = document.getElementById('hybrid-total');
+    
+    function calculateHybridTotal() {
+        let total = 0;
+        hybridInputs.forEach(id => {
+            const input = document.getElementById(id);
+            if (input) {
+                total += parseFloat(input.value) || 0;
+            }
+        });
+        hybridTotal.textContent = total.toFixed(2);
+        
+        // Update main amount field
+        if (amountInput && total > 0) {
+            amountInput.value = total.toFixed(2);
+            calculateSlsh();
+        }
+    }
+    
+    hybridInputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.addEventListener('input', calculateHybridTotal);
+        }
+    });
+    
+    // Payment form submission
+    const paymentForm = document.getElementById('payment-form');
+    if (paymentForm) {
+        paymentForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default submission
+            
+            // Get the student ID from the hidden field
+            const studentIdInput = document.getElementById('student-id');
+            const hiddenStudentIdInput = document.getElementById('hidden-student-id');
+            
+            if (studentIdInput && hiddenStudentIdInput) {
+                hiddenStudentIdInput.value = studentIdInput.value;
+            }
+            
+            // Auto-set payment date to current date
+            const hiddenDateInput = document.createElement('input');
+            hiddenDateInput.type = 'hidden';
+            hiddenDateInput.name = 'payment_date';
+            hiddenDateInput.value = now.toISOString().split('T')[0];
+            paymentForm.appendChild(hiddenDateInput);
+            
+            // Show loading state
+            const submitButton = paymentForm.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = '{% trans "Processing..." %}';
+            submitButton.disabled = true;
+            
+            // Submit the form
+            const formData = new FormData(paymentForm);
+            
+            fetch(paymentForm.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Redirect to success page or show success message
+                    window.location.href = response.url;
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Show error message
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                
+                // Create and show error message
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'mt-4 p-4 bg-red-50 border border-red-200 rounded-md';
+                errorDiv.innerHTML = `
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000-16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-red-800">
+                                {% trans "Payment Failed" %}
+                            </h3>
+                            <div class="mt-2 text-sm text-red-700">
+                                <p>{% trans "There was an error processing your payment. Please try again." %}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                paymentForm.appendChild(errorDiv);
+                
+                // Scroll to error message
+                errorDiv.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

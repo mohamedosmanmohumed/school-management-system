@@ -1,0 +1,435 @@
+{% load i18n %}
+{% if user.role == 'ADMIN' %}
+<a href="{% url 'admin_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">dashboard</span>
+    <span class="font-bold text-sm">{% trans "Dashboard" %}</span>
+</a>
+<a href="{% url 'user_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">group</span>
+    <span class="font-bold text-sm">{% trans "User Management" %}</span>
+</a>
+<a href="{% url 'school_config' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">settings</span>
+    <span class="font-bold text-sm">{% trans "School Config" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Transportation" %}</p>
+<a href="{% url 'transportation_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">directions_bus</span>
+    <span class="font-bold text-sm">{% trans "Transportation Dashboard" %}</span>
+</a>
+<a href="{% url 'vehicle_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">directions_car</span>
+    <span class="font-bold text-sm">{% trans "Vehicles" %}</span>
+</a>
+<a href="{% url 'route_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">route</span>
+    <span class="font-bold text-sm">{% trans "Routes" %}</span>
+</a>
+<a href="{% url 'student_transportation_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">people_alt</span>
+    <span class="font-bold text-sm">{% trans "Student Assignments" %}</span>
+</a>
+<a href="{% url 'transportation_reports' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">analytics</span>
+    <span class="font-bold text-sm">{% trans "Transportation Reports" %}</span>
+</a>
+
+{% elif user.role == 'FINANCE' %}
+<a href="{% url 'finance_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">dashboard</span>
+    <span class="font-bold text-sm">{% trans "Dashboard" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Payments" %}</p>
+<a href="{% url 'student_finance_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">groups</span>
+    <span class="font-bold text-sm">{% trans "Student Finance" %}</span>
+</a>
+
+<a href="{% url 'enhanced_payment' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">payments</span>
+    <span class="font-bold text-sm">{% trans "Record Payment" %}</span>
+</a>
+<a href="{% url 'payment_history' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">receipt_long</span>
+    <span class="font-bold text-sm">{% trans "Payment History" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Fee Management" %}</p>
+<a href="{% url 'fee_structure_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">account_balance</span>
+    <span class="font-bold text-sm">{% trans "Fee Structures" %}</span>
+</a>
+<a href="{% url 'generate_invoices' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">receipt_long</span>
+    <span class="font-bold text-sm">{% trans "Generate Invoices" %}</span>
+</a>
+<a href="{% url 'free_students_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">person_off</span>
+    <span class="font-bold text-sm">{% trans "Free Students" %}</span>
+</a>
+<a href="{% url 'monthly_fee_setup' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">settings_suggest</span>
+    <span class="font-bold text-sm">{% trans "Monthly Fee Setup" %}</span>
+</a>
+<a href="{% url 'monthly_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">calendar_month</span>
+    <span class="font-bold text-sm">{% trans "Monthly Dashboard" %}</span>
+</a>
+<a href="{% url 'exchange_rate_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">currency_exchange</span>
+    <span class="font-bold text-sm">{% trans "Exchange Rates" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Reports" %}</p>
+<a href="{% url 'payment_report' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">analytics</span>
+    <span class="font-bold text-sm">{% trans "Payment Reports" %}</span>
+</a>
+<a href="{% url 'monthly_class_report' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">calendar_month</span>
+    <span class="font-bold text-sm">{% trans "Class Reports" %}</span>
+</a>
+<a href="{% url 'fee_setup_guide' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">help_outline</span>
+    <span class="font-bold text-sm">{% trans "Setup Guide" %}</span>
+</a>
+
+{% elif user.role == 'REGISTRAR' or user.role == 'ACADEMIC' %}
+<a href="{% url 'registrar_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">dashboard</span>
+    <span class="font-bold text-sm">{% trans "Dashboard" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Students" %}</p>
+<a href="{% url 'student_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">groups</span>
+    <span class="font-bold text-sm">{% trans "Student List" %}</span>
+</a>
+<a href="{% url 'student_registration' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">person_add</span>
+    <span class="font-bold text-sm">{% trans "Admit Student" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Teachers" %}</p>
+<a href="{% url 'teacher_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">badge</span>
+    <span class="font-bold text-sm">{% trans "Teacher List" %}</span>
+</a>
+<a href="{% url 'teacher_registration' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">person_add</span>
+    <span class="font-bold text-sm">{% trans "New Teacher" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Transportation" %}</p>
+<a href="{% url 'transportation_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">directions_bus</span>
+    <span class="font-bold text-sm">{% trans "Transportation Dashboard" %}</span>
+</a>
+<a href="{% url 'vehicle_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">directions_car</span>
+    <span class="font-bold text-sm">{% trans "Vehicles" %}</span>
+</a>
+<a href="{% url 'route_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">route</span>
+    <span class="font-bold text-sm">{% trans "Routes" %}</span>
+</a>
+<a href="{% url 'student_transportation_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">people_alt</span>
+    <span class="font-bold text-sm">{% trans "Student Assignments" %}</span>
+</a>
+<a href="{% url 'transportation_reports' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">analytics</span>
+    <span class="font-bold text-sm">{% trans "Transportation Reports" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Academics" %}</p>
+<a href="{% url 'subject_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">book</span>
+    <span class="font-bold text-sm">{% trans "Subjects" %}</span>
+</a>
+<a href="{% url 'session_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">timer</span>
+    <span class="font-bold text-sm">{% trans "Sessions" %}</span>
+</a>
+<a href="{% url 'timetable_builder' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">event_repeat</span>
+    <span class="font-bold text-sm">{% trans "Scheduling" %}</span>
+</a>
+<a href="{% url 'schedule_config' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">settings_input_component</span>
+    <span class="font-bold text-sm">{% trans "Schedule Config" %}</span>
+</a>
+<a href="{% url 'manage_classes' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">account_tree</span>
+    <span class="font-bold text-sm">{% trans "Classes" %}</span>
+</a>
+<a href="{% url 'grade_scale_management' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">format_list_numbered</span>
+    <span class="font-bold text-sm">{% trans "Grade Scale" %}</span>
+</a>
+<a href="{% url 'stream_shuffle' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">shuffle</span>
+    <span class="font-bold text-sm">{% trans "Stream Shuffle" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Records" %}</p>
+<a href="{% url 'attendance_management' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">rule</span>
+    <span class="font-bold text-sm">{% trans "Attendance Grid" %}</span>
+</a>
+<a href="{% url 'missed_attendance_report' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">running_with_errors</span>
+    <span class="font-bold text-sm">{% trans "Missed Attendance" %}</span>
+</a>
+
+<a href="{% url 'absent_students_report' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">person_off</span>
+    <span class="font-bold text-sm">{% trans "Absent Students Report" %}</span>
+</a>
+<a href="{% url 'assessments_overview' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">fact_check</span>
+    <span class="font-bold text-sm">{% trans "Assessment Hub" %}</span>
+</a>
+<a href="{% url 'marks_audit' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">history_edu</span>
+    <span class="font-bold text-sm">{% trans "Marks Audit" %}</span>
+</a>
+<a href="{% url 'academic_year_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">event_available</span>
+    <span class="font-bold text-sm">{% trans "Academic Years" %}</span>
+</a>
+<a href="{% url 'historical_data_overview' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">manage_search</span>
+    <span class="font-bold text-sm">{% trans "Previous Years Data" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Yearly Transition" %}</p>
+<a href="{% url 'mark_entry_hub' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">edit_calendar</span>
+    <span class="font-bold text-sm">{% trans "Marks Entry" %}</span>
+</a>
+<a href="{% url 'promotion_review' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">assignment_turned_in</span>
+    <span class="font-bold text-sm">{% trans "Promotion Review" %}</span>
+</a>
+<a href="{% url 'promotion_review' %}?failed_only=on" class="flex items-center gap-2 p-2 rounded-xl text-slate-400 hover:bg-slate-50 hover:text-primary transition-all group">
+    <span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">bolt</span>
+    <span class="text-xs font-bold uppercase tracking-widest">{% trans "Promotion Wizard" %}</span>
+</a>
+
+{% elif user.role == 'DEVELOPER' %}
+<a href="{% url 'developer_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">code</span>
+    <span class="font-bold text-sm">{% trans "Dev Console" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Settings" %}</p>
+<a href="{% url 'school_config' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">apartment</span>
+    <span class="font-bold text-sm">{% trans "School Identity" %}</span>
+</a>
+<a href="{% url 'schedule_config' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">settings_input_component</span>
+    <span class="font-bold text-sm">{% trans "Schedule Config" %}</span>
+</a>
+<a href="{% url 'grade_scale_management' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">format_list_numbered</span>
+    <span class="font-bold text-sm">{% trans "Grade Scale" %}</span>
+</a>
+<a href="{% url 'session_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">timer</span>
+    <span class="font-bold text-sm">{% trans "Sessions" %}</span>
+</a>
+<a href="{% url 'academic_year_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">event_available</span>
+    <span class="font-bold text-sm">{% trans "Academic Years" %}</span>
+</a>
+<a href="{% url 'subject_list' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">book</span>
+    <span class="font-bold text-sm">{% trans "Subjects" %}</span>
+</a>
+
+{% elif user.role == 'TEACHER' %}
+<a href="{% url 'teacher_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">dashboard</span>
+    <span class="font-bold text-sm">{% trans "Dashboard" %}</span>
+</a>
+<a href="{% url 'teacher_schedule' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">calendar_month</span>
+    <span class="font-bold text-sm">{% trans "My Schedule" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Academic Hub" %}</p>
+<a href="{% url 'teacher_assessments' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">fact_check</span>
+    <span class="font-bold text-sm">{% trans "Exam & Assessment Hub" %}</span>
+</a>
+
+<p class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 px-4 pt-4 pb-1">{% trans "Archive" %}</p>
+<a href="{% url 'historical_data_overview' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">manage_search</span>
+    <span class="font-bold text-sm">{% trans "Previous Years Data" %}</span>
+</a>
+
+{% elif user.role == 'STUDENT' %}
+<a href="{% url 'student_fee_dashboard' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">account_balance</span>
+    <span class="font-bold text-sm">{% trans "My Fees" %}</span>
+</a>
+<a href="{% url 'student_subjects' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">auto_stories</span>
+    <span class="font-bold text-sm">{% trans "My Subjects" %}</span>
+</a>
+<a href="{% url 'student_assessments' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">fact_check</span>
+    <span class="font-bold text-sm">{% trans "Assessment Hub" %}</span>
+</a>
+<a href="{% url 'student_attendance_analytics' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">analytics</span>
+    <span class="font-bold text-sm">{% trans "Attendance Stats" %}</span>
+</a>
+<a href="{% url 'student_leave_history' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">event_busy</span>
+    <span class="font-bold text-sm">{% trans "Leave History" %}</span>
+</a>
+<a href="{% url 'student_timetable' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">calendar_month</span>
+    <span class="font-bold text-sm">{% trans "My Schedule" %}</span>
+</a>
+<a href="{% url 'student_history' %}"
+    class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all group">
+    <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors"
+        dir="ltr">history_edu</span>
+    <span class="font-bold text-sm">{% trans "Academic History" %}</span>
+</a>
+{% endif %}

@@ -1,0 +1,1799 @@
+# Arabic (ar) translations for EduManage
+# Generated manually
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid ""
+"'The roots of education are bitter, but the fruit is sweet. We are "
+"incredibly proud of your accomplishments and wish you success in all your "
+"future endeavors.'"
+msgstr ""
+"\"جذور التربية مرة، لكن ثمارها حلوة. نحن فخورون للغاية بإنجازاتك ونتمنى لك "
+"النجاح في جميع مساعيك المستقبلية."
+
+msgid ", students will be marked as"
+msgstr "، سيتم وضع علامة على الطلاب كـ"
+
+msgid ""
+". Selected subjects will be automatically assigned to **all** checked "
+"classes above."
+msgstr ""
+". سيتم تعيين المواضيع المحددة تلقائيًا إلى **جميع** الصفوف التي تم فحصها "
+"أعلاه."
+
+msgid ". Your status has been updated to"
+msgstr ". تم تحديث حالتك إلى"
+
+msgid "40% weight"
+msgstr "40% وزن"
+
+msgid "60% weight"
+msgstr "60% وزن"
+
+msgid ": Student must change their password before dashboard access."
+msgstr ""
+": يجب على الطالب تغيير كلمة المرور الخاصة به قبل الوصول إلى لوحة القيادة."
+
+msgid ""
+"A complete record of your journey at this school — all years, grades, and "
+"attendance."
+msgstr "سجل كامل لرحلتك في هذه المدرسة - جميع السنوات والدرجات والحضور."
+
+msgid "A new chapter begins!"
+msgstr "فصل جديد يبدأ!"
+
+msgid "ABSENT"
+msgstr "غائب"
+
+msgid "Absent"
+msgstr "غائب"
+
+msgid "Academic Attendance Hub"
+msgstr "مركز الحضور الأكاديمي"
+
+msgid "Academic Command"
+msgstr "القيادة الأكاديمية"
+
+msgid "Academic History"
+msgstr "السجل الأكاديمي"
+
+msgid "Academic Information"
+msgstr "المعلومات الأكاديمية"
+
+msgid "Academic Level"
+msgstr "المستوى الأكاديمي"
+
+msgid "Academic Marks Audit"
+msgstr "تدقيق العلامات الأكاديمية"
+
+msgid "Academic Oversight"
+msgstr "الرقابة الأكاديمية"
+
+msgid "Academic Registrar"
+msgstr "المسجل الأكاديمي"
+
+msgid "Academic Session"
+msgstr "الجلسة الأكاديمية"
+
+msgid "Academic Structure Configuration"
+msgstr "تكوين الهيكل الأكاديمي"
+
+msgid "Academic Year Management"
+msgstr "إدارة العام الدراسي"
+
+msgid "Academic Year Name"
+msgstr "اسم السنة الأكاديمية"
+
+msgid ""
+"Academic Year {name} started. All students have been leveled up and "
+"graduates deactivated."
+msgstr ""
+"بدأت السنة الدراسية {الاسم}. تم رفع مستوى جميع الطلاب وإلغاء تنشيط الخريجين."
+
+msgid "Academic Year {year.name} has been moved to Summer Holiday status."
+msgstr "تم نقل العام الدراسي {year.name} إلى حالة العطلة الصيفية."
+
+msgid "Academic Years"
+msgstr "السنوات الدراسية"
+
+msgid ""
+"Academic sessions have been automatically generated based on your settings."
+msgstr "تم إنشاء الجلسات الأكاديمية تلقائيًا بناءً على إعداداتك."
+
+msgid "Academics"
+msgstr "الشؤون الأكاديمية"
+
+msgid "Account Active"
+msgstr "الحساب نشط"
+
+msgid "Account Information"
+msgstr "معلومات الحساب"
+
+msgid "Action Restricted"
+msgstr "العمل مقيد"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Active"
+msgstr "نشيط"
+
+msgid "Active Assignments"
+msgstr "المهام النشطة"
+
+msgid "Active Faculty"
+msgstr "هيئة التدريس النشطة"
+
+msgid "Active Schedule"
+msgstr "الجدول الزمني النشط"
+
+msgid "Active Schedule Structure"
+msgstr "هيكل الجدول الزمني النشط"
+
+msgid "Active Sessions"
+msgstr "الجلسات النشطة"
+
+msgid "Active Student List"
+msgstr "قائمة الطلاب النشطين"
+
+msgid "Active Students"
+msgstr "الطلاب النشطين"
+
+msgid "Active students in the selected level will be moved to the"
+msgstr "سيتم نقل الطلاب النشطين في المستوى المحدد إلى"
+
+msgid "Add Team Member"
+msgstr "إضافة عضو الفريق"
+
+msgid "Address"
+msgstr "عنوان"
+
+msgid "Admin"
+msgstr "مسؤل"
+
+msgid "Admission #"
+msgstr "قبول #"
+
+msgid "Admission & Transfer Hub"
+msgstr "مركز القبول والتحويل"
+
+msgid "Admission No."
+msgstr "رقم القبول"
+
+msgid "Admission Number"
+msgstr "رقم القبول"
+
+msgid "Admission Number (Username)"
+msgstr "رقم القبول (اسم المستخدم)"
+
+msgid "Admission/Student ID"
+msgstr "القبول / معرف الطالب"
+
+msgid "AdmissionNumber + 123"
+msgstr "رقم القبول + 123"
+
+msgid "Admit New Student"
+msgstr "قبول الطالب الجديد"
+
+msgid "Admit Student"
+msgstr "تسجيل طالب"
+
+msgid "All Academic Years"
+msgstr "جميع السنوات الدراسية"
+
+msgid "All Levels"
+msgstr "جميع المستويات"
+
+msgid "All Recorded Grades"
+msgstr "جميع الدرجات المسجلة"
+
+msgid "All academic records will be lost."
+msgstr "سيتم فقدان كافة السجلات الأكاديمية."
+
+msgid ""
+"All current **Active** students will be promoted to the next Level based on "
+"school order."
+msgstr ""
+"سيتم ترقية جميع الطلاب **النشطين** الحاليين إلى المستوى التالي بناءً على أمر"
+" المدرسة."
+
+msgid "All recorded marks (up to 200 rows shown)"
+msgstr "جميع العلامات المسجلة (حتى 200 صف معروض)"
+
+msgid "All system account roles"
+msgstr "جميع أدوار حساب النظام"
+
+msgid "All-time Attendance"
+msgstr "معدل الحضور الكلي"
+
+msgid "Arabic"
+msgstr "عربي"
+
+msgid "Are you sure you want to delete student"
+msgstr "هل أنت متأكد أنك تريد حذف الطالب"
+
+msgid "Assign"
+msgstr "تعيين"
+
+msgid "Assign New Slot"
+msgstr "تعيين فتحة جديدة"
+
+msgid "Assign Slot"
+msgstr "تعيين فتحة"
+
+msgid "Assign to Multiple Classes (Optional)"
+msgstr "التعيين إلى فئات متعددة (اختياري)"
+
+msgid "Assigned Classes"
+msgstr "الفصول المخصصة"
+
+msgid "Assigned Level"
+msgstr "المستوى المخصص"
+
+msgid "Assignments"
+msgstr "المهام"
+
+msgid "Associated user account will be removed."
+msgstr "ستتم إزالة حساب المستخدم المرتبط."
+
+msgid "Attendance"
+msgstr "الحضور"
+
+msgid "Attendance Analytics"
+msgstr "تحليلات الحضور"
+
+msgid "Attendance Grid"
+msgstr "شبكة الحضور"
+
+msgid "Attendance Stats"
+msgstr "إحصائيات الحضور"
+
+msgid "Attendance This Year"
+msgstr "الحضور هذا العام"
+
+msgid ""
+"Attendance audit for {selected_assignment.subject.name} on {target_date} "
+"({selected_session.name}) updated successfully."
+msgstr ""
+"تم تحديث تدقيق الحضور لـ {selected_signment.subject.name} بتاريخ "
+"{target_date} ({selected_session.name}) بنجاح."
+
+msgid "Attendance by Student"
+msgstr "الحضور حسب الطالب"
+
+msgid "Attendance by Subject"
+msgstr "الحضور حسب المادة"
+
+msgid ""
+"Attendance for {assignment.subject.name} ({assignment.stream.name}) has been"
+" submitted and locked for today."
+msgstr ""
+"تم إرسال الحضور لـ {signment.subject.name} ({assiment.stream.name}) وإقفاله "
+"لهذا اليوم."
+
+msgid ""
+"Attendance for {assignment.subject.name} has been submitted and locked."
+msgstr "تم إرسال الحضور لـ {assistance.subject.name} وإغلاقه."
+
+msgid "Attendance session has been locked again."
+msgstr "تم قفل جلسة الحضور مرة أخرى."
+
+msgid "Attendance session has been unlocked for the teacher (10 min window)."
+msgstr "تم إلغاء قفل جلسة الحضور للمعلم (نافذة مدتها 10 دقائق)."
+
+msgid "Attendance window has been refreshed for another 10 minutes."
+msgstr "تم تحديث نافذة الحضور لمدة 10 دقائق أخرى."
+
+msgid "Audit Actions"
+msgstr "إجراءات التدقيق"
+
+msgid "Audit Status"
+msgstr "حالة التدقيق"
+
+msgid "Automate your school's daily session structure."
+msgstr "أتمتة هيكل الجلسة اليومية لمدرستك."
+
+msgid "Avg Stability"
+msgstr "متوسط ​​الاستقرار"
+
+msgid "Avg. Performance"
+msgstr "متوسط أداء"
+
+msgid "Back"
+msgstr "خلف"
+
+msgid "Back to Dashboard"
+msgstr "العودة إلى لوحة التحكم"
+
+msgid "Back to Year Management"
+msgstr "العودة إلى إدارة السنة"
+
+msgid "Both"
+msgstr "كلاهما"
+
+msgid "Break"
+msgstr "استراحة"
+
+msgid "Break Duration (Minutes)"
+msgstr "مدة الاستراحة (بالدقائق)"
+
+msgid "Break occurs after Session X"
+msgstr "يحدث الاستراحة بعد الجلسة X"
+
+msgid "Bulk Enrollment (.xlsx)"
+msgstr "التسجيل المجمع (.xlsx)"
+
+msgid "Cancel"
+msgstr "يلغي"
+
+msgid ""
+"Cannot delete '{name}' as students are assigned to it. Move them first."
+msgstr "لا يمكن حذف '{name}' حيث تم تعيين الطلاب إليه. حركهم أولاً."
+
+msgid "Change Profile"
+msgstr "تغيير الملف الشخصي"
+
+msgid "Changes will be reflected in the registrar's"
+msgstr "سوف تنعكس التغييرات في المسجل"
+
+msgid "Changing this will update the student's login username."
+msgstr "سيؤدي تغيير هذا إلى تحديث اسم مستخدم تسجيل الدخول الخاص بالطالب."
+
+msgid ""
+"Check your assigned classes, free periods, and breaks for the entire week."
+msgstr ""
+"تحقق من الفصول المخصصة لك والفترات المجانية وفترات الراحة للأسبوع بأكمله."
+
+msgid "Choose a clear, descriptive name for the new session."
+msgstr "اختر اسمًا وصفيًا واضحًا للجلسة الجديدة."
+
+msgid "Choose the class that has completed their academic year."
+msgstr "اختر الفصل الذي أكمل عامه الدراسي."
+
+msgid "Chronological Absence Log"
+msgstr "سجل الغياب الزمني"
+
+msgid "Class '{name}' added to {level.name}."
+msgstr "تمت إضافة الفئة \"{name}\" إلى {level.name}."
+
+msgid "Class '{name}' already exists for {level.name}."
+msgstr "الفئة '{name}' موجودة بالفعل لـ {level.name}."
+
+msgid "Class '{name}' deleted successfully."
+msgstr "تم حذف الفئة '{name}' بنجاح."
+
+msgid "Class (Stream)"
+msgstr "فئة (تيار)"
+
+msgid "Class 8 Certificate"
+msgstr "شهادة الفئة 8"
+
+msgid "Class Closed."
+msgstr "الفصل مغلق."
+
+msgid "Class Config"
+msgstr "إعداد الصفوف"
+
+msgid "Class Configuration"
+msgstr "تكوين الطبقة"
+
+msgid "Class Instructor"
+msgstr "مدرس الصف"
+
+msgid "Class Name"
+msgstr "اسم الفئة"
+
+msgid "Class Name/Section"
+msgstr "اسم الفصل/القسم"
+
+msgid "Class Section"
+msgstr "قسم الصف"
+
+msgid "Class renamed to '{new_name}'."
+msgstr "تمت إعادة تسمية الفصل إلى \"{new_name}\"."
+
+msgid "Clear"
+msgstr "واضح"
+
+msgid "Clear All (Whole School)"
+msgstr "مسح الكل (المدرسة بأكملها)"
+
+msgid "Clear Schedule"
+msgstr "مسح الجدول الزمني"
+
+msgid "Clear filters"
+msgstr "مسح المرشحات"
+
+msgid "Code"
+msgstr "شفرة"
+
+msgid "Code (e.g. MATH101)"
+msgstr "الرمز (على سبيل المثال MATH101)"
+
+msgid "Command Center"
+msgstr "مركز القيادة"
+
+msgid "Commit Attendance Audit"
+msgstr "الالتزام بتدقيق الحضور"
+
+msgid "Complete Admission"
+msgstr "القبول الكامل"
+
+msgid "Complete Transfer"
+msgstr "نقل كامل"
+
+msgid "Completion Rate"
+msgstr "معدل الإنجاز"
+
+msgid "Compulsory record of all missed academic sessions."
+msgstr "سجل إلزامي لجميع الدورات الأكاديمية الفائتة."
+
+msgid "Configure Institutional Session"
+msgstr "تكوين الجلسة المؤسسية"
+
+msgid "Configured"
+msgstr "تم تكوينه"
+
+msgid "Confirm Assignment"
+msgstr "تأكيد المهمة"
+
+msgid "Conflict: {e.messages[0]}"
+msgstr "الصراع: {e.messages[0]}"
+
+msgid "Contact Email"
+msgstr "البريد الإلكتروني للاتصال"
+
+msgid ""
+"Coordinate teachers, classrooms, and subjects with zero-collision "
+"enforcement."
+msgstr ""
+"تنسيق المعلمين والفصول الدراسية والمواد الدراسية مع تطبيق مبدأ عدم الاصطدام."
+
+msgid "Core Subject Expertise"
+msgstr "الخبرة في الموضوع الأساسي"
+
+msgid "Create User"
+msgstr "إنشاء مستخدم"
+
+msgid "Create and manage access for all school roles."
+msgstr "إنشاء وإدارة الوصول لجميع أدوار المدرسة."
+
+msgid "Credential Policy"
+msgstr "سياسة الاعتماد"
+
+msgid "Current Active Year"
+msgstr "السنة النشطة الحالية"
+
+msgid "Current Level"
+msgstr "المستوى الحالي"
+
+msgid "Current Levels Configuration"
+msgstr "تكوين المستويات الحالية"
+
+msgid "Current Status"
+msgstr "الوضع الحالي"
+
+msgid "Currently configured as"
+msgstr "تم تكوينه حاليًا كـ"
+
+# Navigation
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Database State"
+msgstr "حالة قاعدة البيانات"
+
+msgid "Date"
+msgstr "تاريخ"
+
+msgid "Day"
+msgstr "يوم"
+
+msgid "Deactivated"
+msgstr "معطل"
+
+msgid "Define daily academic slots and durations for the institution."
+msgstr "تحديد الفترات والمدد الأكاديمية اليومية للمؤسسة."
+
+msgid "Define the class sections available for each academic level."
+msgstr "تحديد الأقسام الصفية المتاحة لكل مستوى دراسي."
+
+msgid "Defined sessions will be available for timetable scheduling."
+msgstr "ستكون الجلسات المحددة متاحة لجدولة الجدول الزمني."
+
+msgid "Delete Student?"
+msgstr "هل تريد حذف الطالب؟"
+
+msgid "Deploy Shuffle"
+msgstr "نشر خلط ورق اللعب"
+
+msgid "Detailed breakdown of your session presence and subject-wise health."
+msgstr "تفصيل تفصيلي لحضور الجلسة وصحة الموضوع."
+
+msgid "Download Final Transcript"
+msgstr "تحميل النسخة النهائية"
+
+msgid "Download Template"
+msgstr "تحميل القالب"
+
+msgid "Driver"
+msgstr "سائق"
+
+msgid "ENTIRE school timetable has been cleared."
+msgstr "تم مسح الجدول الزمني للمدرسة بالكامل."
+
+msgid "Edit"
+msgstr "يحرر"
+
+msgid "Edit Student"
+msgstr "تحرير الطالب"
+
+msgid "Edit Student Record"
+msgstr "تحرير سجل الطالب"
+
+msgid "EduFlow School Management System • v4.2.0"
+msgstr "نظام إدارة المدارس EduFlow • v4.2.0"
+
+msgid "EduManage"
+msgstr "EduManage"
+
+msgid "EduManage Admin"
+msgstr "إدارة التعليم"
+
+msgid "EduManage Alumni Network"
+msgstr "شبكة خريجي EduManage"
+
+msgid "Email"
+msgstr "بريد إلكتروني"
+
+msgid "Email Address"
+msgstr "عنوان البريد الإلكتروني"
+
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "End Time"
+msgstr "وقت النهاية"
+
+msgid "End Year & Start Holiday"
+msgstr "نهاية العام وبدء العطلة"
+
+msgid "English"
+msgstr "إنجليزي"
+
+msgid "Enjoy Your Summer Break!"
+msgstr "استمتع بعطلتك الصيفية!"
+
+msgid "Enroll Faculty Member"
+msgstr "تسجيل عضو هيئة التدريس"
+
+msgid "Enrolled this term"
+msgstr "تم التسجيل في هذا الفصل"
+
+msgid "Enter Student Name or Admission Number..."
+msgstr "أدخل اسم الطالب أو رقم القبول..."
+
+msgid "Enter full name"
+msgstr "أدخل الاسم الكامل"
+
+msgid "Error registering student: {str(e)}"
+msgstr "خطأ في تسجيل الطالب: {str(e)}"
+
+msgid "Error registering teacher: {str(e)}"
+msgstr "خطأ في تسجيل المعلم: {str(e)}"
+
+msgid "Error: {str(e)}"
+msgstr "خطأ: {str(e)}"
+
+msgid "Excel must contain: {', '.join(required_columns)}"
+msgstr "يجب أن يحتوي Excel على: {', '.join(required_columns)}"
+
+msgid "Exit Class"
+msgstr "الخروج من الفصل"
+
+msgid "Expertise & Specializations"
+msgstr "الخبرات والتخصصات"
+
+msgid ""
+"Expertise for {teacher.get_full_name() or teacher.username} updated "
+"successfully."
+msgstr ""
+"تم تحديث الخبرة الخاصة بـ {teacher.get_full_name() أو teacher.username} "
+"بنجاح."
+
+msgid "Expired (Refresh Unlock)"
+msgstr "انتهت الصلاحية (فتح القفل)"
+
+msgid "Export Report"
+msgstr "تقرير التصدير"
+
+msgid "Faculty Onboarding"
+msgstr "تأهيل أعضاء هيئة التدريس"
+
+msgid "Failed to generate sessions. Please check school configuration."
+msgstr "فشل في إنشاء الجلسات. يرجى التحقق من تكوين المدرسة."
+
+msgid "Filter"
+msgstr "فلتر"
+
+msgid ""
+"Filter by level, stream, and subject to view or audit attendance records."
+msgstr "قم بالتصفية حسب المستوى، والدفق، والموضوع لعرض أو تدقيق سجلات الحضور."
+
+msgid "Final"
+msgstr "أخير"
+
+msgid "Final (60%)"
+msgstr "نهائي (60%)"
+
+msgid "Final Exam"
+msgstr "الامتحان النهائي"
+
+msgid "Final Records Access"
+msgstr "الوصول إلى السجلات النهائية"
+
+msgid "Finance Officer"
+msgstr "موظف مالي"
+
+msgid "Financial Clear"
+msgstr "المقاصة المالية"
+
+msgid "First Login Requirement"
+msgstr "متطلبات تسجيل الدخول الأولى"
+
+msgid "First Name"
+msgstr "الاسم الأول"
+
+msgid "Free"
+msgstr "حر"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "Generate Sessions"
+msgstr "توليد الجلسات"
+
+msgid ""
+"Generate leaving certificates and academic transcripts with financial "
+"gatekeeping."
+msgstr "إنشاء شهادات التخرج والنصوص الأكاديمية مع حراسة البوابة المالية."
+
+msgid "Global overview and quick management tools."
+msgstr "نظرة عامة عالمية وأدوات الإدارة السريعة."
+
+msgid "Go to Academic Year Management"
+msgstr "انتقل إلى إدارة العام الدراسي"
+
+msgid "Grade Records"
+msgstr "سجلات الدرجات"
+
+msgid "Gradebook layout updated."
+msgstr "تم تحديث تخطيط دفتر التقديرات."
+
+msgid "Grades"
+msgstr "الدرجات"
+
+msgid "Grades updated successfully."
+msgstr "تم تحديث الدرجات بنجاح."
+
+msgid "Graduated"
+msgstr "تخرج"
+
+msgid "Graduated student accounts will be **deactivated** automatically."
+msgstr "سيتم **تعطيل حسابات الطلاب المتخرجين** تلقائيًا."
+
+msgid "Graduation Class"
+msgstr "فئة التخرج"
+
+msgid "Has Assignments"
+msgstr "لديه مهام"
+
+msgid "Has Quizzes"
+msgstr "لديه مسابقات"
+
+msgid "Health Indicator"
+msgstr "مؤشر الصحة"
+
+msgid ""
+"Heatmaps and chronic absenteeism reports will appear here once data is "
+"populated."
+msgstr ""
+"ستظهر هنا خرائط التمثيل اللوني وتقارير التغيب المزمن بمجرد تعبئة البيانات."
+
+msgid "Hello,"
+msgstr "مرحبًا،"
+
+msgid "Here's an overview of your classes and weekly schedule."
+msgstr "فيما يلي نظرة عامة على دروسك وجدولك الأسبوعي."
+
+msgid "Hierarchy Order"
+msgstr "الترتيب الهرمي"
+
+msgid "Historical Data"
+msgstr "البيانات التاريخية"
+
+msgid "Identity Records"
+msgstr "سجلات الهوية"
+
+msgid "If the level is an"
+msgstr "إذا كان المستوى"
+
+msgid "Inactive"
+msgstr "غير نشط"
+
+msgid "Inbound"
+msgstr "واردة"
+
+msgid "Initialize New Academic Year"
+msgstr "تدشين العام الدراسي الجديد"
+
+msgid ""
+"Initiate the new school session and promote students to the next level."
+msgstr "بدء الجلسة المدرسية الجديدة وترقية الطلاب إلى المستوى التالي."
+
+msgid "Institutional engine for identity, enrollment, and attendance."
+msgstr "المحرك المؤسسي للهوية والتسجيل والحضور."
+
+msgid "Institutional oversight of student performance and grading history."
+msgstr "الرقابة المؤسسية على أداء الطلاب وتاريخ الدرجات."
+
+msgid "Invalid username or password."
+msgstr "اسم المستخدم أو كلمة المرور غير صالحة."
+
+msgid "Irreversible Action"
+msgstr "عمل لا رجعة فيه"
+
+msgid "Is Active"
+msgstr "نشط"
+
+msgid "Journey Continued."
+msgstr "استمرت الرحلة."
+
+msgid "Language successfully changed."
+msgstr "تم تغيير اللغة بنجاح."
+
+msgid "Last Name"
+msgstr "اسم العائلة"
+
+msgid "Late"
+msgstr "متأخر"
+
+msgid "Latest Grades"
+msgstr "أحدث الدرجات"
+
+msgid "Leave History"
+msgstr "سجل الغياب"
+
+msgid "Level"
+msgstr "مستوى"
+
+msgid "Level & Class"
+msgstr "المستوى والطبقة"
+
+msgid "Level Name"
+msgstr "اسم المستوى"
+
+msgid "Levels"
+msgstr "المستويات"
+
+msgid "Live"
+msgstr "يعيش"
+
+msgid "Live Editor"
+msgstr "محرر مباشر"
+
+msgid "Lock Access"
+msgstr "قفل الوصول"
+
+msgid "Locked"
+msgstr "مغلق"
+
+msgid "Locked - Database Immutable"
+msgstr "مغلق - قاعدة البيانات غير قابلة للتغيير"
+
+msgid "Logo"
+msgstr "الشعار"
+
+msgid "Manage curriculum, student distribution, and academic progression."
+msgstr "إدارة المناهج وتوزيع الطلاب والتقدم الأكاديمي."
+
+msgid "Manage school sessions, holidays, and student promotions."
+msgstr "إدارة الدورات المدرسية، والعطلات، والترقيات الطلابية."
+
+msgid "Manage teacher expertise, assignments, and account status."
+msgstr "إدارة خبرة المعلم والواجبات وحالة الحساب."
+
+msgid "Manage the school's academic subjects and curriculum."
+msgstr "إدارة المواد الدراسية والمناهج الدراسية في المدرسة."
+
+msgid ""
+"Manage your school's global identity, operational modes, and financial "
+"settings."
+msgstr "إدارة الهوية العالمية لمدرستك وأوضاع التشغيل والإعدادات المالية."
+
+msgid "Mark All Absent"
+msgstr "وضع علامة على الجميع غائبين"
+
+msgid "Mark All Present"
+msgstr "وضع علامة على كل الحاضرين"
+
+msgid "Mark Attendance"
+msgstr "علامة الحضور"
+
+msgid "Marking for:"
+msgstr "وضع علامة على:"
+
+msgid "Marks Audit"
+msgstr "مراجعة الدرجات"
+
+msgid ""
+"Mass promote students to the next academic level or trigger graduation "
+"protocol."
+msgstr ""
+"ترقية جماعية للطلاب إلى المستوى الأكاديمي التالي أو تفعيل بروتوكول التخرج."
+
+msgid "Mid"
+msgstr "منتصف"
+
+msgid "Mid-Term"
+msgstr "منتصف المدة"
+
+msgid "Mid-Term (40%)"
+msgstr "منتصف المدة (40%)"
+
+msgid "Mid-term (40%)"
+msgstr "منتصف المدة (40%)"
+
+msgid "Modules Under Build"
+msgstr "الوحدات قيد الإنشاء"
+
+msgid "Monday"
+msgstr "الاثنين"
+
+msgid "Multi-Class Onboarding"
+msgstr "تأهيل متعدد الفئات"
+
+msgid "My Academic History 📚"
+msgstr "تاريخي الأكاديمي 📚"
+
+msgid "My Classes"
+msgstr "فصولي"
+
+msgid "My Dashboard"
+msgstr "لوحتي"
+
+msgid "My Schedule"
+msgstr "جدولي الدراسي"
+
+msgid "My Subjects"
+msgstr "موادي الدراسية"
+
+msgid "My Subjects & Teachers"
+msgstr "المواد الدراسية والمعلمين"
+
+# Academic year banners
+msgid "New Academic Year Has Started"
+msgstr "بدأ العام الدراسي الجديد"
+
+msgid "New Admission Wizard"
+msgstr "معالج القبول الجديد"
+
+msgid "New Class Section"
+msgstr "قسم فئة جديدة"
+
+msgid "New Session"
+msgstr "جلسة جديدة"
+
+msgid "New Student"
+msgstr "طالب جديد"
+
+msgid "New Teacher"
+msgstr "معلم جديد"
+
+msgid "Newly created teachers will receive a default temporary password:"
+msgstr "سيتلقى المعلمون الذين تم إنشاؤهم حديثًا كلمة مرور مؤقتة افتراضية:"
+
+msgid "No"
+msgstr "لا"
+
+msgid "No Active Academic Year"
+msgstr "لا يوجد عام دراسي نشط"
+
+msgid "No Record"
+msgstr "لا يوجد سجل"
+
+msgid "No Students Found"
+msgstr "لم يتم العثور على أي طلاب"
+
+msgid "No academic records found in the audit trail."
+msgstr "لم يتم العثور على سجلات أكاديمية في مسار التدقيق."
+
+msgid "No academic years found yet."
+msgstr "لم يتم العثور على السنوات الأكاديمية حتى الآن."
+
+msgid "No academic years have been created yet."
+msgstr "لم يتم إنشاء سنوات دراسية بعد."
+
+msgid "No active students found in the system."
+msgstr "لم يتم العثور على طلاب نشطين في النظام."
+
+msgid "No attendance records found for this period."
+msgstr "لم يتم العثور على سجلات الحضور لهذه الفترة."
+
+msgid "No attendance records found."
+msgstr "لم يتم العثور على سجلات الحضور."
+
+msgid "No attendance records yet."
+msgstr "لا توجد سجلات الحضور حتى الآن."
+
+msgid "No classes assigned (Available)"
+msgstr "لم يتم تعيين فئات (متوفر)"
+
+msgid "No classes available. Please create levels and streams first."
+msgstr "لا توجد فصول متاحة. يرجى إنشاء المستويات والتدفقات أولا."
+
+msgid "No classes registered for this level yet."
+msgstr "لم يتم تسجيل أي فئات لهذا المستوى حتى الآن."
+
+msgid "No classes scheduled"
+msgstr "لم يتم جدولة أي دروس"
+
+msgid "No code"
+msgstr "لا يوجد رمز"
+
+msgid "No grade records found."
+msgstr "لم يتم العثور على سجلات الدرجات."
+
+msgid "No historical records found."
+msgstr "لم يتم العثور على سجلات تاريخية."
+
+msgid "No recent transfers recorded."
+msgstr "لم يتم تسجيل أي تحويلات حديثة."
+
+msgid "No sessions defined yet."
+msgstr "لم يتم تحديد جلسات بعد."
+
+msgid ""
+"No sessions generated yet. Use the 'Generate Sessions' button to start."
+msgstr "لم يتم إنشاء جلسات بعد. استخدم زر \"إنشاء جلسات\" للبدء."
+
+msgid "No specializations set"
+msgstr "لم يتم تحديد التخصصات"
+
+msgid "No streams defined"
+msgstr "لم يتم تحديد تيارات"
+
+msgid "No students found matching your search."
+msgstr "لم يتم العثور على طلاب مطابقين لبحثك."
+
+msgid "No subjects registered yet. Start by adding one above."
+msgstr "لم يتم تسجيل أي مواضيع حتى الآن. ابدأ بإضافة واحد أعلاه."
+
+msgid "No teachers have been assigned to your class yet."
+msgstr "لم يتم تعيين أي معلمين لصفك حتى الآن."
+
+msgid "No users found."
+msgstr "لم يتم العثور على مستخدمين."
+
+msgid "No, Keep Record"
+msgstr "لا، احتفظ بالسجل"
+
+msgid "Number of Sessions per Day"
+msgstr "عدد الجلسات في اليوم الواحد"
+
+msgid "OR Manual Entry"
+msgstr "أو الإدخال اليدوي"
+
+msgid "Official Email"
+msgstr "البريد الإلكتروني الرسمي"
+
+msgid "Open Full Schedule"
+msgstr "فتح الجدول الزمني الكامل"
+
+msgid "Operational Links"
+msgstr "الروابط التشغيلية"
+
+msgid "Operational Mode"
+msgstr "الوضع التشغيلي"
+
+msgid "Outbound"
+msgstr "الصادرة"
+
+msgid "Overall Rate"
+msgstr "المعدل الإجمالي"
+
+msgid "Overview of your current academic curriculum and faculty."
+msgstr "نظرة عامة على المناهج الأكاديمية الحالية وأعضاء هيئة التدريس."
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Perfect Attendance!"
+msgstr "الحضور المثالي!"
+
+msgid "Perform Mass Promotion"
+msgstr "أداء الترويج الشامل"
+
+msgid "Performance"
+msgstr "أداء"
+
+msgid "Performance tracking"
+msgstr "تتبع الأداء"
+
+msgid "Please change your temporary password before proceeding."
+msgstr "يرجى تغيير كلمة المرور المؤقتة قبل المتابعة."
+
+msgid "Please select a class"
+msgstr "الرجاء تحديد الفصل الدراسي"
+
+msgid "Please select both source and target streams."
+msgstr "يرجى تحديد كل من التدفقات المصدر والهدف."
+
+msgid "Please sign in to access the system."
+msgstr "الرجاء تسجيل الدخول للوصول إلى النظام."
+
+msgid "Please upload only Excel (.xlsx) files."
+msgstr "يرجى تحميل ملفات Excel (.xlsx) فقط."
+
+msgid ""
+"Please wait until your dashboard is released. Our team is currently "
+"configuring the specialized tools for your role."
+msgstr ""
+"يرجى الانتظار حتى يتم تحرير لوحة التحكم الخاصة بك. يقوم فريقنا حاليًا بتكوين"
+" الأدوات المتخصصة لدورك."
+
+msgid "Present"
+msgstr "حاضر"
+
+msgid "Present Days"
+msgstr "أيام الحضور"
+
+msgid "Presents"
+msgstr "يعرض"
+
+# Registrar
+msgid "Previous Academic Years"
+msgstr "السنوات الدراسية السابقة"
+
+msgid "Previous School"
+msgstr "المدرسة السابقة"
+
+msgid "Previous School (Optional)"
+msgstr "المدرسة السابقة (اختياري)"
+
+msgid "Previous Years Data"
+msgstr "بيانات السنوات السابقة"
+
+msgid "Previous academic year will be archived as **Ended**."
+msgstr "سيتم أرشفة العام الدراسي السابق على أنه **منتهية**."
+
+msgid "Primary"
+msgstr "أساسي"
+
+msgid "Promotion Wizard"
+msgstr "معالج الترويج"
+
+msgid "Promotion completed for {count} students."
+msgstr "اكتمل الترويج لعدد {count} من الطلاب."
+
+msgid "Quick Actions"
+msgstr "إجراءات سريعة"
+
+msgid "Quick Operational Links"
+msgstr "روابط تشغيلية سريعة"
+
+msgid "Quizzes"
+msgstr "مسابقات"
+
+msgid "Random Class Shuffle"
+msgstr "خلط عشوائي للفئة"
+
+msgid "Rate"
+msgstr "معدل"
+
+msgid "Recent Transfers"
+msgstr "التحويلات الأخيرة"
+
+msgid "Records"
+msgstr "السجلات"
+
+msgid ""
+"Redistribute students from source streams into new target streams randomly."
+msgstr ""
+"إعادة توزيع الطلاب من التدفقات المصدرية إلى التدفقات المستهدفة الجديدة بشكل "
+"عشوائي."
+
+msgid "Register Class"
+msgstr "سجل الفصل"
+
+msgid "Register New Subject"
+msgstr "تسجيل موضوع جديد"
+
+msgid "Register New Teacher"
+msgstr "تسجيل معلم جديد"
+
+msgid "Register Student & Create Identity"
+msgstr "تسجيل الطالب وإنشاء الهوية"
+
+msgid "Register Subject"
+msgstr "تسجيل الموضوع"
+
+msgid "Register a student manually or use the bulk process below."
+msgstr "قم بتسجيل الطالب يدويًا أو استخدم العملية المجمعة أدناه."
+
+msgid "Register new teachers and assign their core subject expertise."
+msgstr "تسجيل المعلمين الجدد وتعيين خبراتهم في الموضوع الأساسي."
+
+msgid "Registrar Command Center"
+msgstr "مركز قيادة المسجل"
+
+msgid "Remaining"
+msgstr "متبقي"
+
+msgid "Role"
+msgstr "دور"
+
+msgid "Saturday"
+msgstr "السبت"
+
+msgid "Save"
+msgstr "يحفظ"
+
+msgid "Save Attendance"
+msgstr "حفظ الحضور"
+
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+msgid "Save Configuration"
+msgstr "حفظ التكوين"
+
+msgid "Save Marks Batch"
+msgstr "حفظ دفعة العلامات"
+
+msgid "Save Session"
+msgstr "حفظ الجلسة"
+
+msgid "Save Specializations"
+msgstr "حفظ التخصصات"
+
+msgid "Save User"
+msgstr "حفظ المستخدم"
+
+msgid "Schedule"
+msgstr "جدول"
+
+msgid "Schedule Config"
+msgstr "إعداد الجدول"
+
+msgid "Schedule Configuration"
+msgstr "تكوين الجدول الزمني"
+
+msgid "Schedule Parameters"
+msgstr "معلمات الجدول الزمني"
+
+msgid "Schedule parameters updated and sessions regenerated successfully."
+msgstr "تم تحديث معلمات الجدول الزمني وتم إعادة إنشاء الجلسات بنجاح."
+
+msgid "Scheduling"
+msgstr "الجدول الزمني"
+
+msgid "Scheduling Hub"
+msgstr "مركز الجدولة"
+
+msgid "School Config"
+msgstr "إعدادات المدرسة"
+
+msgid "School Is Closed"
+msgstr "المدرسة مغلقة"
+
+msgid "School Name"
+msgstr "اسم المدرسة"
+
+msgid "School Profile"
+msgstr "الملف الشخصي للمدرسة"
+
+msgid "School Session Ongoing"
+msgstr "جلسة المدرسة مستمرة"
+
+msgid "School Starts At"
+msgstr "تبدأ المدرسة في"
+
+msgid "School Type"
+msgstr "نوع المدرسة"
+
+msgid "School configuration updated successfully."
+msgstr "تم تحديث تكوين المدرسة بنجاح."
+
+msgid "Search by name or admission number..."
+msgstr "البحث بالاسم أو رقم القبول..."
+
+msgid "Search student to initiate transfer"
+msgstr "ابحث عن الطالب لبدء النقل"
+
+msgid "Secondary"
+msgstr "ثانوي"
+
+msgid "Security Action Required"
+msgstr "الإجراء الأمني ​​مطلوب"
+
+msgid "Select Class"
+msgstr "اختر فئة"
+
+msgid "Select Level"
+msgstr "حدد المستوى"
+
+msgid "Select Session"
+msgstr "حدد الجلسة"
+
+msgid "Select Subject"
+msgstr "حدد الموضوع"
+
+msgid "Select Teacher"
+msgstr "حدد المعلم"
+
+msgid "Select a Class (Stream)"
+msgstr "حدد فئة (تيار)"
+
+msgid ""
+"Select a stream from the dropdown above to manage its specific timetable and"
+" assignments."
+msgstr ""
+"حدد البث من القائمة المنسدلة أعلاه لإدارة جدوله الزمني ومهامه المحددة."
+
+msgid "Select a year to browse its attendance records and grade data."
+msgstr "اختر سنة لتصفح سجلات الحضور وبيانات التقدير الخاصة بها."
+
+msgid "Session"
+msgstr "حصة"
+
+msgid "Session Duration (Minutes)"
+msgstr "مدة الجلسة (بالدقائق)"
+
+msgid "Session Initalization Logic:"
+msgstr "منطق تهيئة الجلسة:"
+
+msgid "Session Name"
+msgstr "اسم الجلسة"
+
+msgid "Session {name} created successfully."
+msgstr "تم إنشاء الجلسة {name} بنجاح."
+
+msgid "Sessions"
+msgstr "الحصص"
+
+msgid "Shuffle failed. Ensure target streams exist."
+msgstr "فشل الخلط. التأكد من وجود التدفقات المستهدفة."
+
+msgid "Sign In"
+msgstr "تسجيل الدخول"
+
+msgid "Sign Out"
+msgstr "تسجيل الخروج"
+
+msgid "Sign out and return later"
+msgstr "تسجيل الخروج والعودة لاحقا"
+
+msgid ""
+"Slot updated: {assignment.subject.name} by "
+"{assignment.teacher.get_full_name()}."
+msgstr ""
+"تم تحديث الشريحة: {signment.subject.name} بواسطة "
+"{signment.teacher.get_full_name()}."
+
+msgid "Somali"
+msgstr "الصومالية"
+
+msgid "Source Streams"
+msgstr "تيارات المصدر"
+
+msgid "Start"
+msgstr "يبدأ"
+
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+msgid "Start First Academic Year"
+msgstr "بدء العام الدراسي الأول"
+
+msgid "Start New Academic Year"
+msgstr "بدء العام الدراسي الجديد"
+
+msgid "Start Time"
+msgstr "وقت البدء"
+
+msgid ""
+"Start by defining institutional sessions (e.g., Session 1, Lunch Break, "
+"Session 2)."
+msgstr ""
+"ابدأ بتحديد الجلسات المؤسسية (على سبيل المثال، الجلسة 1، استراحة الغداء، "
+"الجلسة 2)."
+
+msgid "Status"
+msgstr "حالة"
+
+msgid "Step 1: Select Source Level"
+msgstr "الخطوة 1: حدد مستوى المصدر"
+
+msgid "Stream"
+msgstr "تدفق"
+
+msgid "Stream Pending"
+msgstr "الشعبة قيد الانتظار"
+
+msgid "Stream Shuffle"
+msgstr "توزيع الشُّعب"
+
+msgid ""
+"Streamline student transitions, data imports, and graduation workflows."
+msgstr "تبسيط انتقالات الطلاب واستيراد البيانات وسير عمل التخرج."
+
+msgid "Streams"
+msgstr "تيارات"
+
+msgid "Streams will be mapped by name (e.g., 1A to 2A) where possible."
+msgstr ""
+"سيتم تعيين التدفقات حسب الاسم (على سبيل المثال، من 1A إلى 2A) حيثما أمكن "
+"ذلك."
+
+msgid "Student"
+msgstr "طالب"
+
+msgid "Student & Transfer Details"
+msgstr "تفاصيل الطالب والتحويل"
+
+msgid "Student Information"
+msgstr "معلومات الطالب"
+
+msgid "Student Inventory"
+msgstr "جرد الطلاب"
+
+msgid "Student List"
+msgstr "قائمة الطلاب"
+
+msgid "Student Management"
+msgstr "إدارة الطلاب"
+
+msgid "Student Name"
+msgstr "اسم الطالب"
+
+msgid "Student Redistribution"
+msgstr "إعادة توزيع الطلاب"
+
+msgid "Student Registration"
+msgstr "تسجيل الطلاب"
+
+msgid "Student Shuffle"
+msgstr "خلط الطالب"
+
+msgid "Student and user account deleted successfully."
+msgstr "تم حذف حساب الطالب والمستخدم بنجاح."
+
+msgid ""
+"Student {full_name} registered. Username: {username}, Temp Password: "
+"{temp_password}"
+msgstr ""
+"تم تسجيل الطالب {full_name}. اسم المستخدم: {username}، كلمة المرور المؤقتة: "
+"{temp_password}"
+
+msgid "Student {student.admission_number} updated successfully."
+msgstr "تم تحديث الطالب {student.admission_number} بنجاح."
+
+msgid "Student {user.get_full_name()} admitted successfully."
+msgstr "تم قبول الطالب {user.get_full_name()} بنجاح."
+
+msgid "Students"
+msgstr "الطلاب"
+
+msgid "Students have been randomly redistributed into the target streams."
+msgstr "تم إعادة توزيع الطلاب بشكل عشوائي على التدفقات المستهدفة."
+
+msgid ""
+"Students in **Exit Levels** (Form 4/Class 8) will be marked as "
+"**Graduated**."
+msgstr ""
+"سيتم وضع علامة على الطلاب في **مستويات الخروج** (النموذج 4/الصف 8) على أنهم "
+"**متخرجون**."
+
+msgid "Subject"
+msgstr "موضوع"
+
+msgid "Subject '{name}' already exists."
+msgstr "الموضوع '{name}' موجود بالفعل."
+
+msgid "Subject '{name}' created successfully."
+msgstr "تم إنشاء الموضوع '{name}' بنجاح."
+
+msgid "Subject Gradebook"
+msgstr "دفتر درجات الموضوع"
+
+msgid "Subject Hub"
+msgstr "محور الموضوع"
+
+msgid "Subject Name"
+msgstr "اسم الموضوع"
+
+msgid "Subject Name (e.g. Mathematics)"
+msgstr "اسم الموضوع (مثل الرياضيات)"
+
+msgid "Subject-wise Health"
+msgstr "الصحة الموضوعية"
+
+msgid "Subjects"
+msgstr "المواد الدراسية"
+
+msgid "Subjects Graded"
+msgstr "المواد التي لها درجات"
+
+msgid "Successfully registered {success_count} students."
+msgstr "تم تسجيل {success_count} من الطلاب بنجاح."
+
+msgid "Summer Holiday"
+msgstr "عطلة الصيف"
+
+msgid "Sunday"
+msgstr "الأحد"
+
+msgid "System Configuration"
+msgstr "تكوين النظام"
+
+msgid "System Managed"
+msgstr "إدارة النظام"
+
+msgid "System Username"
+msgstr "اسم مستخدم النظام"
+
+msgid "Target Source Level"
+msgstr "مستوى المصدر المستهدف"
+
+msgid "Target Streams"
+msgstr "التدفقات المستهدفة"
+
+msgid "Teacher"
+msgstr "مدرس"
+
+msgid "Teacher Access:"
+msgstr "وصول المعلم:"
+
+msgid "Teacher Faculty"
+msgstr "كلية المعلمين"
+
+msgid "Teacher List"
+msgstr "قائمة المعلمين"
+
+msgid ""
+"Teacher {full_name} registered successfully. Expertise and class assignments"
+" mapped."
+msgstr "تم تسجيل المعلم {full_name} بنجاح. تعيين الخبرة والواجبات الصفية."
+
+msgid "Teacher {name} and all their records have been deleted."
+msgstr "تم حذف المعلم {name} وجميع سجلاته."
+
+msgid "Teacher@123"
+msgstr "المعلم@123"
+
+msgid "Teachers"
+msgstr "المعلمون"
+
+msgid "Teaching Subject"
+msgstr "موضوع التدريس"
+
+msgid "Temporary Access Active"
+msgstr "الوصول المؤقت نشط"
+
+msgid "Temporary Password is"
+msgstr "كلمة المرور المؤقتة هي"
+
+msgid ""
+"Temporary password for {user.username}: {temp_password}. Force change "
+"enabled."
+msgstr ""
+"كلمة المرور المؤقتة لـ {user.username}: {temp_password}. تم تمكين تغيير "
+"القوة."
+
+msgid ""
+"The Academic Registrar has granted you temporary access. You must submit "
+"this attendance within:"
+msgstr ""
+"لقد منحك المسجل الأكاديمي حق الوصول المؤقت. يجب عليك تقديم هذا الحضور خلال:"
+
+msgid ""
+"The school is currently between sessions or in a transition state. Please "
+"start a new academic year to enable student services."
+msgstr ""
+"المدرسة حاليا بين الدورات أو في حالة انتقالية. يرجى بدء عام دراسي جديد "
+"لتمكين الخدمات الطلابية."
+
+msgid "The school_type field is immutable and cannot be changed."
+msgstr "حقل school_type غير قابل للتغيير ولا يمكن تغييره."
+
+msgid "There are no active students registered in this class."
+msgstr "لا يوجد طلاب نشطين مسجلين في هذا الفصل."
+
+msgid ""
+"This attendance session is locked. Please contact the Academic Registrar to "
+"unlock it."
+msgstr "جلسة الحضور هذه مقفلة. يرجى الاتصال بالمسجل الأكاديمي لفتحه."
+
+msgid "This is how your daily sessions are currently distributed."
+msgstr "هذه هي الطريقة التي يتم بها توزيع جلساتك اليومية حاليا."
+
+msgid ""
+"This student has an outstanding balance. Clear financial records before "
+"generating official transcripts."
+msgstr ""
+"هذا الطالب لديه رصيد متميز. مسح السجلات المالية قبل إنشاء النصوص الرسمية."
+
+msgid "This student will no longer be able to log in."
+msgstr "لن يتمكن هذا الطالب من تسجيل الدخول بعد الآن."
+
+msgid "This will be the student's username."
+msgstr "سيكون هذا هو اسم المستخدم الخاص بالطالب."
+
+msgid ""
+"This will immediately shuffle all students from selected source streams into"
+" the target streams using Python's random distribution."
+msgstr ""
+"سيؤدي هذا على الفور إلى تبديل جميع الطلاب من تدفقات المصدر المحددة إلى "
+"التدفقات المستهدفة باستخدام توزيع بايثون العشوائي."
+
+msgid "Time / Day"
+msgstr "الوقت / اليوم"
+
+msgid "Time Configuration"
+msgstr "تكوين الوقت"
+
+msgid "Timetable Builder"
+msgstr "منشئ الجدول الزمني"
+
+msgid "Timetable for this class cleared successfully."
+msgstr "تم مسح الجدول الزمني لهذا الفصل بنجاح."
+
+msgid "Total"
+msgstr "المجموع"
+
+msgid "Total Absences"
+msgstr "إجمالي الغيابات"
+
+msgid "Total Absents"
+msgstr "إجمالي أيام الغياب"
+
+msgid "Total Presents"
+msgstr "إجمالي أيام الحضور"
+
+msgid "Total Records"
+msgstr "إجمالي السجلات"
+
+msgid "Total Score"
+msgstr "مجموع النقاط"
+
+msgid "Total Sessions"
+msgstr "إجمالي الحصص"
+
+msgid "Total Students"
+msgstr "إجمالي الطلاب"
+
+msgid "Total Subjects"
+msgstr "مجموع المواضيع"
+
+msgid "Total Users"
+msgstr "إجمالي المستخدمين"
+
+msgid "Total Weight"
+msgstr "الوزن الإجمالي"
+
+msgid "Transfer Letter"
+msgstr "خطاب نقل"
+
+msgid "Transfer Out"
+msgstr "نقل للخارج"
+
+msgid "Transfer Reason"
+msgstr "سبب النقل"
+
+msgid "Transfer-Out Management"
+msgstr "إدارة النقل"
+
+msgid "Transferred"
+msgstr "منقول"
+
+msgid "Tuesday"
+msgstr "يوم الثلاثاء"
+
+msgid "Type"
+msgstr "يكتب"
+
+msgid "Unlock for Teacher"
+msgstr "فتح للمعلم"
+
+msgid "Unlocked"
+msgstr "مفتوح"
+
+msgid "Update & Continue"
+msgstr "التحديث والمتابعة"
+
+msgid "Update Parameters"
+msgstr "تحديث المعلمات"
+
+msgid "Update Password"
+msgstr "تحديث كلمة المرور"
+
+msgid "Update Subject Expertise"
+msgstr "تحديث الخبرة الموضوعية"
+
+msgid "Update Subjects"
+msgstr "تحديث المواضيع"
+
+msgid "Update View"
+msgstr "تحديث العرض"
+
+msgid "Update personal and academic details for"
+msgstr "تحديث التفاصيل الشخصية والأكاديمية ل"
+
+msgid "Upload & Register"
+msgstr "تحميل وتسجيل"
+
+msgid "Upload Failed! {str(e)}"
+msgstr "فشل التحميل! {شارع (ه)}"
+
+msgid "User"
+msgstr "مستخدم"
+
+msgid "User Management"
+msgstr "إدارة المستخدمين"
+
+msgid "User created successfully."
+msgstr "تم إنشاء المستخدم بنجاح."
+
+msgid "User updated successfully."
+msgstr "تم تحديث المستخدم بنجاح."
+
+msgid "User {user.username} has been {status}."
+msgstr "المستخدم {user.username} كان في {status}."
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Username is the Admission Number."
+msgstr "اسم المستخدم هو رقم القبول"
+
+msgid "Verified"
+msgstr "تم التحقق منه"
+
+msgid "View Academic History"
+msgstr "عرض السجل الأكاديمي"
+
+msgid "View All"
+msgstr "عرض الكل"
+
+msgid "View Full Analytics"
+msgstr "عرض التحليلات الكاملة"
+
+msgid "View My Records"
+msgstr "عرض سجلاتي"
+
+msgid "View Previous Year"
+msgstr "عرض العام الماضي"
+
+msgid "View Records"
+msgstr "عرض السجلات"
+
+msgid "View Your Full Timetable"
+msgstr "عرض الجدول الزمني الكامل الخاص بك"
+
+msgid "View, search, and manage all registered students."
+msgstr "عرض وبحث وإدارة جميع الطلاب المسجلين."
+
+msgid "Warning: This action is permanent."
+msgstr "تحذير: هذا الإجراء دائم."
+
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+msgid "Weekly Schedule"
+msgstr "الجدول الأسبوعي"
+
+msgid "Weekly Slots"
+msgstr "فتحات أسبوعية"
+
+# Student dashboard
+msgid "Welcome back"
+msgstr "مرحباً بعودتك"
+
+msgid "What happens next?"
+msgstr "ماذا سيحدث بعد ذلك؟"
+
+msgid "Year Ended"
+msgstr "انتهت السنة"
+
+msgid "Year Name"
+msgstr "اسم السنة"
+
+msgid "Year-End Promotion Wizard"
+msgstr "معالج الترويج لنهاية العام"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "Yes, Delete Permanently"
+msgstr "نعم، احذف نهائيًا"
+
+msgid "You are not authorized to mark attendance for this class."
+msgstr "لا يحق لك تحديد الحضور لهذا الفصل."
+
+msgid "You are now in"
+msgstr "أنت الآن في"
+
+msgid ""
+"You are using a temporary password. For security reasons, you must change it"
+" before accessing the dashboard."
+msgstr ""
+"أنت تستخدم كلمة مرور مؤقتة. لأسباب أمنية، يجب عليك تغييره قبل الوصول إلى "
+"لوحة التحكم."
+
+msgid "You don't have any classes assigned for this term."
+msgstr "ليس لديك أي فصول مخصصة لهذا الفصل الدراسي."
+
+msgid ""
+"You have no recorded absences. Keep up the excellent commitment to your "
+"studies."
+msgstr "ليس لديك أي غيابات مسجلة. استمر في الالتزام الممتاز بدراستك."
+
+msgid "You have officially completed your academic journey at"
+msgstr "لقد أكملت رحلتك الأكاديمية رسميًا في"
+
+msgid "You haven't been assigned to any classes yet."
+msgstr "لم يتم تعيينك في أي فصول دراسية حتى الآن."
+
+msgid "Your Assigned Faculty"
+msgstr "الكلية المعينة لك"
+
+msgid "Your complete weekly timetable."
+msgstr "الجدول الزمني الأسبوعي الكامل الخاص بك."
+
+msgid ""
+"Your password has been updated successfully. You can now access your "
+"dashboard."
+msgstr ""
+"لقد تم تحديث كلمة المرور الخاصة بك بنجاح. يمكنك الآن الوصول إلى لوحة التحكم "
+"الخاصة بك."
+
+msgid "and their accounts will be"
+msgstr "وستكون حساباتهم"
+
+msgid "e.g. 1A, Blue, North"
+msgstr "على سبيل المثال 1A، الأزرق، الشمالي"
+
+msgid "e.g. 2026001"
+msgstr "على سبيل المثال 2026001"
+
+msgid "e.g. Mohamed Abdi"
+msgstr "على سبيل المثال محمد عبدي"
+
+msgid "e.g. Session 1 or Morning Slot"
+msgstr "على سبيل المثال الجلسة 1 أو فترة الصباح"
+
+msgid "e.g. mohamed.a"
+msgstr "على سبيل المثال محمد.ا"
+
+msgid "e.g., 2026-2027"
+msgstr "على سبيل المثال، 2026-2027"
+
+msgid "next sequential level"
+msgstr "المستوى التسلسلي التالي"
+
+msgid "on"
+msgstr "على"
+
+msgid "pts"
+msgstr "نقاط"
+
+msgid "reports immediately after submission."
+msgstr "التقارير مباشرة بعد تقديمها."
+
+msgid "teacher@school.com"
+msgstr "teacher@school.com"
